@@ -17,8 +17,9 @@ were published only on r-universe.
   failures). sdvplotR#113 then changed documentation only: README.md, a
   NEWS.md paragraph, help text in two R files with their three help pages,
   and two new `sdv_resolve()` examples; no R code or data. On 2026-11-26 the
-  same check ran on the final tarball (the package files of commit
-  40437009), with the remote incoming checks off (so without the
+  same check ran on the tarball built from the sdvplotR#113 branch, whose
+  package files are those of commit 40437009, with the remote incoming
+  checks off (so without the
   new-submission NOTE): 0 errors, 0 warnings and one NOTE for example timing
   under machine load (`gt_grid()` at 5.7 seconds elapsed, 2.8 seconds CPU).
 * GitHub Actions (R-CMD-check workflow), commit 40437009: push run
@@ -29,8 +30,9 @@ were published only on r-universe.
   macos (x86_64) and macos-arm64: Status: OK.
 * win-builder: not used (unreachable since 2026-11-24).
 
-Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the
-final commit at submission.
+The uploaded commit differs from 40437009 in package files only by one word
+in NEWS.md ("18 id systems" corrected to 25). Local `R CMD check --as-cran`
+(R 4.6.0) and R-hub will be re-run on it before upload.
 
 ## R CMD check results
 
@@ -44,7 +46,7 @@ The incoming check can also report three README URLs as "Forbidden" (HTTP
 <https://www.npmjs.com/package/@sportsdataverse/sdvtables>. These sites
 answer 403 to automated clients. All three open in a web browser.
 
-The installed size is about 3.5 Mb (help 1.6 Mb, R 1.5 Mb, extdata 0.35 Mb).
+The installed size is about 3.5 Mb (help 1.5 Mb, R 1.5 Mb, extdata 0.35 Mb).
 The tarball is 2.2 Mb.
 
 ## Reverse dependencies
