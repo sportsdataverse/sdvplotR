@@ -32,8 +32,9 @@ devtools::check(args = "--as-cran")
 sdvplotR is a domain layer on top of [ggpath](https://mrcaseb.github.io/ggpath/):
 
 1. Team data comes from two shared artifacts: the SportsDataverse **team
-   index** (teams and their aliases across 18 id systems, the same index
-   sdvplot and the JavaScript packages read) and the **sdv-assets logo
+   index** (teams and their aliases across 25 id systems, plus three that
+   only the mark functions read; the same index sdvplot and the JavaScript
+   packages read) and the **sdv-assets logo
    manifest** (every archived logo and wordmark by team, variant and season).
    `R/index.R` reads both from the SportsDataverse CDN and caches them for a
    day; `R/sysdata.rda` holds a bundled snapshot for offline use and CRAN

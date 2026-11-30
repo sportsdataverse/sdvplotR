@@ -10,25 +10,30 @@ were published only on r-universe.
 ## Test environments
 
 * local: Windows 10 x64, R 4.6.0 (ucrt) with ggplot2 4.0.3, S7 0.2.2 and
-  sportyR 2.4.5, 2026-11-25, `R CMD check --as-cran --run-donttest` on the
-  tarball built from commit c2611a0d, with an empty user `.Renviron`:
-  Status: 1 NOTE (new submission). The examples, `\donttest{}` included, ran
-  in 57 seconds. The full test suite with `NOT_CRAN=true` passed too (2,799
-  expectations, 0 failures). The documentation changes after it (sdvplotR#113:
-  README.md, a NEWS.md paragraph, and roxygen comments in two R files with
-  their three help pages; no R code or data) were checked the same way on
-  2026-11-26, with the remote incoming checks off (so without the
-  new-submission NOTE): Status: OK, and on the final tarball 0 errors, 0
-  warnings and one NOTE for example timing under machine load (`gt_grid()` at
-  5.7 seconds elapsed, 2.8 seconds CPU; no example changed between the runs).
-* GitHub Actions (R-CMD-check workflow), commit c2611a0d: ubuntu-latest and
-  macos-latest, R release: Status: OK.
-* R-hub v2 (GitHub Actions, R-devel), commit c2611a0d: linux, windows and
-  macos-arm64 passed. The macos (x86_64) job had not finished after an hour
-  on 2026-11-25; it is to be re-run before the CRAN upload.
-* win-builder (devel and release): not run. win-builder.r-project.org
-  could not be reached on 2026-11-24 or 2026-11-25 (the last try was at
-  22:47 UTC on 2026-11-25).
+  sportyR 2.4.5, with an empty user `.Renviron`. On 2026-11-25,
+  `R CMD check --as-cran --run-donttest` gave Status: 1 NOTE (new
+  submission). The examples, `\donttest{}` included, ran in 57 seconds. The
+  full test suite with `NOT_CRAN=true` passed too (2,799 expectations, 0
+  failures). sdvplotR#113 then changed documentation only: README.md, a
+  NEWS.md paragraph, help text in two R files with their three help pages,
+  and two new `sdv_resolve()` examples; no R code or data. On 2026-11-26 the
+  same check ran on the tarball built from the sdvplotR#113 branch, whose
+  package files are those of commit 40437009, with the remote incoming
+  checks off (so without the new-submission NOTE): 0 errors, 0 warnings and
+  one NOTE for example timing under machine load (`gt_grid()` at 5.7 seconds
+  elapsed, 2.8 seconds CPU).
+* GitHub Actions (R-CMD-check workflow), commit 40437009: push run
+  45771589234 (ubuntu-latest and macos-latest, R release) and weekly run
+  46070673166 (also windows-latest R release and ubuntu-latest R-devel): all
+  jobs passed.
+* R-hub v2 (R-devel), commit 40437009, run 45785185665: linux, windows,
+  macos (x86_64) and macos-arm64: Status: OK.
+* win-builder: not used (it could not be reached on 2026-11-24 or
+  2026-11-25).
+
+The uploaded commit differs from 40437009 in package files only by one word
+in NEWS.md ("18 id systems" corrected to 25). Local `R CMD check --as-cran`
+(R 4.6.0) and R-hub will be re-run on it before upload.
 
 ## R CMD check results
 
@@ -42,12 +47,12 @@ The incoming check can also report three README URLs as "Forbidden" (HTTP
 <https://www.npmjs.com/package/@sportsdataverse/sdvtables>. These sites
 answer 403 to automated clients. All three open in a web browser.
 
-The installed size is about 3.5 Mb (help 1.6 Mb, R 1.5 Mb, extdata 0.35 Mb).
+The installed size is about 3.5 Mb (help 1.5 Mb, R 1.5 Mb, extdata 0.35 Mb).
 The tarball is 2.2 Mb.
 
 ## Reverse dependencies
 
-There are none: this is a new package.
+There are none: this is a new package (checked against CRAN on 2026-11-29).
 
 ## Notes for the CRAN team
 
