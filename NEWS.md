@@ -140,7 +140,7 @@ Ligue Magnus).
 
 ## Teams and identifiers
 
-* `sdv_resolve()` turns team identifiers from any of 18 id systems (ESPN,
+* `sdv_resolve()` turns team identifiers from any of 25 id systems (ESPN,
   nflverse, MLB Stats, nba_api, NHL, HockeyTech, CFBD, NCAA, PFF, Sports
   Reference, FanGraphs, names, ...) into canonical team ids, using `season`
   for codes reused across eras; `sdv_suggest()` proposes candidates for a
