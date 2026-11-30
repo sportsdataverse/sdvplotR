@@ -25,9 +25,14 @@ were published only on r-universe.
 * GitHub Actions (R-CMD-check workflow), commit 40437009: push run
   45771589234 (ubuntu-latest and macos-latest, R release) and weekly run
   46070673166 (also windows-latest R release and ubuntu-latest R-devel): all
-  jobs passed.
-* R-hub v2 (R-devel), commit 40437009, run 45785185665: linux, windows,
-  macos (x86_64) and macos-arm64: Status: OK.
+  jobs passed. Commit eacfbe78 (below): push run 46348646373, ubuntu-latest
+  and macos-latest (R release), Status: OK, tests 0 failures, 0 warnings,
+  2,796 passes.
+* R-hub v2 (R-devel), commit eacfbe78, run 46417641278 (2026-11-30): linux,
+  windows, macos (x86_64) and macos-arm64: Status: OK. The tests run there
+  with `NOT_CRAN=true`: 0 failures, 0 warnings, 2,796 passes (2,794 on
+  Windows, with one more skip). eacfbe78 includes every change described
+  below and differs from the uploaded commit only in this file.
 * win-builder: not used (it could not be reached on 2026-11-24 or
   2026-11-25).
 
@@ -42,9 +47,10 @@ that the expected "did not resolve" warning is given, so the test run
 reports no warnings. The 'sportyR' tests in `test-surface.R` and
 `test-soccer.R` now skip unless 'sportyR' 2.4.5 or later is installed (the
 version in Suggests), not only when it is missing. These test changes came
-after the checks listed above. No R code, data or example changed. Local
-`R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the uploaded
-commit before upload.
+after the local check and the GitHub Actions runs on 40437009; the
+eacfbe78 runs include them. No R code, data or example changed. Local
+`R CMD check --as-cran` (R 4.6.0) will be re-run on the uploaded commit
+before upload.
 
 ## R CMD check results
 
