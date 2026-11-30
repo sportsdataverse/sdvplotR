@@ -11,10 +11,14 @@ gave two NOTEs, which are fixed:
   `gt_grid()`, `gt_spotlight()`, `gt_stack_tables()` and
   `gt_theme_preview()` printed an `htmltools::browsable()` object, which
   sends the page to the browser. They now store the result and print it
-  only `if (interactive())`. Running every example (`\donttest{}`
-  included) with the browser option replaced by a logger, no example
-  calls the browser any more; before the fix those four did. No other
-  code changed.
+  only in an interactive session or a 'pkgdown' site build (which sets
+  `IN_PKGDOWN=true`). Running every example (`\donttest{}` included) with
+  the browser option replaced by a logger, no example calls the browser
+  any more; before the fix those four did. In an Ubuntu R-devel
+  `R CMD check --as-cran` with `R_BROWSER` set to a stand-in that leaves a
+  'calibre-*' folder in the temp directory, the first submission gave the
+  detritus NOTE and this version gives `Status: OK`. No other code
+  changed.
 
 ## Release summary
 
@@ -59,7 +63,8 @@ The uploaded commit differs from 40437009 in package files only by one word
 in NEWS.md ("18 id systems" corrected to 25) and one sentence of help text in
 `?sdv_court_coords` and its roxygen comment in `R/court_coords.R`
 (`nba_shotchartdetail()` now written as `hoopR::nba_shotchartdetail()`, plain
-code text, not a link), and by two test changes. One test in
+code text, not a link), by the resubmission fixes (the DESCRIPTION wording
+and four examples, see Resubmission), and by two test changes. One test in
 `tests/testthat/test-resolve.R` resolved three Yahoo ids under "cfb" and
 checked only the first; it now also checks that the other two are `NA` and
 that the expected "did not resolve" warning is given, so the test run
@@ -67,8 +72,7 @@ reports no warnings. The 'sportyR' tests in `test-surface.R` and
 `test-soccer.R` now skip unless 'sportyR' 2.4.5 or later is installed (the
 version in Suggests), not only when it is missing. These test changes came
 after the GitHub Actions runs on 40437009; the eacfbe78 runs and the
-2026-11-30 local check include them. No R code or data changed; besides
-the four examples named under Resubmission, no example changed.
+2026-11-30 local check include them. No R code or data changed.
 
 ## R CMD check results
 
