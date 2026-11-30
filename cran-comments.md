@@ -33,10 +33,11 @@ were published only on r-universe.
 
 The uploaded commit differs from 40437009 in package files only by one word
 in NEWS.md ("18 id systems" corrected to 25) and one sentence of help text in
-`?sdv_court_coords` (`nba_shotchartdetail()` now written as
-`hoopR::nba_shotchartdetail()`, plain code text, not a link). No code,
-example or test changed. Local `R CMD check --as-cran`
-(R 4.6.0) and R-hub will be re-run on it before upload.
+`?sdv_court_coords` and its roxygen comment in `R/court_coords.R`
+(`nba_shotchartdetail()` now written as `hoopR::nba_shotchartdetail()`, plain
+code text, not a link). No code, example or test changed. Local
+`R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on it before
+upload.
 
 ## R CMD check results
 
