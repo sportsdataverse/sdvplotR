@@ -68,8 +68,8 @@
 #' ))
 #'
 #' # the stack prints in the viewer, which is a web browser outside RStudio
-#' stack <- gt_stack_tables(list(t1, t2))
-#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) stack
+#' stacked <- gt_stack_tables(list(t1, t2))
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) stacked
 #'
 #' @examples
 #' # one heading over the stack, saved straight to an image; saving needs a
