@@ -106,10 +106,12 @@ left-right mirrored; the court is symmetric, so distances and zones are
 unaffected.
 
 Coordinate columns must be numeric, or character holding numbers, which
-is coerced (`nba_shotchartdetail()` returns every column as character).
-Factors, `TRUE`/`FALSE` and strings that aren't numbers (such as `""` or
-`"NA"`) raise an error. Missing values stay `NA`, and an all-`NA` column
-(even a logical one) gives `NA` coordinates.
+is coerced
+([`hoopR::nba_shotchartdetail()`](https://hoopR.sportsdataverse.org/reference/nba_shotchartdetail.html)
+returns every column as character). Factors, `TRUE`/`FALSE` and strings
+that aren't numbers (such as `""` or `"NA"`) raise an error. Missing
+values stay `NA`, and an all-`NA` column (even a logical one) gives `NA`
+coordinates.
 
 ## Examples
 
