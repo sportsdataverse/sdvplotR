@@ -17,8 +17,9 @@ gave two NOTEs, which are fixed:
   any more; before the fix those four did. In an Ubuntu R-devel
   `R CMD check --as-cran` with `R_BROWSER` set to a stand-in that leaves a
   'calibre-*' folder in the temp directory, the first submission gave the
-  detritus NOTE and this version gives `Status: OK`. No other code
-  changed.
+  detritus NOTE and the fixed examples gave `Status: OK` (the run used the
+  `if (interactive())` form; `IN_PKGDOWN` is not set there, so the final
+  form behaves the same). No other code changed.
 
 ## Release summary
 
@@ -34,11 +35,11 @@ were published only on r-universe.
 * local: Windows 10 x64, R 4.6.0 (ucrt) with ggplot2 4.0.3, S7 0.2.2 and
   sportyR 2.4.5, with an empty user `.Renviron` and NOT_CRAN unset. On
   2026-11-30, `R CMD check --as-cran --run-donttest --timings` on the
-  resubmitted tarball (built from a clean `git archive` of 0d48ef3e, whose
+  resubmitted tarball (built from a clean `git archive` of 0df63015, whose
   package files are those of the uploaded commit): Status: 1 NOTE (new
-  submission; see below). The examples, `\donttest{}` included, ran in 42
-  seconds; the slowest was `element_sdv()` at 1.9 seconds elapsed, and none
-  opens a browser. The PDF and HTML manuals build. Tests: 0 failures, 31
+  submission; see below); the detritus check is OK. The examples,
+  `\donttest{}` included, ran in 72 seconds; the slowest was
+  `element_sdv()` at 2.4 seconds elapsed, and none opens a browser. The PDF and HTML manuals build. Tests: 0 failures, 31
   skips, 133 passes. They report 1 warning, "package 'ggplot2' was built under R
   version 4.6.1", from `library(ggplot2)` in a test file: that machine's
   library is shared with R 4.6.1, so it is not raised by the package.
