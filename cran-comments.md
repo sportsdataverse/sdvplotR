@@ -39,9 +39,10 @@ were published only on r-universe.
   package files are those of the uploaded commit): Status: 1 NOTE (new
   submission; see below); the detritus check is OK. The examples,
   `\donttest{}` included, ran in 72 seconds; the slowest was
-  `element_sdv()` at 2.4 seconds elapsed, and none opens a browser. The PDF and HTML manuals build. Tests: 0 failures, 31
-  skips, 133 passes. They report 1 warning, "package 'ggplot2' was built under R
-  version 4.6.1", from `library(ggplot2)` in a test file: that machine's
+  `element_sdv()` at 2.4 seconds elapsed, and none opens a browser. The PDF
+  and HTML manuals build. Tests: 0 failures, 31 skips, 133 passes. They
+  report 1 warning, "package 'ggplot2' was built under R version 4.6.1",
+  from `library(ggplot2)` in a test file: that machine's
   library is shared with R 4.6.1, so it is not raised by the package.
   This check replaces the earlier local checks of 2026-11-25 and
   2026-11-26, on and before 40437009.
