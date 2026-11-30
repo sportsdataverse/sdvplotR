@@ -42,8 +42,9 @@ that the expected "did not resolve" warning is given, so the test run
 reports no warnings. The 'sportyR' tests in `test-surface.R` and
 `test-soccer.R` now skip unless 'sportyR' 2.4.5 or later is installed (the
 version in Suggests), not only when it is missing. These test changes came
-after the checks listed above. No R code, data or example changed. Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be
-re-run on the uploaded commit before upload.
+after the checks listed above. No R code, data or example changed. Local
+`R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on the uploaded
+commit before upload.
 
 ## R CMD check results
 
