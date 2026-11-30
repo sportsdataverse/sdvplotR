@@ -6,7 +6,7 @@ check_teams <- c(
 )
 
 test_that("every league returns a ggplot", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   for (s in names(check_teams)) {
     expect_true(inherits(sdv_surface(s), "ggplot"), info = s)
     expect_true(inherits(sdv_surface(s, check_teams[[s]]), "ggplot"), info = s)
@@ -14,7 +14,7 @@ test_that("every league returns a ggplot", {
 })
 
 test_that("team = NULL is sportyR's regulation surface", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   default <- list(
     nba = sportyR::geom_basketball("nba"), wnba = sportyR::geom_basketball("wnba"),
     mbb = sportyR::geom_basketball("ncaa"), nfl = sportyR::geom_football("nfl"),
@@ -30,7 +30,7 @@ test_that("team = NULL is sportyR's regulation surface", {
 })
 
 test_that("a team recolors exactly the intended basketball and football features", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   lv <- sdv_team_colors("wnba", "LV")[[1]] # silver: lines in the paint stay black
   duke <- sdv_team_colors("mbb", "DUKE")[[1]] # dark: lines in the paint go white
   kc <- sdv_team_colors("nfl", "KC")[[1]]
@@ -67,7 +67,7 @@ test_that("a team recolors exactly the intended basketball and football features
 })
 
 test_that("hockey team colors land in the built plot; baseball keeps its colors", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   col <- sdv_team_colors("nhl", "COL")[[1]]
   built <- function(p) {
     vapply(ggplot2::ggplot_build(p)$data, function(d) paste(d$fill[1], d$colour[1]), character(1))
@@ -99,7 +99,7 @@ test_that("hockey team colors land in the built plot; baseball keeps its colors"
 })
 
 test_that("color_updates in ... override the team colors", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   bos <- sdv_team_colors("nba", "BOS")[[1]]
   p <- sdv_surface("nba", "BOS", color_updates = list(painted_area = "#123456"))
   expected <- sportyR::geom_basketball("nba", color_updates = list(
@@ -111,7 +111,7 @@ test_that("color_updates in ... override the team colors", {
 })
 
 test_that("bad teams and arguments error clearly", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   expect_error(sdv_surface("nba", "NOT_A_TEAM"), "is not a \"nba\" team")
   expect_error(sdv_surface("nba", c("BOS", "LAL")), "one team")
   expect_error(sdv_surface("nba", center_logo = TRUE), "needs a `team`")
@@ -127,7 +127,7 @@ test_that("a missing sportyR is an informative error", {
 })
 
 test_that("center_logo places the team logo at the surface's center", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   logo_layer <- function(p) p$layers[[length(p$layers)]]
 
   l <- logo_layer(sdv_surface("nba", "BOS", center_logo = TRUE))
@@ -152,7 +152,7 @@ test_that("center_logo places the team logo at the surface's center", {
 })
 
 test_that("the center logo is sized in surface units when drawn", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   img <- withr::local_tempfile(fileext = ".png")
   grDevices::png(img, width = 20, height = 20)
   grid::grid.rect(gp = grid::gpar(fill = "red"))
@@ -167,7 +167,7 @@ test_that("the center logo is sized in surface units when drawn", {
 })
 
 test_that("soccer draws a 105 x 68 pitch by default, and pitch_updates win key by key", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   expect_true(inherits(sdv_surface("soccer"), "ggplot"))
   regulation <- sportyR::geom_soccer("fifa", pitch_updates = list(pitch_length = 105, pitch_width = 68))
   expect_identical(surface_data(sdv_surface("soccer")), surface_data(regulation))
@@ -176,12 +176,12 @@ test_that("soccer draws a 105 x 68 pitch by default, and pitch_updates win key b
 })
 
 test_that("fiba draws sportyR's FIBA court", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   expect_identical(surface_data(sdv_surface("fiba")), surface_data(sportyR::geom_basketball("fiba")))
 })
 
 test_that("surfaces without team identities refuse a team", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   expect_error(sdv_surface("fifa", "ESP"), "No team identities")
   # every key that is not an sdv team league, as in sdvplot-js
   teamless <- setdiff(names(surface_map), sdv_leagues())
@@ -229,7 +229,7 @@ test_that("surface_map carries the 59 shared keys with the shared sport and leag
 })
 
 test_that("every key draws its sportyR surface, unchanged", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   for (lg in setdiff(names(surface_map), "soccer")) {
     m <- surface_map[[lg]]
     expected <- getExportedValue("sportyR", m[[1]])(m[[2]])
@@ -240,13 +240,13 @@ test_that("every key draws its sportyR surface, unchanged", {
 })
 
 test_that("pwhl draws the PWHL's own rink, not the NHL's", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   expect_identical(surface_data(sdv_surface("pwhl")), surface_data(sportyR::geom_hockey("pwhl")))
   expect_false(identical(surface_data(sdv_surface("pwhl")), surface_data(sportyR::geom_hockey("nhl"))))
 })
 
 test_that("ncaa_softball is a team league and a surface: the field draws and the team resolves", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   plain <- sportyR::geom_softball("ncaa")
   p <- sdv_surface("ncaa_softball", "UCLA")
   # an infield has nothing team-colored: the field stays sportyR's
@@ -266,7 +266,7 @@ test_that("ncaa_softball is a team league and a surface: the field draws and the
 })
 
 test_that("an installed sportyR older than 2.4.5 errors through check_installed(), before sportyR runs", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   # rlang's own hook for what is installed: a sportyR that meets no version floor
   withr::local_options(list(`rlang:::is_installed_hook` = function(pkg, ver, cmp) {
     !(pkg == "sportyR" & !is.na(ver))
@@ -276,13 +276,13 @@ test_that("an installed sportyR older than 2.4.5 errors through check_installed(
 })
 
 test_that("an older sportyR still loaded after an update asks for a restart", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   local_mocked_bindings(getNamespaceVersion = function(ns) c(version = "2.2.3"), .package = "base")
   expect_error(sdv_surface("nba"), "'sportyR' 2\\.2\\.3 is loaded; restart R")
 })
 
 test_that("every league with a surface draws one; others error with the list", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   for (lg in names(surface_map)) {
     expect_s3_class(sdv_surface(lg), "ggplot")
   }
@@ -290,13 +290,13 @@ test_that("every league with a surface draws one; others error with the list", {
 })
 
 test_that("a minor-league team colours its surface", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   t <- sdv_teams("ahl")$team_id[1]
   expect_s3_class(sdv_surface("ahl", team = t), "ggplot")
 })
 
 test_that("on a baseball or softball field the logo sits in shallow center field", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   logo_layer <- function(p) p$layers[[length(p$layers)]]
   # x = 0, y = midway between second base (base path * sqrt(2)) and the center-field fence;
   # 0.15 x the center-field distance across
@@ -332,7 +332,7 @@ test_that("on a baseball or softball field the logo sits in shallow center field
 })
 
 test_that("the diamond logo reads its field parameters from sportyR::get_surface_dimensions()", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   local_mocked_bindings(
     get_surface_dimensions = function(sport, league = NULL) list(baseline_distance = 100, center_field_distance = 500),
     .package = "sportyR"
