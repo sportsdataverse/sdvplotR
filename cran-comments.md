@@ -35,9 +35,13 @@ The uploaded commit differs from 40437009 in package files only by one word
 in NEWS.md ("18 id systems" corrected to 25) and one sentence of help text in
 `?sdv_court_coords` and its roxygen comment in `R/court_coords.R`
 (`nba_shotchartdetail()` now written as `hoopR::nba_shotchartdetail()`, plain
-code text, not a link). No code, example or test changed. Local
-`R CMD check --as-cran` (R 4.6.0) and R-hub will be re-run on it before
-upload.
+code text, not a link), and by one test in `tests/testthat/test-resolve.R`.
+That test resolved three Yahoo ids under "cfb" and checked only the first;
+it now also checks that the other two are `NA` and that the expected
+"did not resolve" warning is given, so the test run reports no warnings.
+This test change came after the checks listed above. No R code, data or
+example changed. Local `R CMD check --as-cran` (R 4.6.0) and R-hub will be
+re-run on the uploaded commit before upload.
 
 ## R CMD check results
 
