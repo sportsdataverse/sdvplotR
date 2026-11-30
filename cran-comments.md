@@ -10,18 +10,18 @@ were published only on r-universe.
 ## Test environments
 
 * local: Windows 10 x64, R 4.6.0 (ucrt) with ggplot2 4.0.3, S7 0.2.2 and
-  sportyR 2.4.5, with an empty user `.Renviron`. On 2026-11-25,
-  `R CMD check --as-cran --run-donttest` gave Status: 1 NOTE (new
-  submission). The examples, `\donttest{}` included, ran in 57 seconds. The
-  full test suite with `NOT_CRAN=true` passed too (2,799 expectations, 0
-  failures). sdvplotR#113 then changed documentation only: README.md, a
-  NEWS.md paragraph, help text in two R files with their three help pages,
-  and two new `sdv_resolve()` examples; no R code or data. On 2026-11-26 the
-  same check ran on the tarball built from the sdvplotR#113 branch, whose
-  package files are those of commit 40437009, with the remote incoming
-  checks off (so without the new-submission NOTE): 0 errors, 0 warnings and
-  one NOTE for example timing under machine load (`gt_grid()` at 5.7 seconds
-  elapsed, 2.8 seconds CPU).
+  sportyR 2.4.5, with an empty user `.Renviron` and NOT_CRAN unset. On
+  2026-11-30, `R CMD check --as-cran --run-donttest --timings` on the
+  uploaded tarball (built from a clean `git archive` of dc8e65a1, whose
+  package files are those of the uploaded commit): Status: 1 NOTE (new
+  submission; see below). The examples, `\donttest{}` included, ran in 62
+  seconds; the slowest was `sdv_team_tiers()` at 3.5 seconds elapsed (3.0
+  CPU). The PDF and HTML manuals build. Tests: 0 failures, 31 skips, 133
+  passes. They report 1 warning, "package 'ggplot2' was built under R
+  version 4.6.1", from `library(ggplot2)` in a test file: that machine's
+  library is shared with R 4.6.1, so it is not raised by the package.
+  This check replaces the earlier local checks of 2026-11-25 and
+  2026-11-26, on and before 40437009.
 * GitHub Actions (R-CMD-check workflow), commit 40437009: push run
   45771589234 (ubuntu-latest and macos-latest, R release) and weekly run
   46070673166 (also windows-latest R release and ubuntu-latest R-devel): all
@@ -47,10 +47,8 @@ that the expected "did not resolve" warning is given, so the test run
 reports no warnings. The 'sportyR' tests in `test-surface.R` and
 `test-soccer.R` now skip unless 'sportyR' 2.4.5 or later is installed (the
 version in Suggests), not only when it is missing. These test changes came
-after the local check and the GitHub Actions runs on 40437009; the
-eacfbe78 runs include them. No R code, data or example changed. Local
-`R CMD check --as-cran` (R 4.6.0) will be re-run on the uploaded commit
-before upload.
+after the GitHub Actions runs on 40437009; the eacfbe78 runs and the
+2026-11-30 local check include them. No R code, data or example changed.
 
 ## R CMD check results
 
@@ -62,7 +60,11 @@ The incoming check can also report three README URLs as "Forbidden" (HTTP
 403): <https://sportsdataverse.r-universe.dev/sdvplotR>,
 <https://www.npmjs.com/package/@sportsdataverse/sdvplot> and
 <https://www.npmjs.com/package/@sportsdataverse/sdvtables>. These sites
-answer 403 to automated clients. All three open in a web browser.
+answer 403 to automated clients. All three open in a web browser. In the
+2026-11-30 local check the incoming check instead listed
+<https://github.com/sportsdataverse/sdvplotR/blob/main/data-raw/theme_bg.R>
+(from `?theme_bg`) with HTTP 503; the file exists, and the URL answered 200
+on three requests right after the check.
 
 The installed size is about 3.5 Mb (help 1.5 Mb, R 1.5 Mb, extdata 0.35 Mb).
 The tarball is 2.2 Mb.
