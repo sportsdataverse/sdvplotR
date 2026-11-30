@@ -10,7 +10,7 @@ test_that("soccer clubs resolve by ESPN id, and by name when no other club share
 })
 
 test_that("a soccer surface takes a team: logo at the center spot, the pitch stays green", {
-  skip_if_not_installed("sportyR")
+  skip_if_not_installed("sportyR", "2.4.5")
   plain <- sdv_surface("soccer")
   team <- sdv_surface("soccer", "359")
   expect_identical(surface_colors(team), surface_colors(plain))

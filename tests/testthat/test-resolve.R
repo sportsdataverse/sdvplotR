@@ -193,7 +193,13 @@ test_that("team_aliases ids: Fox / CBS / 247 / On3 only when named, Yahoo under 
   local_snapshot_index()
   expect_identical(sdv_resolve("25", "cfb"), "25") # ESPN's California
   expect_identical(sdv_resolve(25, "cfb", id_system = "fox"), "194") # Fox 25: Ohio State
-  expect_identical(sdv_resolve(c("ncaaf.t.1", "nba.t.1", "ncaab.t.10"), "cfb")[1], "228")
+  # Yahoo prefixes are league-specific: under "cfb" only the ncaaf key resolves, the other two are NA with a warning
+  expect_warning(
+    yahoo <- sdv_resolve(c("ncaaf.t.1", "nba.t.1", "ncaab.t.10"), "cfb"),
+    "2 values did not resolve to a \"cfb\" team: 'nba.t.1' \\(unknown\\) and 'ncaab.t.10'",
+    class = "sdvplotR_unresolved_warning"
+  )
+  expect_identical(yahoo, c("228", NA, NA))
   expect_identical(sdv_resolve("nba.t.1", "nba"), "1")
   expect_identical(sdv_resolve("ncaab.t.10", "mbb"), "2016")
   expect_identical(sdv_resolve("Boston College", "mbb", id_system = "kenpom"), "103")
