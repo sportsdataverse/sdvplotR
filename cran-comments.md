@@ -19,16 +19,17 @@ were published only on r-universe.
   and two new `sdv_resolve()` examples; no R code or data. On 2026-11-26 the
   same check ran on the tarball built from the sdvplotR#113 branch, whose
   package files are those of commit 40437009, with the remote incoming
-  checks off (so without the
-  new-submission NOTE): 0 errors, 0 warnings and one NOTE for example timing
-  under machine load (`gt_grid()` at 5.7 seconds elapsed, 2.8 seconds CPU).
+  checks off (so without the new-submission NOTE): 0 errors, 0 warnings and
+  one NOTE for example timing under machine load (`gt_grid()` at 5.7 seconds
+  elapsed, 2.8 seconds CPU).
 * GitHub Actions (R-CMD-check workflow), commit 40437009: push run
   45771589234 (ubuntu-latest and macos-latest, R release) and weekly run
   46070673166 (also windows-latest R release and ubuntu-latest R-devel): all
   jobs passed.
 * R-hub v2 (R-devel), commit 40437009, run 45785185665: linux, windows,
   macos (x86_64) and macos-arm64: Status: OK.
-* win-builder: not used (unreachable since 2026-11-24).
+* win-builder: not used (it could not be reached on 2026-11-24 or
+  2026-11-25).
 
 The uploaded commit differs from 40437009 in package files only by one word
 in NEWS.md ("18 id systems" corrected to 25). Local `R CMD check --as-cran`
