@@ -343,10 +343,12 @@ shown at their defaults.</p>
 <span class="r-in"><span>  <span class="va">sdv_example_standings</span>, <span class="va">league</span> <span class="op">==</span> <span class="st">"nfl"</span>,</span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">team_name</span>, <span class="va">wins</span>, <span class="va">losses</span>, <span class="va">win_pct</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">gt_theme_preview</span><span class="op">(</span></span></span>
+<span class="r-in"><span><span class="co"># the preview prints in the viewer, which is a web browser outside RStudio</span></span></span>
+<span class="r-in"><span><span class="va">preview</span> <span class="op">&lt;-</span> <span class="fu">gt_theme_preview</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">nfl</span>,</span></span>
 <span class="r-in"><span>  themes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gt_theme_sdv"</span>, <span class="st">"gt_theme_kenpom"</span>, <span class="st">"gt_theme_athletic"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span> <span class="op">||</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"IN_PKGDOWN"</span><span class="op">)</span>, <span class="st">"true"</span><span class="op">)</span><span class="op">)</span> <span class="va">preview</span></span></span>
 <div style="display: grid; grid-template-columns: repeat(3, max-content); gap: 24px; align-items: start; justify-content: center; justify-content: safe center; overflow-x: auto;">
   <div>
     <div style="font-family:system-ui, -apple-system, sans-serif;font-size:12px;color:#555555;font-weight:600;text-align:left;margin-bottom:6px;">sdv</div>

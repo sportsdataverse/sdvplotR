@@ -169,7 +169,9 @@ by_division <- lapply(split(afc, afc$division), function(d) {
     tab_header(title = d$division[[1]])
 })
 
-gt_grid(by_division, ncol = 2)
+# the grid prints in the viewer, which is a web browser outside RStudio
+grid <- gt_grid(by_division, ncol = 2)
+if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 
   
     

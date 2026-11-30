@@ -151,7 +151,9 @@ t2 <- gt(subset(
   c(team_name, wins, losses)
 ))
 
-gt_stack_tables(list(t1, t2))
+# the stack prints in the viewer, which is a web browser outside RStudio
+stacked <- gt_stack_tables(list(t1, t2))
+if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) stacked
 
   
     
