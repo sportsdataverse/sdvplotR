@@ -1,7 +1,30 @@
+## Resubmission
+
+This is a resubmission. The pre-test of the first submission (2026-11-30)
+gave two NOTEs, which are fixed:
+
+* Possibly misspelled words in DESCRIPTION ("SportsDataverse", "wordmarks",
+  "headshots"): the project name is now in single quotes, and the two
+  words are written as "word marks" and "head shots".
+* Detritus in the temp directory ('calibre-*' on Debian), from examples
+  opening a web browser in a non-interactive session. The examples of
+  `gt_grid()`, `gt_spotlight()`, `gt_stack_tables()` and
+  `gt_theme_preview()` printed an `htmltools::browsable()` object, which
+  sends the page to the browser. They now store the result and print it
+  only in an interactive session or a 'pkgdown' site build (which sets
+  `IN_PKGDOWN=true`). Running every example (`\donttest{}` included) with
+  the browser option replaced by a logger, no example calls the browser
+  any more; before the fix those four did. In an Ubuntu R-devel
+  `R CMD check --as-cran` with `R_BROWSER` set to a stand-in that leaves a
+  'calibre-*' folder in the temp directory, the first submission gave the
+  detritus NOTE and the fixed examples gave `Status: OK` (the run used the
+  `if (interactive())` form; `IN_PKGDOWN` is not set there, so the final
+  form behaves the same). No other code changed.
+
 ## Release summary
 
 This is the first CRAN submission of sdvplotR (version 0.3.0), a plotting
-package for sports team logos, wordmarks, player headshots and team colors
+package for sports team logos, word marks, player head shots and team colors
 across 70 leagues in 'ggplot2', 'gt' and 'reactable', and in 'plotly',
 'ggiraph' and 'leaflet'. It is built on 'ggpath' (CRAN) and follows the
 conventions of 'nflplotR' (CRAN). Earlier development builds, numbered 0.1.0,
@@ -12,13 +35,14 @@ were published only on r-universe.
 * local: Windows 10 x64, R 4.6.0 (ucrt) with ggplot2 4.0.3, S7 0.2.2 and
   sportyR 2.4.5, with an empty user `.Renviron` and NOT_CRAN unset. On
   2026-11-30, `R CMD check --as-cran --run-donttest --timings` on the
-  uploaded tarball (built from a clean `git archive` of dc8e65a1, whose
+  resubmitted tarball (built from a clean `git archive` of 0df63015, whose
   package files are those of the uploaded commit): Status: 1 NOTE (new
-  submission; see below). The examples, `\donttest{}` included, ran in 62
-  seconds; the slowest was `sdv_team_tiers()` at 3.5 seconds elapsed (3.0
-  CPU). The PDF and HTML manuals build. Tests: 0 failures, 31 skips, 133
-  passes. They report 1 warning, "package 'ggplot2' was built under R
-  version 4.6.1", from `library(ggplot2)` in a test file: that machine's
+  submission; see below); the detritus check is OK. The examples,
+  `\donttest{}` included, ran in 72 seconds; the slowest was
+  `element_sdv()` at 2.4 seconds elapsed, and none opens a browser. The PDF
+  and HTML manuals build. Tests: 0 failures, 31 skips, 133 passes. They
+  report 1 warning, "package 'ggplot2' was built under R version 4.6.1",
+  from `library(ggplot2)` in a test file: that machine's
   library is shared with R 4.6.1, so it is not raised by the package.
   This check replaces the earlier local checks of 2026-11-25 and
   2026-11-26, on and before 40437009.
@@ -32,7 +56,8 @@ were published only on r-universe.
   windows, macos (x86_64) and macos-arm64: Status: OK. The tests run there
   with `NOT_CRAN=true`: 0 failures, 0 warnings, 2,796 passes (2,794 on
   Windows, with one more skip). eacfbe78 includes every change described
-  below and differs from the uploaded commit only in this file.
+  below; the uploaded commit differs from it only in this file and in the
+  resubmission fixes (the DESCRIPTION wording and four examples).
 * win-builder: not used (it could not be reached on 2026-11-24 or
   2026-11-25).
 
@@ -40,7 +65,8 @@ The uploaded commit differs from 40437009 in package files only by one word
 in NEWS.md ("18 id systems" corrected to 25) and one sentence of help text in
 `?sdv_court_coords` and its roxygen comment in `R/court_coords.R`
 (`nba_shotchartdetail()` now written as `hoopR::nba_shotchartdetail()`, plain
-code text, not a link), and by two test changes. One test in
+code text, not a link), by the resubmission fixes (the DESCRIPTION wording
+and four examples, see Resubmission), and by two test changes. One test in
 `tests/testthat/test-resolve.R` resolved three Yahoo ids under "cfb" and
 checked only the first; it now also checks that the other two are `NA` and
 that the expected "did not resolve" warning is given, so the test run
@@ -48,7 +74,7 @@ reports no warnings. The 'sportyR' tests in `test-surface.R` and
 `test-soccer.R` now skip unless 'sportyR' 2.4.5 or later is installed (the
 version in Suggests), not only when it is missing. These test changes came
 after the GitHub Actions runs on 40437009; the eacfbe78 runs and the
-2026-11-30 local check include them. No R code, data or example changed.
+2026-11-30 local check include them. No R code or data changed.
 
 ## R CMD check results
 
@@ -60,11 +86,11 @@ The incoming check can also report three README URLs as "Forbidden" (HTTP
 403): <https://sportsdataverse.r-universe.dev/sdvplotR>,
 <https://www.npmjs.com/package/@sportsdataverse/sdvplot> and
 <https://www.npmjs.com/package/@sportsdataverse/sdvtables>. These sites
-answer 403 to automated clients. All three open in a web browser. In the
-2026-11-30 local check the incoming check instead listed
-<https://github.com/sportsdataverse/sdvplotR/blob/main/data-raw/theme_bg.R>
-(from `?theme_bg`) with HTTP 503; the file exists, and the URL answered 200
-on three requests right after the check.
+answer 403 to automated clients. All three open in a web browser. The
+local checks of 2026-11-30 instead listed one or two github.com file links
+(a different one each run) with HTTP 503; each file exists and its URL
+answered 200 right after the check. The CRAN pre-test reported no URL
+problem.
 
 The installed size is about 3.5 Mb (help 1.5 Mb, R 1.5 Mb, extdata 0.35 Mb).
 The tarball is 2.2 Mb.

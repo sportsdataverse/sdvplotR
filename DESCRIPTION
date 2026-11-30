@@ -10,10 +10,11 @@ Authors@R: c(
     person("Andrew", "Weatherman", , "andrew@aweatherman.com", role = "aut",
            comment = "Author of the included 'gtUtils' code")
   )
-Description: Sports team logos, wordmarks, player headshots and team
+Description: Sports team logos, word marks, player head shots and team
     colors are drawn in 'ggplot2' plots, 'gt' and 'reactable' tables, and
     interactive 'plotly', 'ggiraph' and 'leaflet' charts and maps. The
-    functions cover the 70 leagues of the SportsDataverse team index, including
+    functions cover the 70 leagues of the 'SportsDataverse' team index,
+    including
     the National Football League, National Basketball Association,
     Women's National Basketball Association, Major League Baseball,
     National Hockey League, college football and basketball, and soccer.
@@ -23,11 +24,11 @@ Description: Sports team logos, wordmarks, player headshots and team
     'sportyR' can be painted in a team's colors. Team identifiers from
     many data providers, including the codes of relocated franchises,
     are resolved to one canonical team id per league through the team
-    index and logo manifest of the SportsDataverse logo archive
+    index and logo manifest of the 'SportsDataverse' logo archive
     <https://github.com/sportsdataverse/sdv-assets>, which the package
     reads at run time and bundles a copy of. The package is built on
     'ggpath', follows the conventions of 'nflplotR' and works with the
-    companion SportsDataverse data packages. It also includes the
+    companion 'SportsDataverse' data packages. It also includes the
     'gtUtils' table themes, color legends, cut lines, significance
     notation, outlier flags and cropping and saving helpers for 'gt'
     tables.

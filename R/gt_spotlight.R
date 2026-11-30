@@ -71,7 +71,9 @@
 #' tbls <- lapply(chunks, function(x) {
 #'   gt(x) |> gt_spotlight(rows = wins >= 12, if_none = "dim")
 #' })
-#' gt_grid(tbls, ncol = 2)
+#' # the grid prints in the viewer, which is a web browser outside RStudio
+#' grid <- gt_grid(tbls, ncol = 2)
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 #'
 #' @seealso [gt_cutline()] for marking a threshold rather than a row.
 #' @import gt
