@@ -35,7 +35,7 @@ url <- paste0(
 windows <- as.data.frame(nflreadr::load_from_url(url))
 stopifnot(nrow(windows) > 0)
 dim(windows)
-#> [1] 28486    20
+#> [1] 29314    20
 names(windows)
 #>  [1] "season"          "entity_type"     "entity_id"       "entity_name"    
 #>  [5] "team_id"         "metric"          "window_unit"     "window_n"       
@@ -58,24 +58,24 @@ Each row is one player or team, one metric and one window size.
 
 count(windows, entity_type, metric, window_unit, window_n)
 #>    entity_type       metric window_unit window_n    n
-#> 1       player          epa       carry       50 2332
-#> 2       player          epa       carry      100 2332
-#> 3       player          epa    dropback       50  763
-#> 4       player          epa    dropback      100  763
-#> 5       player          epa    dropback      300  763
-#> 6       player          epa      target       30 3407
-#> 7       player          epa      target       60 3407
-#> 8       player success_rate       carry       50 2332
-#> 9       player success_rate       carry      100 2332
-#> 10      player success_rate    dropback       50  763
-#> 11      player success_rate    dropback      100  763
-#> 12      player success_rate    dropback      300  763
-#> 13      player success_rate      target       30 3407
-#> 14      player success_rate      target       60 3407
-#> 15        team          epa        play      150  238
-#> 16        team          epa        play      300  238
-#> 17        team success_rate        play      150  238
-#> 18        team success_rate        play      300  238
+#> 1       player          epa       carry       50 2396
+#> 2       player          epa       carry      100 2396
+#> 3       player          epa    dropback       50  799
+#> 4       player          epa    dropback      100  799
+#> 5       player          epa    dropback      300  799
+#> 6       player          epa      target       30 3493
+#> 7       player          epa      target       60 3493
+#> 8       player success_rate       carry       50 2396
+#> 9       player success_rate       carry      100 2396
+#> 10      player success_rate    dropback       50  799
+#> 11      player success_rate    dropback      100  799
+#> 12      player success_rate    dropback      300  799
+#> 13      player success_rate      target       30 3493
+#> 14      player success_rate      target       60 3493
+#> 15        team          epa        play      150  241
+#> 16        team          epa        play      300  241
+#> 17        team success_rate        play      150  241
+#> 18        team success_rate        play      300  241
 ```
 
 This file is the season in progress. The date shows how current it is:
@@ -85,7 +85,7 @@ This file is the season in progress. The date shows how current it is:
 as_of <- unique(windows$as_of_date)
 stopifnot(length(as_of) == 1)
 as_of
-#> [1] "2026-11-24"
+#> [1] "2026-11-28"
 ```
 
 ## Risers and fallers
@@ -115,17 +115,17 @@ movers <- bind_rows(
 ) |>
   select(group, entity_name, prev, cur, n, pct, delta_prev_rank)
 movers
-#>      group              entity_name        prev         cur   n       pct
-#> 1   Risers       Virginia Cavaliers -0.16827140  0.23515721 150 94.782609
-#> 2   Risers       Colorado Buffaloes -0.10731880  0.25330088 150 96.086957
-#> 3   Risers    Texas Southern Tigers -0.34182483 -0.02342592 150 53.913043
-#> 4   Risers  Louisiana Ragin' Cajuns -0.07891319  0.23037692 150 93.478261
-#> 5   Risers Washington State Cougars -0.01021813  0.29829232 150 99.565217
-#> 6  Fallers   Northern Iowa Panthers  0.27039169 -0.29584162 150  7.391304
-#> 7  Fallers             SMU Mustangs  0.32883524 -0.16413949 150 27.826087
-#> 8  Fallers     Holy Cross Crusaders  0.27948097 -0.20416812 150 20.000000
-#> 9  Fallers          Charlotte 49ers  0.09389542 -0.34069515 150  3.043478
-#> 10 Fallers         UTSA Roadrunners  0.21910589 -0.21405025 150 18.260870
+#>      group                  entity_name         prev         cur   n        pct
+#> 1   Risers Northern Arizona Lumberjacks -0.360948924  0.06938308 150 69.5652174
+#> 2   Risers      California Golden Bears -0.363933024  0.02209257 150 60.0000000
+#> 3   Risers            Wisconsin Badgers -0.134216286  0.22637368 150 94.3478261
+#> 4   Risers       Oklahoma State Cowboys  0.005274711  0.35611294 150 99.5652174
+#> 5   Risers          James Madison Dukes -0.057667329  0.28448616 150 97.8260870
+#> 6  Fallers       Northern Iowa Panthers  0.270391692 -0.29584162 150  6.5217391
+#> 7  Fallers         Holy Cross Crusaders  0.279480971 -0.20416812 150 18.6956522
+#> 8  Fallers    Northwestern State Demons -0.131588582 -0.54315963 150  0.0000000
+#> 9  Fallers          Pittsburgh Panthers -0.062059615 -0.47061823 150  0.4347826
+#> 10 Fallers    Eastern Washington Eagles  0.146160803 -0.22776833 150 16.5217391
 #>    delta_prev_rank
 #> 1                1
 #> 2                2

@@ -75,18 +75,18 @@ neighbours <- function(data, team, metric, k = 5) {
 
 focal <- "Illinois"
 neighbours(summaries, focal, "net_adj_epa")
-#>    rank          team     value
-#> 1    30    Louisville 0.1514453
-#> 2    31           LSU 0.1478890
-#> 3    32           TCU 0.1434635
-#> 4    33    Iowa State 0.1385667
-#> 5    34      Virginia 0.1319173
-#> 6    35      Illinois 0.1317980
-#> 7    36    Pittsburgh 0.1257172
-#> 8    37     Tennessee 0.1166576
-#> 9    38  Old Dominion 0.1131164
-#> 10   39 East Carolina 0.1111953
-#> 11   40      NC State 0.1055675
+#>    rank           team      value
+#> 1    34            TCU 0.16028411
+#> 2    35  Arizona State 0.15342735
+#> 3    36  James Madison 0.14911340
+#> 4    37     Iowa State 0.14657864
+#> 5    38            LSU 0.13918826
+#> 6    39       Illinois 0.13082759
+#> 7    40         Kansas 0.12057807
+#> 8    41        Clemson 0.11324288
+#> 9    42    Wake Forest 0.10698867
+#> 10   43 South Carolina 0.10587443
+#> 11   44        Houston 0.09826501
 ```
 
 ## The table
@@ -118,17 +118,17 @@ neighbour_table(summaries, focal, "net_adj_epa", metrics[["net_adj_epa"]])
 | Net adj. EPA/play |  |  |
 |----|----|----|
 | Rank | Team | Value |
-| 30 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/7c/7c5e06bfb990c80176ef56e171bfb2de264355db54c592462d5f8a02404412e8.png)Louisville | 0.151 |
-| 31 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d0/d02e29a9f8824740d848b4a83c574b1c1942ba1cdee61b3ee08611634cc86b46.png)LSU | 0.148 |
-| 32 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/86/864561cb4ebf372171438c038fcf52eac3342a2c1d751e605901e144c70afda0.png)TCU | 0.143 |
-| 33 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8b/8b490fe0621ea18538cf38e2b9c462beff54b26ee4707c54d024547e82e7cd63.png)Iowa State | 0.139 |
-| 34 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d3/d35c8362ad7a6f03b32e30bc0745cb481da320da96010c7327f3c78359ac9fe5.png)Virginia | 0.132 |
-| 35 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/62/62c3b65a1ab3e8cad05832d76dd7b3fb695c8220c07f0fe5aa44ef12abcda56c.png)Illinois | 0.132 |
-| 36 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c2/c283722b1c9f4b47b7361d7d959422225de4ad4682b0eadcd66f707c015506f3.png)Pittsburgh | 0.126 |
-| 37 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/1e/1ef03aa847164f52dee3c8bfea023e3b75915231c01250889a549ae08b2ec9b8.png)Tennessee | 0.117 |
-| 38 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d7/d7715a34978cfdb27bdb863a6c0de3d7a4c122e80de0c72397b8a23aa3d10fa7.png)Old Dominion | 0.113 |
-| 39 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/0a/0ae06f5e6518c5065c93cde42d17853ddc6c6abe56502ef2bbcbf3bd52f9adb5.png)East Carolina | 0.111 |
-| 40 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ee/ee51da26e5cdf389cc787c58478f10bb03503832e35f862b4f208d273819d8ec.png)NC State | 0.106 |
+| 34 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/86/864561cb4ebf372171438c038fcf52eac3342a2c1d751e605901e144c70afda0.png)TCU | 0.160 |
+| 35 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/12/12740d7f76563f339392d50d215e173925114d2ad48d576263165f3b31052998.png)Arizona State | 0.153 |
+| 36 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/58/585459126d87e56750ae902d78b198f63e44b8a6cac5c25b1a6c9483366229f5.png)James Madison | 0.149 |
+| 37 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8b/8b490fe0621ea18538cf38e2b9c462beff54b26ee4707c54d024547e82e7cd63.png)Iowa State | 0.147 |
+| 38 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d0/d02e29a9f8824740d848b4a83c574b1c1942ba1cdee61b3ee08611634cc86b46.png)LSU | 0.139 |
+| 39 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/62/62c3b65a1ab3e8cad05832d76dd7b3fb695c8220c07f0fe5aa44ef12abcda56c.png)Illinois | 0.131 |
+| 40 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e1/e1daa000b25e45917bfaa93464b8725980c8e3c1a859f1fb51174e9d37aee08b.png)Kansas | 0.121 |
+| 41 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/20/20abd84754733106d0b91337456ab631597c159620f9fa3db259da526d5b656d.png)Clemson | 0.113 |
+| 42 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e3/e307401dc8adf24492175e57a95f242b8943fe0fb3121ca84757095e6825d17a.png)Wake Forest | 0.107 |
+| 43 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c9/c9e93c5450038047b77651cc3713964b83147bfd8df1a96d299f1e190aad002c.png)South Carolina | 0.106 |
+| 44 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d8/d8984a3cc57ea50d3002bb08515942af2be523c4fa404a670515da041261980d.png)Houston | 0.098 |
 
 ## Three metrics side by side
 
@@ -157,17 +157,17 @@ Illinois and its neighbours
 | Net adj. EPA/play |  |  |
 |----|----|----|
 | Rank | Team | Value |
-| 30 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/7c/7c5e06bfb990c80176ef56e171bfb2de264355db54c592462d5f8a02404412e8.png)Louisville | 0.151 |
-| 31 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d0/d02e29a9f8824740d848b4a83c574b1c1942ba1cdee61b3ee08611634cc86b46.png)LSU | 0.148 |
-| 32 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/86/864561cb4ebf372171438c038fcf52eac3342a2c1d751e605901e144c70afda0.png)TCU | 0.143 |
-| 33 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8b/8b490fe0621ea18538cf38e2b9c462beff54b26ee4707c54d024547e82e7cd63.png)Iowa State | 0.139 |
-| 34 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d3/d35c8362ad7a6f03b32e30bc0745cb481da320da96010c7327f3c78359ac9fe5.png)Virginia | 0.132 |
-| 35 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/62/62c3b65a1ab3e8cad05832d76dd7b3fb695c8220c07f0fe5aa44ef12abcda56c.png)Illinois | 0.132 |
-| 36 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c2/c283722b1c9f4b47b7361d7d959422225de4ad4682b0eadcd66f707c015506f3.png)Pittsburgh | 0.126 |
-| 37 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/1e/1ef03aa847164f52dee3c8bfea023e3b75915231c01250889a549ae08b2ec9b8.png)Tennessee | 0.117 |
-| 38 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d7/d7715a34978cfdb27bdb863a6c0de3d7a4c122e80de0c72397b8a23aa3d10fa7.png)Old Dominion | 0.113 |
-| 39 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/0a/0ae06f5e6518c5065c93cde42d17853ddc6c6abe56502ef2bbcbf3bd52f9adb5.png)East Carolina | 0.111 |
-| 40 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ee/ee51da26e5cdf389cc787c58478f10bb03503832e35f862b4f208d273819d8ec.png)NC State | 0.106 |
+| 34 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/86/864561cb4ebf372171438c038fcf52eac3342a2c1d751e605901e144c70afda0.png)TCU | 0.160 |
+| 35 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/12/12740d7f76563f339392d50d215e173925114d2ad48d576263165f3b31052998.png)Arizona State | 0.153 |
+| 36 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/58/585459126d87e56750ae902d78b198f63e44b8a6cac5c25b1a6c9483366229f5.png)James Madison | 0.149 |
+| 37 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8b/8b490fe0621ea18538cf38e2b9c462beff54b26ee4707c54d024547e82e7cd63.png)Iowa State | 0.147 |
+| 38 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d0/d02e29a9f8824740d848b4a83c574b1c1942ba1cdee61b3ee08611634cc86b46.png)LSU | 0.139 |
+| 39 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/62/62c3b65a1ab3e8cad05832d76dd7b3fb695c8220c07f0fe5aa44ef12abcda56c.png)Illinois | 0.131 |
+| 40 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e1/e1daa000b25e45917bfaa93464b8725980c8e3c1a859f1fb51174e9d37aee08b.png)Kansas | 0.121 |
+| 41 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/20/20abd84754733106d0b91337456ab631597c159620f9fa3db259da526d5b656d.png)Clemson | 0.113 |
+| 42 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e3/e307401dc8adf24492175e57a95f242b8943fe0fb3121ca84757095e6825d17a.png)Wake Forest | 0.107 |
+| 43 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c9/c9e93c5450038047b77651cc3713964b83147bfd8df1a96d299f1e190aad002c.png)South Carolina | 0.106 |
+| 44 | ![](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d8/d8984a3cc57ea50d3002bb08515942af2be523c4fa404a670515da041261980d.png)Houston | 0.098 |
 
 | Offense EPA/play |  |  |
 |----|----|----|
@@ -227,19 +227,19 @@ data.frame(
   rank = ranks[match(edges, summaries$pos_team)],
   row = unname(vapply(edges, row_of, integer(1), metric = "net_adj_epa"))
 )
-#>                 team rank row
-#> 1         Ohio State    1   1
-#> 2            Indiana    2   2
-#> 3         Notre Dame    3   3
-#> 4              Miami    4   4
-#> 5         Texas Tech    5   5
-#> 6          Texas A&M    6   6
-#> 7  Northern Illinois  131   6
-#> 8            Buffalo  132   7
-#> 9              Akron  133   8
-#> 10        Ball State  134   9
-#> 11       Sam Houston  135  10
-#> 12     Massachusetts  136  11
+#>             team rank row
+#> 1     Notre Dame    1   1
+#> 2     Ohio State    2   2
+#> 3     Texas Tech    3   3
+#> 4        Indiana    4   4
+#> 5         Oregon    5   5
+#> 6          Miami    6   6
+#> 7          Akron  131   6
+#> 8       Syracuse  132   7
+#> 9      Charlotte  133   8
+#> 10    Ball State  134   9
+#> 11   Sam Houston  135  10
+#> 12 Massachusetts  136  11
 ```
 
 ## **Our Authors**

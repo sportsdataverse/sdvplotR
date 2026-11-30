@@ -189,7 +189,7 @@ Magnus).
 ### Teams and identifiers
 
 - [`sdv_resolve()`](https://sdvplotR.sportsdataverse.org/reference/sdv_resolve.md)
-  turns team identifiers from any of 18 id systems (ESPN, nflverse, MLB
+  turns team identifiers from any of 25 id systems (ESPN, nflverse, MLB
   Stats, nba_api, NHL, HockeyTech, CFBD, NCAA, PFF, Sports Reference,
   FanGraphs, names, …) into canonical team ids, using `season` for codes
   reused across eras;
