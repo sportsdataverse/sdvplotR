@@ -37,10 +37,12 @@
 #'   sdv_example_standings, league == "nfl",
 #'   c(team_name, wins, losses, win_pct)
 #' )
-#' gt_theme_preview(
+#' # the preview prints in the viewer, which is a web browser outside RStudio
+#' preview <- gt_theme_preview(
 #'   nfl,
 #'   themes = c("gt_theme_sdv", "gt_theme_kenpom", "gt_theme_athletic")
 #' )
+#' if (interactive()) preview
 #'
 #' @examples
 #' # a subset, saved as one wide image; saving needs a headless Chrome (webshot2)

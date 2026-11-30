@@ -103,7 +103,8 @@ chunks <- split(nfc, ceiling(seq_len(nrow(nfc)) / 4))
 tbls <- lapply(chunks, function(x) {
   gt(x) |> gt_spotlight(rows = wins >= 12, if_none = "dim")
 })
-gt_grid(tbls, ncol = 2)
+grid <- gt_grid(tbls, ncol = 2)
+if (interactive()) grid # the grid prints in the viewer (a browser outside RStudio)
 
 }
 \seealso{

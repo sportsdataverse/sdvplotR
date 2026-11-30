@@ -115,39 +115,45 @@ by_division <- lapply(split(afc, afc$division), function(d) {
     tab_header(title = d$division[[1]])
 })
 
-gt_grid(by_division, ncol = 2)
+# the grid prints in the viewer, which is a web browser outside RStudio
+grid <- gt_grid(by_division, ncol = 2)
+if (interactive()) grid
 
 \donttest{
 # one heading over the whole sheet
-gt_grid(by_division,
+grid <- gt_grid(by_division,
   ncol = 2, title = "The AFC by division",
   subtitle = "2025 NFL regular season", caption = "Data: nflreadr"
 )
+if (interactive()) grid
 
 # a 538-style split caption under the whole sheet
-gt_grid(by_division,
+grid <- gt_grid(by_division,
   ncol = 2,
   title = "The AFC by division",
   caption = gt::md("Teams are grouped by **division**."),
   source_note = "Data: nflreadr | Andrew Weatherman",
   caption_rule = TRUE
 )
+if (interactive()) grid
 
 # tighten the subtitle up under the title, and open the gap to the grid
-gt_grid(by_division,
+grid <- gt_grid(by_division,
   ncol = 2, title = "The AFC", subtitle = "2025 regular season",
   title_style = list(margin_bottom = -2),
   subtitle_style = list(margin_bottom = 24)
 )
+if (interactive()) grid
 
 # styled without writing any css
-gt_grid(by_division,
+grid <- gt_grid(by_division,
   ncol = 2,
   title = "The AFC by division",
   subtitle = "2025 NFL regular season",
   title_style = list(font = "Oswald", size = 34, transform = "uppercase"),
   subtitle_style = list(italic = TRUE, color = "#8A8A8A")
 )
+if (interactive()) grid
 }
 
 # straight to an image; saving needs a headless Chrome (webshot2)
