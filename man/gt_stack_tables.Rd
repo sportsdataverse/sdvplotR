@@ -109,7 +109,7 @@ t2 <- gt(subset(
 
 # the stack prints in the viewer, which is a web browser outside RStudio
 stack <- gt_stack_tables(list(t1, t2))
-if (interactive()) stack
+if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) stack
 
 # one heading over the stack, saved straight to an image; saving needs a
 # headless Chrome (webshot2)

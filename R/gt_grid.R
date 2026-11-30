@@ -73,7 +73,7 @@
 #'
 #' # the grid prints in the viewer, which is a web browser outside RStudio
 #' grid <- gt_grid(by_division, ncol = 2)
-#' if (interactive()) grid
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 #'
 #' \donttest{
 #' # one heading over the whole sheet
@@ -81,7 +81,7 @@
 #'   ncol = 2, title = "The AFC by division",
 #'   subtitle = "2025 NFL regular season", caption = "Data: nflreadr"
 #' )
-#' if (interactive()) grid
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 #'
 #' # a 538-style split caption under the whole sheet
 #' grid <- gt_grid(by_division,
@@ -91,7 +91,7 @@
 #'   source_note = "Data: nflreadr | Andrew Weatherman",
 #'   caption_rule = TRUE
 #' )
-#' if (interactive()) grid
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 #'
 #' # tighten the subtitle up under the title, and open the gap to the grid
 #' grid <- gt_grid(by_division,
@@ -99,7 +99,7 @@
 #'   title_style = list(margin_bottom = -2),
 #'   subtitle_style = list(margin_bottom = 24)
 #' )
-#' if (interactive()) grid
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 #'
 #' # styled without writing any css
 #' grid <- gt_grid(by_division,
@@ -109,7 +109,7 @@
 #'   title_style = list(font = "Oswald", size = 34, transform = "uppercase"),
 #'   subtitle_style = list(italic = TRUE, color = "#8A8A8A")
 #' )
-#' if (interactive()) grid
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) grid
 #' }
 #'
 #' @examples

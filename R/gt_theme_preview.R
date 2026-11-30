@@ -42,7 +42,7 @@
 #'   nfl,
 #'   themes = c("gt_theme_sdv", "gt_theme_kenpom", "gt_theme_athletic")
 #' )
-#' if (interactive()) preview
+#' if (interactive() || identical(Sys.getenv("IN_PKGDOWN"), "true")) preview
 #'
 #' @examples
 #' # a subset, saved as one wide image; saving needs a headless Chrome (webshot2)
