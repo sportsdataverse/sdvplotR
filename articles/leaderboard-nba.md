@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-11-30:** the 2026-27 season through November 28.
+**Updated 2026-11-30:** the 2026-27 season through November 29.
 
 This page is rebuilt every week with the site. It builds the standings
 with offensive, defensive and net ratings, charts net rating with logos
@@ -112,12 +112,12 @@ head(ratings)
 #> # A tibble: 6 × 10
 #>   team      w     l   l10  ortg  drtg   pct   net name         conference
 #>   <chr> <int> <int> <int> <dbl> <dbl> <dbl> <dbl> <chr>        <chr>     
-#> 1 SA       16     4     8  115.  104. 0.8   10.7  Spurs        Western   
-#> 2 LAL      15     4     8  115.  109. 0.789  6.02 Lakers       Western   
+#> 1 SA       17     4     8  115.  104. 0.810 11.2  Spurs        Western   
+#> 2 LAL      16     4     8  115.  109. 0.8    6.13 Lakers       Western   
 #> 3 PHI      16     5     7  113.  112. 0.762  1.23 76ers        Eastern   
 #> 4 HOU      15     5     8  119.  110. 0.75   9.64 Rockets      Western   
-#> 5 MEM      15     5     8  118.  109. 0.75   9.00 Grizzlies    Western   
-#> 6 MIN      14     6     7  112.  103. 0.7    9.37 Timberwolves Western
+#> 5 MIN      15     6     7  112.  103. 0.714  9.75 Timberwolves Western   
+#> 6 MEM      15     6     8  117.  109. 0.714  8.23 Grizzlies    Western
 ```
 
 ## 1. Standings with net rating
