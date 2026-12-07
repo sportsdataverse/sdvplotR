@@ -207,7 +207,7 @@ dir.create(out)
 html <- file.path(out, "nfl_epa_interactive.html")
 htmlwidgets::saveWidget(epa_widget, html, selfcontained = TRUE, title = "NFL offense vs defense")
 round(file.size(html) / 1024) # kilobytes
-#> [1] 8931
+#> [1] 8932
 ```
 
 ## 5. The static version

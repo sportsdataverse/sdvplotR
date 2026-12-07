@@ -336,7 +336,7 @@ with packages the site already uses. The <code>.parquet</code> and
 <span><span class="va">windows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">nflreadr</span><span class="fu">::</span><span class="fu"><a href="https://nflreadr.nflverse.com/reference/load_from_url.html" class="external-link">load_from_url</a></span><span class="op">(</span><span class="va">url</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">windows</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">windows</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 29314    20</span></span>
+<span><span class="co">#&gt; [1] 29358    20</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">windows</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "season"          "entity_type"     "entity_id"       "entity_name"    </span></span>
 <span><span class="co">#&gt;  [5] "team_id"         "metric"          "window_unit"     "window_n"       </span></span>
@@ -362,20 +362,20 @@ events before those.</li>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">windows</span>, <span class="va">entity_type</span>, <span class="va">metric</span>, <span class="va">window_unit</span>, <span class="va">window_n</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    entity_type       metric window_unit window_n    n</span></span>
-<span><span class="co">#&gt; 1       player          epa       carry       50 2396</span></span>
-<span><span class="co">#&gt; 2       player          epa       carry      100 2396</span></span>
+<span><span class="co">#&gt; 1       player          epa       carry       50 2399</span></span>
+<span><span class="co">#&gt; 2       player          epa       carry      100 2399</span></span>
 <span><span class="co">#&gt; 3       player          epa    dropback       50  799</span></span>
 <span><span class="co">#&gt; 4       player          epa    dropback      100  799</span></span>
 <span><span class="co">#&gt; 5       player          epa    dropback      300  799</span></span>
-<span><span class="co">#&gt; 6       player          epa      target       30 3493</span></span>
-<span><span class="co">#&gt; 7       player          epa      target       60 3493</span></span>
-<span><span class="co">#&gt; 8       player success_rate       carry       50 2396</span></span>
-<span><span class="co">#&gt; 9       player success_rate       carry      100 2396</span></span>
+<span><span class="co">#&gt; 6       player          epa      target       30 3501</span></span>
+<span><span class="co">#&gt; 7       player          epa      target       60 3501</span></span>
+<span><span class="co">#&gt; 8       player success_rate       carry       50 2399</span></span>
+<span><span class="co">#&gt; 9       player success_rate       carry      100 2399</span></span>
 <span><span class="co">#&gt; 10      player success_rate    dropback       50  799</span></span>
 <span><span class="co">#&gt; 11      player success_rate    dropback      100  799</span></span>
 <span><span class="co">#&gt; 12      player success_rate    dropback      300  799</span></span>
-<span><span class="co">#&gt; 13      player success_rate      target       30 3493</span></span>
-<span><span class="co">#&gt; 14      player success_rate      target       60 3493</span></span>
+<span><span class="co">#&gt; 13      player success_rate      target       30 3501</span></span>
+<span><span class="co">#&gt; 14      player success_rate      target       60 3501</span></span>
 <span><span class="co">#&gt; 15        team          epa        play      150  241</span></span>
 <span><span class="co">#&gt; 16        team          epa        play      300  241</span></span>
 <span><span class="co">#&gt; 17        team success_rate        play      150  241</span></span>
@@ -414,28 +414,28 @@ average.</p>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">entity_name</span>, <span class="va">prev</span>, <span class="va">cur</span>, <span class="va">n</span>, <span class="va">pct</span>, <span class="va">delta_prev_rank</span><span class="op">)</span></span>
 <span><span class="va">movers</span></span>
-<span><span class="co">#&gt;      group                  entity_name         prev         cur   n        pct</span></span>
-<span><span class="co">#&gt; 1   Risers Northern Arizona Lumberjacks -0.360948924  0.06938308 150 69.5652174</span></span>
-<span><span class="co">#&gt; 2   Risers      California Golden Bears -0.363933024  0.02209257 150 60.0000000</span></span>
-<span><span class="co">#&gt; 3   Risers            Wisconsin Badgers -0.134216286  0.22637368 150 94.3478261</span></span>
-<span><span class="co">#&gt; 4   Risers       Oklahoma State Cowboys  0.005274711  0.35611294 150 99.5652174</span></span>
-<span><span class="co">#&gt; 5   Risers          James Madison Dukes -0.057667329  0.28448616 150 97.8260870</span></span>
-<span><span class="co">#&gt; 6  Fallers       Northern Iowa Panthers  0.270391692 -0.29584162 150  6.5217391</span></span>
-<span><span class="co">#&gt; 7  Fallers         Holy Cross Crusaders  0.279480971 -0.20416812 150 18.6956522</span></span>
-<span><span class="co">#&gt; 8  Fallers    Northwestern State Demons -0.131588582 -0.54315963 150  0.0000000</span></span>
-<span><span class="co">#&gt; 9  Fallers          Pittsburgh Panthers -0.062059615 -0.47061823 150  0.4347826</span></span>
-<span><span class="co">#&gt; 10 Fallers    Eastern Washington Eagles  0.146160803 -0.22776833 150 16.5217391</span></span>
-<span><span class="co">#&gt;    delta_prev_rank</span></span>
-<span><span class="co">#&gt; 1                1</span></span>
-<span><span class="co">#&gt; 2                2</span></span>
-<span><span class="co">#&gt; 3                3</span></span>
-<span><span class="co">#&gt; 4                4</span></span>
-<span><span class="co">#&gt; 5                5</span></span>
-<span><span class="co">#&gt; 6              231</span></span>
-<span><span class="co">#&gt; 7              230</span></span>
-<span><span class="co">#&gt; 8              229</span></span>
-<span><span class="co">#&gt; 9              228</span></span>
-<span><span class="co">#&gt; 10             227</span></span></code></pre></div>
+<span><span class="co">#&gt;      group                   entity_name         prev         cur   n</span></span>
+<span><span class="co">#&gt; 1   Risers  Northern Arizona Lumberjacks -0.350011343  0.07000761 150</span></span>
+<span><span class="co">#&gt; 2   Risers       California Golden Bears -0.362900968  0.00229719 150</span></span>
+<span><span class="co">#&gt; 3   Risers             Wisconsin Badgers -0.138456142  0.22113927 150</span></span>
+<span><span class="co">#&gt; 4   Risers        Oklahoma State Cowboys  0.009826349  0.36242765 150</span></span>
+<span><span class="co">#&gt; 5   Risers Western Illinois Leathernecks -0.328058084  0.00901427 150</span></span>
+<span><span class="co">#&gt; 6  Fallers        Northern Iowa Panthers  0.274094227 -0.29833244 150</span></span>
+<span><span class="co">#&gt; 7  Fallers          Holy Cross Crusaders  0.281381258 -0.20419013 150</span></span>
+<span><span class="co">#&gt; 8  Fallers           Pittsburgh Panthers -0.061527054 -0.47346592 150</span></span>
+<span><span class="co">#&gt; 9  Fallers     Northwestern State Demons -0.124353369 -0.52644861 150</span></span>
+<span><span class="co">#&gt; 10 Fallers     Eastern Washington Eagles  0.146343232 -0.23236861 150</span></span>
+<span><span class="co">#&gt;            pct delta_prev_rank</span></span>
+<span><span class="co">#&gt; 1   69.5652174               1</span></span>
+<span><span class="co">#&gt; 2   56.5217391               2</span></span>
+<span><span class="co">#&gt; 3   94.3478261               3</span></span>
+<span><span class="co">#&gt; 4  100.0000000               4</span></span>
+<span><span class="co">#&gt; 5   57.8260870               5</span></span>
+<span><span class="co">#&gt; 6    6.0869565             231</span></span>
+<span><span class="co">#&gt; 7   18.6956522             230</span></span>
+<span><span class="co">#&gt; 8    0.4347826             229</span></span>
+<span><span class="co">#&gt; 9    0.0000000             228</span></span>
+<span><span class="co">#&gt; 10  13.4782609             227</span></span></code></pre></div>
 <p>The pool holds every team the release covers, FCS programs as well as
 FBS.</p>
 </div>
@@ -1004,9 +1004,9 @@ vision.</p>
 <tr class="gt_row_group_first">
 <td headers="Risers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/10/10f81c2897a6c87d6f569a2b8f89483758f8d666c3fca8600ef581030394f12e.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Northern Arizona Lumberjacks</td>
-<td headers="Risers  prev" class="gt_row gt_right">−0.361</td>
-<td headers="Risers  cur" class="gt_row gt_right">0.069 (n = 150)</td>
-<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.430</td>
+<td headers="Risers  prev" class="gt_row gt_right">−0.350</td>
+<td headers="Risers  cur" class="gt_row gt_right">0.070 (n = 150)</td>
+<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.420</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.6957 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D69494;"></div>
@@ -1017,22 +1017,22 @@ vision.</p>
 <tr>
 <td headers="Risers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e7/e77c7a116c09151929c126691922a76de34689b273f0cf8748097fcbbde087a5.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">California Golden Bears</td>
-<td headers="Risers  prev" class="gt_row gt_right">−0.364</td>
-<td headers="Risers  cur" class="gt_row gt_right">0.022 (n = 150)</td>
-<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.386</td>
+<td headers="Risers  prev" class="gt_row gt_right">−0.363</td>
+<td headers="Risers  cur" class="gt_row gt_right">0.002 (n = 150)</td>
+<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.365</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.6000 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D2AEAE;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.6000 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D2AEAE; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">60</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.5652 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#CFB8B7;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.5652 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#CFB8B7; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">57</div>
 </div></td>
 <td headers="Risers  delta_prev_rank" class="gt_row gt_right">2</td>
 </tr>
 <tr>
 <td headers="Risers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Wisconsin Badgers</td>
-<td headers="Risers  prev" class="gt_row gt_right">−0.134</td>
-<td headers="Risers  cur" class="gt_row gt_right">0.226 (n = 150)</td>
-<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.361</td>
+<td headers="Risers  prev" class="gt_row gt_right">−0.138</td>
+<td headers="Risers  cur" class="gt_row gt_right">0.221 (n = 150)</td>
+<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.360</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9435 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D44656;"></div>
@@ -1043,26 +1043,26 @@ vision.</p>
 <tr>
 <td headers="Risers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3d/3d5ebde2aa002198a95ef2449a139270278cffd31419060b755616b7614697d1.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Oklahoma State Cowboys</td>
-<td headers="Risers  prev" class="gt_row gt_right">0.005</td>
-<td headers="Risers  cur" class="gt_row gt_right">0.356 (n = 150)</td>
-<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.351</td>
+<td headers="Risers  prev" class="gt_row gt_right">0.010</td>
+<td headers="Risers  cur" class="gt_row gt_right">0.362 (n = 150)</td>
+<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.353</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9957 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D22F4A;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.9957 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D22F4A; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">100</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 1.0000 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D22D49;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 1.0000 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D22D49; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">100</div>
 </div></td>
 <td headers="Risers  delta_prev_rank" class="gt_row gt_right">4</td>
 </tr>
 <tr>
 <td headers="Risers  entity_name" class="gt_row gt_left">
-<img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/58/585459126d87e56750ae902d78b198f63e44b8a6cac5c25b1a6c9483366229f5.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">James Madison Dukes</td>
-<td headers="Risers  prev" class="gt_row gt_right">−0.058</td>
-<td headers="Risers  cur" class="gt_row gt_right">0.284 (n = 150)</td>
-<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.342</td>
+<img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2b/2b245a4ddba23d0259bda9a093eea759527f70c0f941f25c0e19c3abe544b5a4.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Western Illinois Leathernecks</td>
+<td headers="Risers  prev" class="gt_row gt_right">−0.328</td>
+<td headers="Risers  cur" class="gt_row gt_right">0.009 (n = 150)</td>
+<td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.337</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9783 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D3384E;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.9783 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D3384E; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">98</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.5783 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D0B4B4;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.5783 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D0B4B4; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">58</div>
 </div></td>
 <td headers="Risers  delta_prev_rank" class="gt_row gt_right">5</td>
 </tr>
@@ -1072,22 +1072,22 @@ vision.</p>
 <tr class="gt_row_group_first">
 <td headers="Fallers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/d3/d34bf2280ad87249efc7f64b99331f21b0be591e74c6f13697701eb954385d77.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Northern Iowa Panthers</td>
-<td headers="Fallers  prev" class="gt_row gt_right">0.270</td>
-<td headers="Fallers  cur" class="gt_row gt_right">−0.296 (n = 150)</td>
-<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.566</td>
+<td headers="Fallers  prev" class="gt_row gt_right">0.274</td>
+<td headers="Fallers  cur" class="gt_row gt_right">−0.298 (n = 150)</td>
+<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.572</td>
 <td headers="Fallers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.0652 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#506EB1;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.0652 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#506EB1; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">7</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.0609 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#4F6DB1;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.0609 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#4F6DB1; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">6</div>
 </div></td>
 <td headers="Fallers  delta_prev_rank" class="gt_row gt_right">231</td>
 </tr>
 <tr>
 <td headers="Fallers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/02/027c38dcc223cca09181ac4b0e56e1a84573a6f121d080b3bac8eea614776d9a.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Holy Cross Crusaders</td>
-<td headers="Fallers  prev" class="gt_row gt_right">0.279</td>
+<td headers="Fallers  prev" class="gt_row gt_right">0.281</td>
 <td headers="Fallers  cur" class="gt_row gt_right">−0.204 (n = 150)</td>
-<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.484</td>
+<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.486</td>
 <td headers="Fallers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.1870 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#7686B8;"></div>
@@ -1097,27 +1097,27 @@ vision.</p>
 </tr>
 <tr>
 <td headers="Fallers  entity_name" class="gt_row gt_left">
-<img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3b/3bef00fc8ed7fd0510580cadd48e93c67b617692bc0732a43d9553e6875677ff.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Northwestern State Demons</td>
-<td headers="Fallers  prev" class="gt_row gt_right">−0.132</td>
-<td headers="Fallers  cur" class="gt_row gt_right">−0.543 (n = 150)</td>
+<img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c2/c283722b1c9f4b47b7361d7d959422225de4ad4682b0eadcd66f707c015506f3.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Pittsburgh Panthers</td>
+<td headers="Fallers  prev" class="gt_row gt_right">−0.062</td>
+<td headers="Fallers  cur" class="gt_row gt_right">−0.473 (n = 150)</td>
 <td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.412</td>
 <td headers="Fallers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.0000 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#3661AD;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.0000 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#3661AD; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">0</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.0043 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#3862AD;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.0043 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#3862AD; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">0</div>
 </div></td>
 <td headers="Fallers  delta_prev_rank" class="gt_row gt_right">229</td>
 </tr>
 <tr>
 <td headers="Fallers  entity_name" class="gt_row gt_left">
-<img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c2/c283722b1c9f4b47b7361d7d959422225de4ad4682b0eadcd66f707c015506f3.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Pittsburgh Panthers</td>
-<td headers="Fallers  prev" class="gt_row gt_right">−0.062</td>
-<td headers="Fallers  cur" class="gt_row gt_right">−0.471 (n = 150)</td>
-<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.409</td>
+<img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3b/3bef00fc8ed7fd0510580cadd48e93c67b617692bc0732a43d9553e6875677ff.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Northwestern State Demons</td>
+<td headers="Fallers  prev" class="gt_row gt_right">−0.124</td>
+<td headers="Fallers  cur" class="gt_row gt_right">−0.526 (n = 150)</td>
+<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.402</td>
 <td headers="Fallers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.0043 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#3862AD;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.0043 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#3862AD; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">0</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.0000 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#3661AD;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.0000 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#3661AD; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">0</div>
 </div></td>
 <td headers="Fallers  delta_prev_rank" class="gt_row gt_right">228</td>
 </tr>
@@ -1125,12 +1125,12 @@ vision.</p>
 <td headers="Fallers  entity_name" class="gt_row gt_left">
 <img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c1/c11f8657322b3ee05d230694fd12d825216c69635ab939bc0ef7593554d29db1.png" style="height:22px;vertical-align:middle;margin-right:0.35em;" alt="">Eastern Washington Eagles</td>
 <td headers="Fallers  prev" class="gt_row gt_right">0.146</td>
-<td headers="Fallers  cur" class="gt_row gt_right">−0.228 (n = 150)</td>
-<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.374</td>
+<td headers="Fallers  cur" class="gt_row gt_right">−0.232 (n = 150)</td>
+<td headers="Fallers  Change" class="gt_row gt_right" style="color: #B2182B;">−0.379</td>
 <td headers="Fallers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.1652 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#7081B7;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.1652 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#7081B7; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">17</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.1348 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#677BB5;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.1348 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#677BB5; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">13</div>
 </div></td>
 <td headers="Fallers  delta_prev_rank" class="gt_row gt_right">227</td>
 </tr>

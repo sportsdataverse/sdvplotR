@@ -35,7 +35,7 @@ url <- paste0(
 windows <- as.data.frame(nflreadr::load_from_url(url))
 stopifnot(nrow(windows) > 0)
 dim(windows)
-#> [1] 29314    20
+#> [1] 29358    20
 names(windows)
 #>  [1] "season"          "entity_type"     "entity_id"       "entity_name"    
 #>  [5] "team_id"         "metric"          "window_unit"     "window_n"       
@@ -58,20 +58,20 @@ Each row is one player or team, one metric and one window size.
 
 count(windows, entity_type, metric, window_unit, window_n)
 #>    entity_type       metric window_unit window_n    n
-#> 1       player          epa       carry       50 2396
-#> 2       player          epa       carry      100 2396
+#> 1       player          epa       carry       50 2399
+#> 2       player          epa       carry      100 2399
 #> 3       player          epa    dropback       50  799
 #> 4       player          epa    dropback      100  799
 #> 5       player          epa    dropback      300  799
-#> 6       player          epa      target       30 3493
-#> 7       player          epa      target       60 3493
-#> 8       player success_rate       carry       50 2396
-#> 9       player success_rate       carry      100 2396
+#> 6       player          epa      target       30 3501
+#> 7       player          epa      target       60 3501
+#> 8       player success_rate       carry       50 2399
+#> 9       player success_rate       carry      100 2399
 #> 10      player success_rate    dropback       50  799
 #> 11      player success_rate    dropback      100  799
 #> 12      player success_rate    dropback      300  799
-#> 13      player success_rate      target       30 3493
-#> 14      player success_rate      target       60 3493
+#> 13      player success_rate      target       30 3501
+#> 14      player success_rate      target       60 3501
 #> 15        team          epa        play      150  241
 #> 16        team          epa        play      300  241
 #> 17        team success_rate        play      150  241
@@ -115,28 +115,28 @@ movers <- bind_rows(
 ) |>
   select(group, entity_name, prev, cur, n, pct, delta_prev_rank)
 movers
-#>      group                  entity_name         prev         cur   n        pct
-#> 1   Risers Northern Arizona Lumberjacks -0.360948924  0.06938308 150 69.5652174
-#> 2   Risers      California Golden Bears -0.363933024  0.02209257 150 60.0000000
-#> 3   Risers            Wisconsin Badgers -0.134216286  0.22637368 150 94.3478261
-#> 4   Risers       Oklahoma State Cowboys  0.005274711  0.35611294 150 99.5652174
-#> 5   Risers          James Madison Dukes -0.057667329  0.28448616 150 97.8260870
-#> 6  Fallers       Northern Iowa Panthers  0.270391692 -0.29584162 150  6.5217391
-#> 7  Fallers         Holy Cross Crusaders  0.279480971 -0.20416812 150 18.6956522
-#> 8  Fallers    Northwestern State Demons -0.131588582 -0.54315963 150  0.0000000
-#> 9  Fallers          Pittsburgh Panthers -0.062059615 -0.47061823 150  0.4347826
-#> 10 Fallers    Eastern Washington Eagles  0.146160803 -0.22776833 150 16.5217391
-#>    delta_prev_rank
-#> 1                1
-#> 2                2
-#> 3                3
-#> 4                4
-#> 5                5
-#> 6              231
-#> 7              230
-#> 8              229
-#> 9              228
-#> 10             227
+#>      group                   entity_name         prev         cur   n
+#> 1   Risers  Northern Arizona Lumberjacks -0.350011343  0.07000761 150
+#> 2   Risers       California Golden Bears -0.362900968  0.00229719 150
+#> 3   Risers             Wisconsin Badgers -0.138456142  0.22113927 150
+#> 4   Risers        Oklahoma State Cowboys  0.009826349  0.36242765 150
+#> 5   Risers Western Illinois Leathernecks -0.328058084  0.00901427 150
+#> 6  Fallers        Northern Iowa Panthers  0.274094227 -0.29833244 150
+#> 7  Fallers          Holy Cross Crusaders  0.281381258 -0.20419013 150
+#> 8  Fallers           Pittsburgh Panthers -0.061527054 -0.47346592 150
+#> 9  Fallers     Northwestern State Demons -0.124353369 -0.52644861 150
+#> 10 Fallers     Eastern Washington Eagles  0.146343232 -0.23236861 150
+#>            pct delta_prev_rank
+#> 1   69.5652174               1
+#> 2   56.5217391               2
+#> 3   94.3478261               3
+#> 4  100.0000000               4
+#> 5   57.8260870               5
+#> 6    6.0869565             231
+#> 7   18.6956522             230
+#> 8    0.4347826             229
+#> 9    0.0000000             228
+#> 10  13.4782609             227
 ```
 
 The pool holds every team the release covers, FCS programs as well as
