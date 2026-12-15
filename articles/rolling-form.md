@@ -35,7 +35,7 @@ url <- paste0(
 windows <- as.data.frame(nflreadr::load_from_url(url))
 stopifnot(nrow(windows) > 0)
 dim(windows)
-#> [1] 29358    20
+#> [1] 30008    20
 names(windows)
 #>  [1] "season"          "entity_type"     "entity_id"       "entity_name"    
 #>  [5] "team_id"         "metric"          "window_unit"     "window_n"       
@@ -58,24 +58,24 @@ Each row is one player or team, one metric and one window size.
 
 count(windows, entity_type, metric, window_unit, window_n)
 #>    entity_type       metric window_unit window_n    n
-#> 1       player          epa       carry       50 2399
-#> 2       player          epa       carry      100 2399
-#> 3       player          epa    dropback       50  799
-#> 4       player          epa    dropback      100  799
-#> 5       player          epa    dropback      300  799
-#> 6       player          epa      target       30 3501
-#> 7       player          epa      target       60 3501
-#> 8       player success_rate       carry       50 2399
-#> 9       player success_rate       carry      100 2399
-#> 10      player success_rate    dropback       50  799
-#> 11      player success_rate    dropback      100  799
-#> 12      player success_rate    dropback      300  799
-#> 13      player success_rate      target       30 3501
-#> 14      player success_rate      target       60 3501
-#> 15        team          epa        play      150  241
-#> 16        team          epa        play      300  241
-#> 17        team success_rate        play      150  241
-#> 18        team success_rate        play      300  241
+#> 1       player          epa       carry       50 2455
+#> 2       player          epa       carry      100 2455
+#> 3       player          epa    dropback       50  816
+#> 4       player          epa    dropback      100  816
+#> 5       player          epa    dropback      300  816
+#> 6       player          epa      target       30 3580
+#> 7       player          epa      target       60 3580
+#> 8       player success_rate       carry       50 2455
+#> 9       player success_rate       carry      100 2455
+#> 10      player success_rate    dropback       50  816
+#> 11      player success_rate    dropback      100  816
+#> 12      player success_rate    dropback      300  816
+#> 13      player success_rate      target       30 3580
+#> 14      player success_rate      target       60 3580
+#> 15        team          epa        play      150  243
+#> 16        team          epa        play      300  243
+#> 17        team success_rate        play      150  243
+#> 18        team success_rate        play      300  243
 ```
 
 This file is the season in progress. The date shows how current it is:
@@ -85,7 +85,7 @@ This file is the season in progress. The date shows how current it is:
 as_of <- unique(windows$as_of_date)
 stopifnot(length(as_of) == 1)
 as_of
-#> [1] "2026-11-28"
+#> [1] "2026-12-12"
 ```
 
 ## Risers and fallers
@@ -106,7 +106,7 @@ pool <- windows |>
   mutate(pct = 100 * percent_rank(cur))
 stopifnot(all(pool$n == 150), !anyDuplicated(pool$entity_id))
 nrow(pool)
-#> [1] 231
+#> [1] 233
 
 movers <- bind_rows(
   Risers = slice_max(pool, delta_prev, n = 5, with_ties = FALSE),
@@ -115,28 +115,28 @@ movers <- bind_rows(
 ) |>
   select(group, entity_name, prev, cur, n, pct, delta_prev_rank)
 movers
-#>      group                   entity_name         prev         cur   n
-#> 1   Risers  Northern Arizona Lumberjacks -0.350011343  0.07000761 150
-#> 2   Risers       California Golden Bears -0.362900968  0.00229719 150
-#> 3   Risers             Wisconsin Badgers -0.138456142  0.22113927 150
-#> 4   Risers        Oklahoma State Cowboys  0.009826349  0.36242765 150
-#> 5   Risers Western Illinois Leathernecks -0.328058084  0.00901427 150
-#> 6  Fallers        Northern Iowa Panthers  0.274094227 -0.29833244 150
-#> 7  Fallers          Holy Cross Crusaders  0.281381258 -0.20419013 150
-#> 8  Fallers           Pittsburgh Panthers -0.061527054 -0.47346592 150
-#> 9  Fallers     Northwestern State Demons -0.124353369 -0.52644861 150
-#> 10 Fallers     Eastern Washington Eagles  0.146343232 -0.23236861 150
-#>            pct delta_prev_rank
-#> 1   69.5652174               1
-#> 2   56.5217391               2
-#> 3   94.3478261               3
-#> 4  100.0000000               4
-#> 5   57.8260870               5
-#> 6    6.0869565             231
-#> 7   18.6956522             230
-#> 8    0.4347826             229
-#> 9    0.0000000             228
-#> 10  13.4782609             227
+#>      group                   entity_name        prev         cur   n        pct
+#> 1   Risers Stephen F. Austin Lumberjacks -0.41628297  0.18113515 150 85.3448276
+#> 2   Risers         Austin Peay Governors -0.23209485  0.27530237 150 96.9827586
+#> 3   Risers  Northern Arizona Lumberjacks -0.24608819  0.20172941 150 89.2241379
+#> 4   Risers       California Golden Bears -0.36290097  0.00229719 150 54.3103448
+#> 5   Risers             Wisconsin Badgers -0.13845614  0.22113927 150 93.5344828
+#> 6  Fallers        Northern Iowa Panthers  0.27409423 -0.29833244 150  6.4655172
+#> 7  Fallers          Holy Cross Crusaders  0.28546806 -0.20419013 150 17.6724138
+#> 8  Fallers           Pittsburgh Panthers -0.06152705 -0.47346592 150  0.4310345
+#> 9  Fallers     Northwestern State Demons -0.14072134 -0.52139716 150  0.0000000
+#> 10 Fallers     Eastern Washington Eagles  0.13787746 -0.23460142 150 12.5000000
+#>    delta_prev_rank
+#> 1                1
+#> 2                2
+#> 3                3
+#> 4                4
+#> 5                5
+#> 6              233
+#> 7              232
+#> 8              231
+#> 9              230
+#> 10             229
 ```
 
 The pool holds every team the release covers, FCS programs as well as

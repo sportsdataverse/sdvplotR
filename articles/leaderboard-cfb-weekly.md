@@ -2,7 +2,8 @@
 
 On this page
 
-**Updated 2026-12-07:** the 2026 season through week 14.
+**Updated 2026-12-15:** the 2026 regular season is final; bowls and the
+playoff are under way.
 
 This page is rebuilt every week with the site. It rates every FBS team
 by opponent-adjusted EPA per play, a simple cousin of SP+ built from the
@@ -170,12 +171,12 @@ head(top25)
 #> # A tibble: 6 × 9
 #>    rank logo        school      conf_logo  conference record   off     dfn   net
 #>   <int> <chr>       <chr>       <chr>      <chr>      <chr>  <dbl>   <dbl> <dbl>
-#> 1     1 Wake Forest Wake Forest ACC        ACC        12-1   0.250 -0.116  0.366
+#> 1     1 Wake Forest Wake Forest ACC        ACC        12-1   0.251 -0.116  0.366
 #> 2     2 Georgia     Georgia     SEC        SEC        12-1   0.220 -0.146  0.365
-#> 3     3 Notre Dame  Notre Dame  FBS Indep. FBS Indep. 11-1   0.216 -0.114  0.330
-#> 4     4 Miami       Miami       ACC        ACC        11-2   0.308  0.0417 0.266
-#> 5     5 LSU         LSU         SEC        SEC        7-5    0.119 -0.136  0.254
-#> 6     6 Utah        Utah        Big 12     Big 12     13-0   0.214 -0.0401 0.254
+#> 3     3 Notre Dame  Notre Dame  FBS Indep. FBS Indep. 11-1   0.215 -0.114  0.329
+#> 4     4 Miami       Miami       ACC        ACC        11-2   0.308  0.0420 0.266
+#> 5     5 LSU         LSU         SEC        SEC        7-5    0.119 -0.135  0.254
+#> 6     6 Utah        Utah        Big 12     Big 12     13-0   0.214 -0.0399 0.254
 ```
 
 sdvplotR has a row for every FBS conference too, so
