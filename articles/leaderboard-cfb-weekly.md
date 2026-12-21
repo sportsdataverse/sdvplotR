@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-15:** the 2026 regular season is final; bowls and the
+**Updated 2026-12-21:** the 2026 regular season is final; bowls and the
 playoff are under way.
 
 This page is rebuilt every week with the site. It rates every FBS team
@@ -169,14 +169,14 @@ top25 <- ratings |>
   select(rank, logo, school, conf_logo, conference, record, off, dfn, net)
 head(top25)
 #> # A tibble: 6 × 9
-#>    rank logo        school      conf_logo  conference record   off     dfn   net
-#>   <int> <chr>       <chr>       <chr>      <chr>      <chr>  <dbl>   <dbl> <dbl>
-#> 1     1 Wake Forest Wake Forest ACC        ACC        12-1   0.251 -0.116  0.366
-#> 2     2 Georgia     Georgia     SEC        SEC        12-1   0.220 -0.146  0.365
-#> 3     3 Notre Dame  Notre Dame  FBS Indep. FBS Indep. 11-1   0.215 -0.114  0.329
-#> 4     4 Miami       Miami       ACC        ACC        11-2   0.308  0.0420 0.266
-#> 5     5 LSU         LSU         SEC        SEC        7-5    0.119 -0.135  0.254
-#> 6     6 Utah        Utah        Big 12     Big 12     13-0   0.214 -0.0399 0.254
+#>    rank logo        school      conf_logo conference record   off      dfn   net
+#>   <int> <chr>       <chr>       <chr>     <chr>      <chr>  <dbl>    <dbl> <dbl>
+#> 1     1 Notre Dame  Notre Dame  FBS Inde… FBS Indep. 11-1   0.239 -0.167   0.406
+#> 2     2 Wake Forest Wake Forest ACC       ACC        12-1   0.253 -0.138   0.391
+#> 3     3 Georgia     Georgia     SEC       SEC        12-1   0.214 -0.153   0.367
+#> 4     4 Miami       Miami       ACC       ACC        12-2   0.280 -0.00296 0.283
+#> 5     5 LSU         LSU         SEC       SEC        7-5    0.127 -0.138   0.265
+#> 6     6 Liberty     Liberty     CUSA      CUSA       11-2   0.194 -0.0612  0.255
 ```
 
 sdvplotR has a row for every FBS conference too, so

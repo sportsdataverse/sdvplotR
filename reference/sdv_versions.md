@@ -32,7 +32,7 @@ sdv_versions()
 #> [1] "live"
 #> 
 #> $manifest_rows
-#> [1] 48903
+#> [1] 49031
 #> 
 #> $manifest_source
 #> [1] "live"

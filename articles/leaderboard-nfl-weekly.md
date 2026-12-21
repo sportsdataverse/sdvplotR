@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-15:** the 2026 season through week 14 (208 games).
+**Updated 2026-12-21:** the 2026 season through week 15 (223 games).
 
 This page is rebuilt every week with the site. It finds the latest NFL
 season with play-by-play, ranks every team by EPA (expected points
@@ -138,14 +138,14 @@ power <- per_play(per_game) |>
   select(rank, team, name, record, diff, off_epa, def_epa, net, last3)
 head(power)
 #> # A tibble: 6 × 9
-#>    rank team  name    record  diff off_epa def_epa    net   last3
-#>   <int> <chr> <chr>   <chr>  <int>   <dbl>   <dbl>  <dbl>   <dbl>
-#> 1     1 SF    49ers   12-1     138  0.189  -0.0187 0.208   0.194 
-#> 2     2 KC    Chiefs  9-4      102  0.102  -0.0671 0.169   0.0549
-#> 3     3 JAX   Jaguars 9-4      137  0.0650 -0.0825 0.148   0.0594
-#> 4     4 LA    Rams    7-6       52  0.0546 -0.0466 0.101  -0.0869
-#> 5     5 CIN   Bengals 9-4       86  0.110   0.0123 0.0974 -0.0128
-#> 6     6 BUF   Bills   11-2     109  0.116   0.0209 0.0947 -0.0469
+#>    rank team  name     record  diff off_epa def_epa    net   last3
+#>   <int> <chr> <chr>    <chr>  <int>   <dbl>   <dbl>  <dbl>   <dbl>
+#> 1     1 SF    49ers    13-1     148  0.182  -0.0282 0.211   0.255 
+#> 2     2 KC    Chiefs   9-4      102  0.102  -0.0671 0.169   0.0549
+#> 3     3 JAX   Jaguars  10-4     143  0.0453 -0.102  0.147   0.0671
+#> 4     4 LA    Rams     8-6       59  0.0664 -0.0333 0.0996 -0.0969
+#> 5     5 BUF   Bills    12-2     115  0.125   0.0347 0.0905  0.0112
+#> 6     6 SEA   Seahawks 9-5      107  0.0314 -0.0579 0.0892  0.267
 ```
 
 ``` r
@@ -257,7 +257,7 @@ qbs <- qbs |>
   left_join(full_names, by = "id") |>
   mutate(name = coalesce(full_name, name))
 nrow(qbs)
-#> [1] 30
+#> [1] 29
 ```
 
 ``` r
@@ -289,24 +289,24 @@ qbs |>
 
 | NFL quarterbacks by EPA per dropback, 2026 |  |  |  |  |  |  |  |  |  |
 |----|----|----|----|----|----|----|----|----|----|
-| Minimum 195 dropbacks, through week 14 |  |  |  |  |  |  |  |  |  |
+| Minimum 210 dropbacks, through week 15 |  |  |  |  |  |  |  |  |  |
 |  |  | Quarterback |  | Dropbacks | EPA/db | CPOE | Success | TD | INT |
-| 1 | ![Player 00-0037834 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/xs2fyj1sqdgwvt9ihbri.png) | Brock Purdy | ![San Francisco 49ers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/82/82ae812f6c15718ce5abdd402863e8b4553fa9971e4baa5d45ff585c52948a45.png) | 396 | 0.356 | +6.9 | 57.8% | 29 | 5 |
-| 2 | ![Player 00-0036442 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/gnnvcgui1cijybukk2w7.png) | Joe Burrow | ![Cincinnati Bengals](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8e/8e549c0ecac92453140370b2aef3e4a140139b50d16e92507532e8ee49930d4e.png) | 522 | 0.194 | +7.6 | 53.4% | 30 | 7 |
-| 3 | ![Player 00-0034857 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/ynrhq9iv30ysjpwmrfdv.png) | Josh Allen | ![Buffalo Bills](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/79/79b71e2f536ee29f9d23834e89828883af2d95bf6968cbd07a505444229cdd20.png) | 449 | 0.191 | +1.1 | 50.3% | 20 | 13 |
-| 4 | ![Player 00-0033106 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/kaicbot8qhzrvddilbtp.png) | Jared Goff | ![Detroit Lions](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/97/9776b567ebab0bd3640165e915d948d8e736e35967dfc19ce62b967cfe7b4eb1.png) | 467 | 0.190 | +1.2 | 51.4% | 24 | 5 |
-| 5 | ![Player 00-0033077 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/yvscmqq1qki8zfsemmcd.png) | Dak Prescott | ![Dallas Cowboys](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/f4/f4ea9a2ec7d7d500f08db94c8c6f1b23f75361ffe39c4d4b480a684a511ce61e.png) | 526 | 0.182 | +1.4 | 50.6% | 28 | 9 |
+| 1 | ![Player 00-0037834 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/xs2fyj1sqdgwvt9ihbri.png) | Brock Purdy | ![San Francisco 49ers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/82/82ae812f6c15718ce5abdd402863e8b4553fa9971e4baa5d45ff585c52948a45.png) | 433 | 0.347 | +6.7 | 58.2% | 32 | 6 |
+| 2 | ![Player 00-0034857 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/ynrhq9iv30ysjpwmrfdv.png) | Josh Allen | ![Buffalo Bills](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/79/79b71e2f536ee29f9d23834e89828883af2d95bf6968cbd07a505444229cdd20.png) | 484 | 0.208 | +1.2 | 50.2% | 24 | 14 |
+| 3 | ![Player 00-0036442 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/gnnvcgui1cijybukk2w7.png) | Joe Burrow | ![Cincinnati Bengals](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8e/8e549c0ecac92453140370b2aef3e4a140139b50d16e92507532e8ee49930d4e.png) | 560 | 0.184 | +6.8 | 53.0% | 32 | 8 |
+| 4 | ![Player 00-0033106 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/kaicbot8qhzrvddilbtp.png) | Jared Goff | ![Detroit Lions](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/97/9776b567ebab0bd3640165e915d948d8e736e35967dfc19ce62b967cfe7b4eb1.png) | 494 | 0.182 | +1.2 | 51.0% | 24 | 5 |
+| 5 | ![Player 00-0033077 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/yvscmqq1qki8zfsemmcd.png) | Dak Prescott | ![Dallas Cowboys](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/f4/f4ea9a2ec7d7d500f08db94c8c6f1b23f75361ffe39c4d4b480a684a511ce61e.png) | 558 | 0.180 | +1.1 | 50.7% | 28 | 9 |
 | 6 | ![Player 00-0039851 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/mkauzrg7vo8lfziigsbg.png) | Drake Maye | ![New England Patriots](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/da/dac19aa9a573dcf9075e2422bee3e35a4955b9ab494bb3191ab3bacfd3609729.png) | 324 | 0.176 | +7.0 | 50.6% | 18 | 11 |
-| 7 | ![Player 00-0033873 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/wdckwtob1lybvkmxnf7p.png) | Patrick Mahomes | ![Kansas City Chiefs](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3d/3d77958dc6373768919bb2681cbe1b143f56c07a1f013460def665a5026a7f3d.png) | 481 | 0.167 | +1.2 | 50.9% | 24 | 8 |
-| 8 | ![Player 00-0036971 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/k9uzdernqkx7oquy7dkg.png) | Trevor Lawrence | ![Jacksonville Jaguars](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/15/15cb9a1c77ebfaea885d0d3a34f33dabc4e6a00eb7d5462148fceed641d49397.png) | 439 | 0.154 | +2.1 | 49.2% | 23 | 11 |
-| 9 | ![Player 00-0039918 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/h4qs11kutwiw7whekmyt.png) | Caleb Williams | ![Chicago Bears](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/fd/fd7b5a207b9ad443f950b384d43dba6cb367c5737ad50a51a15e3893fa31753b.png) | 367 | 0.152 | +2.5 | 47.7% | 17 | 7 |
-| 10 | ![Player 00-0036264 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/thz8stjkbjwddxqnozi5.png) | Jordan Love | ![Green Bay Packers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/7e/7ea8154cdbff5db84d248f235c1f1c78a1a8b4cb8c14335b5886ec10ee20b00e.png) | 495 | 0.144 | +0.9 | 45.1% | 27 | 10 |
-| 11 | ![Player 00-0039163 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/tt4zrtxlhifaljhj0rn7.png) | C.J. Stroud | ![Houston Texans](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/54/54b0fe559761860e4953851c197d995b2f9c0c4e278164edda7b608ffd64f39b.png) | 523 | 0.127 | +1.1 | 46.3% | 26 | 6 |
-| 12 | ![Player 00-0029604 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/flrd5rbq2tiqee9qoddi.png) | Kirk Cousins | ![Minnesota Vikings](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/72/72759956b149bc1c9496ea6ebb9a6ae34093dfed371cc6abb425c13f14f53448.png) | 522 | 0.114 | +0.2 | 48.1% | 25 | 14 |
-| 13 | ![Player 00-0039150 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/vcvhmxvxw2a3armle0af.png) | Bryce Young | ![Carolina Panthers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2c/2cebc1bbdcfd89f28c1578b397f440d229d93fa9a30bfa1193cc286482c82298.png) | 514 | 0.086 | +2.0 | 45.3% | 26 | 7 |
-| 14 | ![Player 00-0039923 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/eeecyzrxuih3pv2sywvx.png) | J.J. McCarthy | ![New York Giants](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/62/62e361850e7ba3a50dfd09cbb38429e994d1c23b0f999c74421f10e37c7067e7.png) | 258 | 0.085 | −2.4 | 41.5% | 7 | 6 |
-| 15 | ![Player 00-0026498 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/jwpkjfrkzufdyh8u1mg7.png) | Matthew Stafford | ![Los Angeles Rams](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e2/e289b738a5e1259cccea921bee02eec881d35b4241761a8c4e12fe5964cab75c.png) | 479 | 0.076 | −0.1 | 48.0% | 20 | 13 |
-| 16 | ![Player 00-0030565 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/q8wfqvmy7cwxdi35dtby.png) | Geno Smith | ![New York Jets](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/5d/5de8d029f3602c97ffe02bd636eb2630e55d019d1a37cf819d3b9e39a219487b.png) | 423 | 0.060 | +2.7 | 45.2% | 17 | 3 |
+| 7 | ![Player 00-0039918 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/h4qs11kutwiw7whekmyt.png) | Caleb Williams | ![Chicago Bears](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/fd/fd7b5a207b9ad443f950b384d43dba6cb367c5737ad50a51a15e3893fa31753b.png) | 411 | 0.167 | +4.1 | 48.4% | 18 | 7 |
+| 8 | ![Player 00-0033873 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/wdckwtob1lybvkmxnf7p.png) | Patrick Mahomes | ![Kansas City Chiefs](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3d/3d77958dc6373768919bb2681cbe1b143f56c07a1f013460def665a5026a7f3d.png) | 481 | 0.167 | +1.2 | 50.9% | 24 | 8 |
+| 9 | ![Player 00-0036264 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/thz8stjkbjwddxqnozi5.png) | Jordan Love | ![Green Bay Packers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/7e/7ea8154cdbff5db84d248f235c1f1c78a1a8b4cb8c14335b5886ec10ee20b00e.png) | 530 | 0.157 | +0.7 | 46.2% | 29 | 10 |
+| 10 | ![Player 00-0036971 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/k9uzdernqkx7oquy7dkg.png) | Trevor Lawrence | ![Jacksonville Jaguars](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/15/15cb9a1c77ebfaea885d0d3a34f33dabc4e6a00eb7d5462148fceed641d49397.png) | 439 | 0.154 | +2.1 | 49.2% | 23 | 11 |
+| 11 | ![Player 00-0039150 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/vcvhmxvxw2a3armle0af.png) | Bryce Young | ![Carolina Panthers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2c/2cebc1bbdcfd89f28c1578b397f440d229d93fa9a30bfa1193cc286482c82298.png) | 546 | 0.124 | +2.5 | 46.0% | 30 | 7 |
+| 12 | ![Player 00-0039923 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/eeecyzrxuih3pv2sywvx.png) | J.J. McCarthy | ![New York Giants](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/62/62e361850e7ba3a50dfd09cbb38429e994d1c23b0f999c74421f10e37c7067e7.png) | 279 | 0.104 | −2.1 | 41.6% | 8 | 6 |
+| 13 | ![Player 00-0039163 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/tt4zrtxlhifaljhj0rn7.png) | C.J. Stroud | ![Houston Texans](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/54/54b0fe559761860e4953851c197d995b2f9c0c4e278164edda7b608ffd64f39b.png) | 572 | 0.093 | +0.6 | 45.3% | 27 | 8 |
+| 14 | ![Player 00-0029604 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/flrd5rbq2tiqee9qoddi.png) | Kirk Cousins | ![Minnesota Vikings](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/72/72759956b149bc1c9496ea6ebb9a6ae34093dfed371cc6abb425c13f14f53448.png) | 572 | 0.092 | +1.0 | 48.4% | 28 | 16 |
+| 15 | ![Player 00-0026498 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/jwpkjfrkzufdyh8u1mg7.png) | Matthew Stafford | ![Los Angeles Rams](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e2/e289b738a5e1259cccea921bee02eec881d35b4241761a8c4e12fe5964cab75c.png) | 507 | 0.085 | +0.9 | 48.1% | 22 | 13 |
+| 16 | ![Player 00-0030565 headshot](https://static.www.nfl.com/image/upload/t_headshot_desktop/f_auto/league/q8wfqvmy7cwxdi35dtby.png) | Geno Smith | ![New York Jets](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/5d/5de8d029f3602c97ffe02bd636eb2630e55d019d1a37cf819d3b9e39a219487b.png) | 448 | 0.072 | +3.3 | 46.0% | 19 | 4 |
 | Data: nflverse play-by-play via nflreadr \| Viz: sdvplotR |  |  |  |  |  |  |  |  |  |
 
 The same quarterbacks on the two axes, each drawn as his headshot. Up
