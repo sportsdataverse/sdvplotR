@@ -15,7 +15,7 @@ understands, and how to tell sdvplotR which provider’s ids you have.
 ## The leagues
 
 [`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
-returns the 70 league keys of the SportsDataverse team index, the same
+returns the 80 league keys of the SportsDataverse team index, the same
 index sdvplot (Python) and sdvplot-js read:
 
 ``` r
@@ -23,22 +23,24 @@ index sdvplot (Python) and sdvplot-js read:
 sdv_leagues()
 #>  [1] "aaf"           "aba"           "acb"           "ahl"          
 #>  [5] "ajhl"          "bbl"           "bchl"          "bleague"      
-#>  [9] "bnxt"          "cchl"          "cebl"          "cfb"          
-#> [13] "cfl"           "chl"           "cricket"       "dbbl"         
-#> [17] "dbl"           "easl"          "echl"          "elh"          
-#> [21] "euroleague"    "f1"            "feb"           "fiba"         
-#> [25] "gojhl"         "ha"            "ibba"          "iihf"         
-#> [29] "kbl"           "kijhl"         "kzs"           "lba"          
-#> [33] "lkl"           "magnus"        "mbb"           "mhl"          
-#> [37] "milb"          "mjhl"          "mlb"           "nba"          
-#> [41] "nbagl"         "nbl"           "nbl_au"        "ncaa_baseball"
-#> [45] "ncaa_mhockey"  "ncaa_softball" "ncaa_whockey"  "nfl"          
-#> [49] "nhl"           "nojhl"         "ohl"           "ojhl"         
-#> [53] "phf"           "pwhl"          "qmjhl"         "shl"          
-#> [57] "sjhl"          "soccer"        "sphl"          "ufl"          
-#> [61] "usfl"          "ushl"          "vijhl"         "vtb"          
-#> [65] "wbb"           "whl"           "wjbl"          "wnba"         
-#> [69] "wnbl"          "xfl"
+#>  [9] "bnxt"          "cba"           "cchl"          "cebl"         
+#> [13] "cfb"           "cfl"           "chl"           "cricket"      
+#> [17] "dbbl"          "dbl"           "del"           "easl"         
+#> [21] "echl"          "eihl"          "elh"           "euroleague"   
+#> [25] "f1"            "feb"           "fiba"          "gojhl"        
+#> [29] "ha"            "ibba"          "icehl"         "iihf"         
+#> [33] "kbl"           "kijhl"         "kzs"           "lba"          
+#> [37] "liiga"         "lkl"           "magnus"        "mbb"          
+#> [41] "metal"         "mhl"           "milb"          "mjhl"         
+#> [45] "mlb"           "nba"           "nbagl"         "nbl"          
+#> [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"
+#> [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           
+#> [57] "nojhl"         "ohl"           "ojhl"          "phf"          
+#> [61] "plg"           "pwhl"          "qmjhl"         "shl"          
+#> [65] "sihf"          "sjhl"          "soccer"        "sphl"         
+#> [69] "tpbl"          "ufl"           "usfl"          "ushl"         
+#> [73] "vijhl"         "vtb"           "wbb"           "whl"          
+#> [77] "wjbl"          "wnba"          "wnbl"          "xfl"
 ```
 
 They fall into a few families:
@@ -56,7 +58,7 @@ They fall into a few families:
 - **Soccer, cricket and motorsport:** `"soccer"` (every ESPN
   competition), `"cricket"`, `"f1"`.
 - **International basketball and hockey:** the national teams of
-  `"fiba"` and `"iihf"`, `"easl"`, `"lba"`, ESPN’s NBL (`"nbl"`), and 21
+  `"fiba"` and `"iihf"`, `"easl"`, `"lba"`, ESPN’s NBL (`"nbl"`), and 31
   more international basketball and European hockey leagues, listed
   below with the ids they use.
 
@@ -94,16 +96,19 @@ knitr::kable(data.frame(
 | bchl | 23 | hockeytech, name, team_id |
 | bleague | 58 | name, team_id |
 | bnxt | 23 | name, team_id |
+| cba | 20 | name, team_id |
 | cchl | 13 | hockeytech, name, team_id |
 | cebl | 15 | name, team_id |
-| cfb | 687 | cbs, cfbd, espn, espn_abbr, fox, name, ncaa, on3, sdvplotr, sports247, team_id, yahoo |
+| cfb | 688 | cbs, cfbd, espn, espn_abbr, fox, name, ncaa, on3, sdvplotr, sports247, team_id, yahoo |
 | cfl | 9 | espn, espn_abbr, name, team_id |
 | chl | 41 | hockeytech, name, team_id |
 | cricket | 111 | cricinfo, name, team_id |
 | dbbl | 12 | name, team_id |
 | dbl | 12 | name, team_id |
+| del | 14 | name, team_id |
 | easl | 12 | name, team_id |
 | echl | 59 | hockeytech, name, team_id |
+| eihl | 10 | name, team_id |
 | elh | 14 | name, team_id |
 | euroleague | 89 | name, team_id |
 | f1 | 31 | name, team_id |
@@ -112,14 +117,17 @@ knitr::kable(data.frame(
 | gojhl | 45 | hockeytech, name, team_id |
 | ha | 40 | name, team_id |
 | ibba | 21 | name, team_id |
+| icehl | 14 | name, team_id |
 | iihf | 16 | espn, espn_abbr, name, team_id |
 | kbl | 10 | name, team_id |
 | kijhl | 23 | hockeytech, name, team_id |
 | kzs | 11 | name, team_id |
 | lba | 24 | name, team_id |
+| liiga | 17 | name, team_id |
 | lkl | 10 | name, team_id |
 | magnus | 23 | name, team_id |
 | mbb | 366 | espn, espn_abbr, fox, kenpom, name, ncaa, on3, sdvplotr, sports247, team_id, torvik, yahoo |
+| metal | 9 | name, team_id |
 | mhl | 13 | hockeytech, name, team_id |
 | milb | 286 | mlbstats, name, team_id |
 | mjhl | 19 | hockeytech, name, team_id |
@@ -134,16 +142,20 @@ knitr::kable(data.frame(
 | ncaa_whockey | 48 | espn, espn_abbr, name, team_id |
 | nfl | 32 | bref, cbs, espn, espn_abbr, fox, name, nflverse, sdvplotr, sportsipy, team_id, yahoo |
 | nhl | 32 | cbs, espn, espn_abbr, fox, name, nhl, nhl_id, sdvplotr, team_id, yahoo |
+| nl | 14 | name, team_id |
 | nojhl | 27 | hockeytech, name, team_id |
 | ohl | 27 | hockeytech, name, team_id |
 | ojhl | 28 | hockeytech, name, team_id |
 | phf | 8 | name, team_id |
+| plg | 8 | name, team_id |
 | pwhl | 12 | hockeytech, name, team_id |
 | qmjhl | 26 | hockeytech, name, team_id |
 | shl | 25 | name, team_id |
+| sihf | 14 | name, team_id |
 | sjhl | 13 | hockeytech, name, team_id |
-| soccer | 2681 | name, team_id |
+| soccer | 2709 | name, team_id |
 | sphl | 16 | hockeytech, name, team_id |
+| tpbl | 7 | name, team_id |
 | ufl | 11 | espn, espn_abbr, name, team_id |
 | usfl | 9 | name, team_id |
 | ushl | 17 | hockeytech, name, team_id |
@@ -163,7 +175,7 @@ KenPom, Torvik, Fox, Yahoo, 247Sports and On3 ids.
 
 ## The international basketball and European hockey leagues
 
-These 21 leagues carry only `team_id` and `name` (plus the logo
+These 31 leagues carry only `team_id` and `name` (plus the logo
 archive’s `mark` keys), as a few others do (`"easl"`, `"lba"`,
 `"soccer"`). Their `team_id` is the id the league’s own data source
 uses, so a team id taken from that source resolves as it is. Names work
@@ -185,11 +197,20 @@ everywhere.
 | `"bleague"` | B.League (Japan) | the club `TeamID` of the B.League standings |
 | `"kbl"` | Korean Basketball League | the club `team_code` |
 | `"wjbl"` | W League (Japan) | the franchise `team_id` |
+| `"cba"` | Chinese Basketball Association | the CBA’s `teamId` |
+| `"plg"` | P. LEAGUE+ (Taiwan) | the league site’s club id |
+| `"tpbl"` | Taiwan Professional Basketball League | the TPBL team id |
 | `"nbl_au"`, `"wnbl"` | NBL and WNBL (Australia) | the DataCore team UUID (ESPN’s NBL stays league `"nbl"`, with ESPN ids) |
 | `"shl"` | SHL (Sweden) | the StatNet team code (`"FBK"`, `"DIF"`) |
 | `"ha"` | HockeyAllsvenskan (Sweden) | the StatNet team id (`team_statnet_id`) |
 | `"elh"` | Czech Extraliga | hokej.cz’s team id |
 | `"magnus"` | Ligue Magnus (France) | the French federation’s team id |
+| `"nl"`, `"sihf"` | National League (Switzerland), the same clubs under both keys | the Swiss federation’s (SIHF) team id |
+| `"liiga"` | Liiga (Finland) | the number in the Liiga team id (`"168761288"` of `"168761288:hifk"`) |
+| `"del"` | Deutsche Eishockey Liga (Germany) | the DEL team id |
+| `"icehl"` | ICE Hockey League (Austria and its neighbors) | the league’s team id |
+| `"eihl"` | Elite Ice Hockey League (United Kingdom) | the league’s team id |
+| `"metal"` | Metal Ligaen (Denmark) | the league’s team id |
 
 ``` r
 
@@ -300,13 +321,13 @@ To see the values one team carries in each id system, filter
 a <- sdv_aliases("mbb")
 a[a$team_id == "41" & a$id_system %in% c("espn", "kenpom", "torvik", "fox", "yahoo"), ]
 #>       league id_system       value team_id valid_from valid_to
-#> 419      mbb      espn          41      41         NA       NA
-#> 1148     mbb       fox          54      41         NA       NA
-#> 1282     mbb    kenpom Connecticut      41         NA       NA
-#> 12487    mbb    torvik Connecticut      41         NA       NA
-#> 12900    mbb     yahoo ncaab.t.129      41       2004     2007
-#> 12901    mbb     yahoo ncaab.t.129      41       2014       NA
-#> 12902    mbb     yahoo ncaab.t.129      41         NA     2002
+#> 421      mbb      espn          41      41         NA       NA
+#> 1151     mbb       fox          54      41         NA       NA
+#> 1285     mbb    kenpom Connecticut      41         NA       NA
+#> 12495    mbb    torvik Connecticut      41         NA       NA
+#> 12908    mbb     yahoo ncaab.t.129      41       2004     2007
+#> 12909    mbb     yahoo ncaab.t.129      41       2014       NA
+#> 12910    mbb     yahoo ncaab.t.129      41         NA     2002
 ```
 
 Some aliases carry `valid_from` / `valid_to` seasons, for a code reused

@@ -154,16 +154,16 @@ reports what the session has loaded and where it came from:
 
 sdv_versions()
 #> $package
-#> [1] "0.3.0"
+#> [1] "0.3.0.9000"
 #> 
 #> $index_version
-#> [1] "abd1a34c1550"
+#> [1] "c2040e5f2334"
 #> 
 #> $index_source
 #> [1] "snapshot"
 #> 
 #> $manifest_rows
-#> [1] 48650
+#> [1] 49031
 #> 
 #> $manifest_source
 #> [1] "snapshot"

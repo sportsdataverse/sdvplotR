@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-21:** the 2026-27 season, 33-39 games in per team.
+**Updated 2026-12-22:** the 2026-27 season, 33-39 games in per team.
 Early-season tables move a lot from week to week.
 
 This page is rebuilt every week with the site. It builds the standings,
@@ -140,20 +140,20 @@ standings |>
 |  | Team | GP | W | L | OTL | PTS | PTS% | GF | GA | DIFF | Last 10 | Streak |
 | Atlantic |  |  |  |  |  |  |  |  |  |  |  |  |
 | ![Ottawa Senators](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05bddfd77b0f30e13cd4a81708e41cc72cfad5b9d136a11f35eb01016b27c849.png) | Senators | 38 | 23 | 10 | 5 | 51 | 0.671 | 122 | 104 | +18 | 6-2-2 | W1 |
-| ![Florida Panthers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/68/68f45d7aa38031ec83bd985058f943d54274ad890ebf112f4971388ad87d1d4f.png) | Panthers | 36 | 21 | 10 | 5 | 47 | 0.653 | 119 | 102 | +17 | 6-2-2 | W1 |
+| ![Florida Panthers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/68/68f45d7aa38031ec83bd985058f943d54274ad890ebf112f4971388ad87d1d4f.png) | Panthers | 37 | 21 | 11 | 5 | 47 | 0.635 | 124 | 109 | +15 | 6-2-2 | L1 |
 | ![Tampa Bay Lightning](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3f/3f46ba7991bb86ecd35112b65136b507325d023fc43d42e3d8015354363a62b3.png) | Lightning | 36 | 20 | 12 | 4 | 44 | 0.611 | 114 | 109 | +5 | 4-4-2 | L1 |
 | ![Montreal Canadiens](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2a/2ab02cb9e6c668e8b981f2b23174be1eb94554b8c3a86dfc5df4f6fb377a8560.png) | Canadiens | 37 | 18 | 12 | 7 | 43 | 0.581 | 108 | 111 | −3 | 4-3-3 | W1 |
 | ![Buffalo Sabres](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c5/c5ff4ae23f112f73eca9569801e9f5b82366fafaa9f1f3dae535f9cafd673148.png) | Sabres | 36 | 18 | 13 | 5 | 41 | 0.569 | 117 | 118 | −1 | 7-2-1 | W5 |
 | ![Boston Bruins](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/70/70f79a2352abcf9ea24bcab9e4863ddfcf1a4d329c9edecb3b64bfbda24409ed.png) | Bruins | 36 | 19 | 16 | 1 | 39 | 0.542 | 121 | 114 | +7 | 3-7-0 | L3 |
 | ![Detroit Red Wings](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a6/a634a4fcd294b2a439ccb16ab4e554227ec57aac2dfc198014f9f112a612c12d.png) | Red Wings | 36 | 13 | 18 | 5 | 31 | 0.431 | 95 | 112 | −17 | 3-5-2 | W1 |
-| ![Toronto Maple Leafs](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2c/2c7646270d2e07f5ea16b277d9ebf916ee8ee0718f3049d123402e38f930e9ba.png) | Maple Leafs | 37 | 12 | 19 | 6 | 30 | 0.405 | 105 | 124 | −19 | 2-5-3 | L2 |
+| ![Toronto Maple Leafs](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2c/2c7646270d2e07f5ea16b277d9ebf916ee8ee0718f3049d123402e38f930e9ba.png) | Maple Leafs | 38 | 12 | 20 | 6 | 30 | 0.395 | 105 | 127 | −22 | 2-6-2 | L3 |
 | Central |  |  |  |  |  |  |  |  |  |  |  |  |
 | ![Minnesota Wild](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/b1/b1d7a8e3e887381d590649665080184cacfc50050f767c0723fcc6524ef95188.png) | Wild | 38 | 24 | 7 | 7 | 55 | 0.724 | 132 | 98 | +34 | 6-3-1 | OT1 |
 | ![Colorado Avalanche](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/01/01dcc259d7d40935c487a1db0b464d933ebc120db6808bf3d845a2e902d55059.png) | Avalanche | 36 | 22 | 9 | 5 | 49 | 0.681 | 139 | 102 | +37 | 6-2-2 | W1 |
 | ![Nashville Predators](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/4d/4d2e7def5af8332185bcfeb59fc9633f4fb30417262aa05e68095d93e4e12c2d.png) | Predators | 36 | 19 | 10 | 7 | 45 | 0.625 | 118 | 108 | +10 | 5-4-1 | W2 |
-| ![Utah Mammoth](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/26/260a50b0164256131df4675b558f03a748525f8c0b138c23f54f37f63c0958d8.png) | Mammoth | 38 | 20 | 13 | 5 | 45 | 0.592 | 123 | 125 | −2 | 6-2-2 | OT1 |
+| ![Utah Mammoth](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/26/260a50b0164256131df4675b558f03a748525f8c0b138c23f54f37f63c0958d8.png) | Mammoth | 39 | 20 | 14 | 5 | 45 | 0.577 | 124 | 130 | −6 | 5-3-2 | L1 |
 | ![Dallas Stars](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/58/58fcc157a3b553bd10c7231118623b1e8ef5303e6b93e490e357ab7f5ca6690d.png) | Stars | 35 | 21 | 12 | 2 | 44 | 0.629 | 108 | 95 | +13 | 6-4-0 | W1 |
-| ![St. Louis Blues](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/af/af4f35bdd196d566c9caa33e42dc0cd5284053631cb4a8ef190fb107f9e071b8.png) | Blues | 37 | 19 | 14 | 4 | 42 | 0.568 | 123 | 121 | +2 | 5-4-1 | W2 |
+| ![St. Louis Blues](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/af/af4f35bdd196d566c9caa33e42dc0cd5284053631cb4a8ef190fb107f9e071b8.png) | Blues | 38 | 20 | 14 | 4 | 44 | 0.579 | 130 | 126 | +4 | 6-3-1 | W3 |
 | ![Winnipeg Jets](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/45/45d1d6176f1753f419671c1a45bf832042e339a8e47163abfff06337933ded8f.png) | Jets | 38 | 18 | 15 | 5 | 41 | 0.539 | 118 | 121 | −3 | 4-5-1 | L1 |
 | ![Chicago Blackhawks](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/4e/4e3260f13d674c1ec71e6ac7c08f9c6d4680fe4052a087814b66466ddaca15d9.png) | Blackhawks | 36 | 13 | 21 | 2 | 28 | 0.389 | 90 | 138 | −48 | 3-7-0 | L1 |
 | Metropolitan |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -161,9 +161,9 @@ standings |>
 | ![New Jersey Devils](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9a/9a10cdba30197130eb999bd19e9f40fb34be153599f09e98e6c7f472e41ef242.png) | Devils | 37 | 27 | 10 | 0 | 54 | 0.730 | 150 | 103 | +47 | 8-2-0 | L1 |
 | ![New York Islanders](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/e6/e6bfc0d1b6d437d6fa09028ac465691ac64154cf396584f1d174bbe32be17921.png) | Islanders | 36 | 17 | 12 | 7 | 41 | 0.569 | 105 | 104 | +1 | 4-4-2 | W2 |
 | ![New York Rangers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/7a/7a43515a4551cc0708140f89d2f54d57259dde1498001c29ec28cc5b1d96fa7f.png) | Rangers | 37 | 18 | 16 | 3 | 39 | 0.527 | 103 | 117 | −14 | 4-4-2 | OT1 |
-| ![Washington Capitals](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/59/5987a4f5511e6bd443042757522b040d1b7a258a4bc488693a250b658cf43a6d.png) | Capitals | 33 | 18 | 15 | 0 | 36 | 0.545 | 118 | 112 | +6 | 7-3-0 | L2 |
-| ![Philadelphia Flyers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/04/0411764d10618e764c58e5c9b7e88d9b0dc7c77ebe9813095c338cd485e2dd04.png) | Flyers | 38 | 15 | 17 | 6 | 36 | 0.474 | 105 | 119 | −14 | 5-5-0 | W5 |
-| ![Columbus Blue Jackets](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a1/a140e93fa031bae0464306c52fa24aef3821fa9d17e92cf66939efb6b0d2a957.png) | Blue Jackets | 34 | 16 | 17 | 1 | 33 | 0.485 | 93 | 111 | −18 | 7-3-0 | W2 |
+| ![Washington Capitals](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/59/5987a4f5511e6bd443042757522b040d1b7a258a4bc488693a250b658cf43a6d.png) | Capitals | 34 | 19 | 15 | 0 | 38 | 0.559 | 121 | 112 | +9 | 7-3-0 | W1 |
+| ![Philadelphia Flyers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/04/0411764d10618e764c58e5c9b7e88d9b0dc7c77ebe9813095c338cd485e2dd04.png) | Flyers | 39 | 15 | 17 | 7 | 37 | 0.474 | 108 | 123 | −15 | 5-4-1 | OT1 |
+| ![Columbus Blue Jackets](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a1/a140e93fa031bae0464306c52fa24aef3821fa9d17e92cf66939efb6b0d2a957.png) | Blue Jackets | 35 | 17 | 17 | 1 | 35 | 0.500 | 97 | 114 | −17 | 7-3-0 | W3 |
 | ![Pittsburgh Penguins](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/1b/1b4dc90de4cb2eef301c0d2f9ffefd5cef2e0de1a8ad7d863e96ef686986e00f.png) | Penguins | 36 | 15 | 18 | 3 | 33 | 0.458 | 112 | 123 | −11 | 6-3-1 | W1 |
 | Pacific |  |  |  |  |  |  |  |  |  |  |  |  |
 | ![Edmonton Oilers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/f8/f8e95d487f02c85aeb65a200f226b795e7a8de95604df49664962ad473d57666.png) | Oilers | 39 | 27 | 8 | 4 | 58 | 0.744 | 141 | 105 | +36 | 9-1-0 | W3 |
@@ -173,7 +173,7 @@ standings |>
 | ![Anaheim Ducks](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3b/3b94f09309431a7fbaee2947bf07b99df9c0aac8d61eaba3634e2078a13c5cdc.png) | Ducks | 38 | 17 | 18 | 3 | 37 | 0.487 | 137 | 140 | −3 | 5-3-2 | L2 |
 | ![Calgary Flames](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/8e/8e1638154eaae178588702673410e00938831f0a9b05512a0c8727c6e45e76a6.png) | Flames | 37 | 14 | 19 | 4 | 32 | 0.432 | 92 | 133 | −41 | 3-5-2 | L1 |
 | ![Los Angeles Kings](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/92/92c3b54fa5e296730885fb0ed63a5a8c062d50c827ae3ab1733c9529974733ff.png) | Kings | 34 | 14 | 17 | 3 | 31 | 0.456 | 101 | 114 | −13 | 4-5-1 | L1 |
-| ![Vancouver Canucks](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/30/306e860f33a92794782c0a365006627d12a73b750e1350afb24592a60b36506c.png) | Canucks | 38 | 7 | 29 | 2 | 16 | 0.211 | 97 | 164 | −67 | 1-8-1 | L3 |
+| ![Vancouver Canucks](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/30/306e860f33a92794782c0a365006627d12a73b750e1350afb24592a60b36506c.png) | Canucks | 39 | 8 | 29 | 2 | 18 | 0.231 | 102 | 165 | −63 | 2-8-0 | W1 |
 | Data: api-web.nhle.com via fastRhockey \| Viz: sdvplotR |  |  |  |  |  |  |  |  |  |  |  |  |
 
 ## 2. Goal differential

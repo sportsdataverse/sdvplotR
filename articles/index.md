@@ -13,13 +13,13 @@
   sdvplotR](https://sdvplotR.sportsdataverse.org/articles/getting-started.md):
 
   Install sdvplotR and draw your first team logos, colors and headshots
-  in ggplot2, gt and reactable across the 70 leagues of the
+  in ggplot2, gt and reactable across the 80 leagues of the
   SportsDataverse team index.
 
 - [Leagues and
   Identifiers](https://sdvplotR.sportsdataverse.org/articles/leagues-and-identifiers.md):
 
-  The 70 leagues of the SportsDataverse team index, the id systems each
+  The 80 leagues of the SportsDataverse team index, the id systems each
   one carries, what a team_id is in the international basketball and
   European hockey leagues, and how to switch between id systems.
 

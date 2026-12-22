@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-21:** the 2026 regular season is final; bowls and the
+**Updated 2026-12-22:** the 2026 regular season is final; bowls and the
 playoff are under way.
 
 This page is rebuilt every week with the site. It rates every FBS team

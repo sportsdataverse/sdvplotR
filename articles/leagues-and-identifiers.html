@@ -16,8 +16,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <script src="../extra.js"></script><meta property="og:title" content="Leagues and Identifiers">
-<meta name="description" content="The 70 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
-<meta property="og:description" content="The 70 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
+<meta name="description" content="The 80 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
+<meta property="og:description" content="The 80 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
 <meta property="og:image" content="https://sdvplotR.sportsdataverse.org/articles/leagues-and-identifiers_files/figure-html/international-logos-1.png">
 <meta property="og:image:alt" content="sdvplotR: team logos, wordmarks, headshots and colors in ggplot2, gt and reactable">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 {"@context":"https://schema.org","@graph":[
   {"@type":"SoftwareSourceCode","@id":"https://sdvplotr.sportsdataverse.org/#package",
    "name":"sdvplotR","alternateName":"sdvplotR: Sports Team Logo Plots in 'ggplot2', 'gt' and 'reactable'",
-   "description":"An R package for plotting team logos, wordmarks and team colors across the 70 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
+   "description":"An R package for plotting team logos, wordmarks and team colors across the 80 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
    "url":"https://sdvplotr.sportsdataverse.org/",
    "codeRepository":"https://github.com/sportsdataverse/sdvplotR",
    "programmingLanguage":{"@type":"ComputerLanguage","name":"R"},
@@ -53,7 +53,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">sdvplotR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -319,29 +319,31 @@ have.</p>
 <div class="section level2">
 <h2 id="the-leagues">The leagues<a class="anchor" aria-label="anchor" href="#the-leagues"></a>
 </h2>
-<p><code><a href="../reference/sdv_leagues.html">sdv_leagues()</a></code> returns the 70 league keys of the
+<p><code><a href="../reference/sdv_leagues.html">sdv_leagues()</a></code> returns the 80 league keys of the
 SportsDataverse team index, the same index sdvplot (Python) and
 sdvplot-js read:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdv_leagues.html">sdv_leagues</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "aaf"           "aba"           "acb"           "ahl"          </span></span>
 <span><span class="co">#&gt;  [5] "ajhl"          "bbl"           "bchl"          "bleague"      </span></span>
-<span><span class="co">#&gt;  [9] "bnxt"          "cchl"          "cebl"          "cfb"          </span></span>
-<span><span class="co">#&gt; [13] "cfl"           "chl"           "cricket"       "dbbl"         </span></span>
-<span><span class="co">#&gt; [17] "dbl"           "easl"          "echl"          "elh"          </span></span>
-<span><span class="co">#&gt; [21] "euroleague"    "f1"            "feb"           "fiba"         </span></span>
-<span><span class="co">#&gt; [25] "gojhl"         "ha"            "ibba"          "iihf"         </span></span>
-<span><span class="co">#&gt; [29] "kbl"           "kijhl"         "kzs"           "lba"          </span></span>
-<span><span class="co">#&gt; [33] "lkl"           "magnus"        "mbb"           "mhl"          </span></span>
-<span><span class="co">#&gt; [37] "milb"          "mjhl"          "mlb"           "nba"          </span></span>
-<span><span class="co">#&gt; [41] "nbagl"         "nbl"           "nbl_au"        "ncaa_baseball"</span></span>
-<span><span class="co">#&gt; [45] "ncaa_mhockey"  "ncaa_softball" "ncaa_whockey"  "nfl"          </span></span>
-<span><span class="co">#&gt; [49] "nhl"           "nojhl"         "ohl"           "ojhl"         </span></span>
-<span><span class="co">#&gt; [53] "phf"           "pwhl"          "qmjhl"         "shl"          </span></span>
-<span><span class="co">#&gt; [57] "sjhl"          "soccer"        "sphl"          "ufl"          </span></span>
-<span><span class="co">#&gt; [61] "usfl"          "ushl"          "vijhl"         "vtb"          </span></span>
-<span><span class="co">#&gt; [65] "wbb"           "whl"           "wjbl"          "wnba"         </span></span>
-<span><span class="co">#&gt; [69] "wnbl"          "xfl"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [9] "bnxt"          "cba"           "cchl"          "cebl"         </span></span>
+<span><span class="co">#&gt; [13] "cfb"           "cfl"           "chl"           "cricket"      </span></span>
+<span><span class="co">#&gt; [17] "dbbl"          "dbl"           "del"           "easl"         </span></span>
+<span><span class="co">#&gt; [21] "echl"          "eihl"          "elh"           "euroleague"   </span></span>
+<span><span class="co">#&gt; [25] "f1"            "feb"           "fiba"          "gojhl"        </span></span>
+<span><span class="co">#&gt; [29] "ha"            "ibba"          "icehl"         "iihf"         </span></span>
+<span><span class="co">#&gt; [33] "kbl"           "kijhl"         "kzs"           "lba"          </span></span>
+<span><span class="co">#&gt; [37] "liiga"         "lkl"           "magnus"        "mbb"          </span></span>
+<span><span class="co">#&gt; [41] "metal"         "mhl"           "milb"          "mjhl"         </span></span>
+<span><span class="co">#&gt; [45] "mlb"           "nba"           "nbagl"         "nbl"          </span></span>
+<span><span class="co">#&gt; [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"</span></span>
+<span><span class="co">#&gt; [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           </span></span>
+<span><span class="co">#&gt; [57] "nojhl"         "ohl"           "ojhl"          "phf"          </span></span>
+<span><span class="co">#&gt; [61] "plg"           "pwhl"          "qmjhl"         "shl"          </span></span>
+<span><span class="co">#&gt; [65] "sihf"          "sjhl"          "soccer"        "sphl"         </span></span>
+<span><span class="co">#&gt; [69] "tpbl"          "ufl"           "usfl"          "ushl"         </span></span>
+<span><span class="co">#&gt; [73] "vijhl"         "vtb"           "wbb"           "whl"          </span></span>
+<span><span class="co">#&gt; [77] "wjbl"          "wnba"          "wnbl"          "xfl"</span></span></code></pre></div>
 <p>They fall into a few families:</p>
 <ul>
 <li>
@@ -369,7 +371,7 @@ Junior A leagues).</li>
 <strong>International basketball and hockey:</strong> the national
 teams of <code>"fiba"</code> and <code>"iihf"</code>,
 <code>"easl"</code>, <code>"lba"</code>, ESPN’s NBL
-(<code>"nbl"</code>), and 21 more international basketball and European
+(<code>"nbl"</code>), and 31 more international basketball and European
 hockey leagues, listed below with the ids they use.</li>
 </ul>
 </div>
@@ -450,44 +452,54 @@ logo archive and are never read when resolving a team.</p>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="even">
+<td align="left">cba</td>
+<td align="right">20</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
 <td align="left">cchl</td>
 <td align="right">13</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">cebl</td>
 <td align="right">15</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">cfb</td>
-<td align="right">687</td>
+<td align="right">688</td>
 <td align="left">cbs, cfbd, espn, espn_abbr, fox, name, ncaa, on3,
 sdvplotr, sports247, team_id, yahoo</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">cfl</td>
 <td align="right">9</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">chl</td>
 <td align="right">41</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">cricket</td>
 <td align="right">111</td>
 <td align="left">cricinfo, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">dbbl</td>
 <td align="right">12</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">dbl</td>
 <td align="right">12</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">del</td>
+<td align="right">14</td>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="even">
@@ -501,43 +513,53 @@ sdvplotr, sports247, team_id, yahoo</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
 <tr class="even">
+<td align="left">eihl</td>
+<td align="right">10</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
 <td align="left">elh</td>
 <td align="right">14</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">euroleague</td>
 <td align="right">89</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">f1</td>
 <td align="right">31</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">feb</td>
 <td align="right">327</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">fiba</td>
 <td align="right">30</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">gojhl</td>
 <td align="right">45</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">ha</td>
 <td align="right">40</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">ibba</td>
 <td align="right">21</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">icehl</td>
+<td align="right">14</td>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="even">
@@ -566,20 +588,30 @@ sdvplotr, sports247, team_id, yahoo</td>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="odd">
+<td align="left">liiga</td>
+<td align="right">17</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="even">
 <td align="left">lkl</td>
 <td align="right">10</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">magnus</td>
 <td align="right">23</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">mbb</td>
 <td align="right">366</td>
 <td align="left">espn, espn_abbr, fox, kenpom, name, ncaa, on3,
 sdvplotr, sports247, team_id, torvik, yahoo</td>
+</tr>
+<tr class="odd">
+<td align="left">metal</td>
+<td align="right">9</td>
+<td align="left">name, team_id</td>
 </tr>
 <tr class="even">
 <td align="left">mhl</td>
@@ -656,22 +688,32 @@ sdvplotr, sportsipy, team_id, yahoo</td>
 team_id, yahoo</td>
 </tr>
 <tr class="even">
+<td align="left">nl</td>
+<td align="right">14</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
 <td align="left">nojhl</td>
 <td align="right">27</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">ohl</td>
 <td align="right">27</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">ojhl</td>
 <td align="right">28</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">phf</td>
+<td align="right">8</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">plg</td>
 <td align="right">8</td>
 <td align="left">name, team_id</td>
 </tr>
@@ -691,19 +733,29 @@ team_id, yahoo</td>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="odd">
+<td align="left">sihf</td>
+<td align="right">14</td>
+<td align="left">name, team_id</td>
+</tr>
+<tr class="even">
 <td align="left">sjhl</td>
 <td align="right">13</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">soccer</td>
-<td align="right">2681</td>
+<td align="right">2709</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">sphl</td>
 <td align="right">16</td>
 <td align="left">hockeytech, name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">tpbl</td>
+<td align="right">7</td>
+<td align="left">name, team_id</td>
 </tr>
 <tr class="even">
 <td align="left">ufl</td>
@@ -773,7 +825,7 @@ ids.</p>
 <div class="section level2">
 <h2 id="the-international-basketball-and-european-hockey-leagues">The international basketball and European hockey leagues<a class="anchor" aria-label="anchor" href="#the-international-basketball-and-european-hockey-leagues"></a>
 </h2>
-<p>These 21 leagues carry only <code>team_id</code> and
+<p>These 31 leagues carry only <code>team_id</code> and
 <code>name</code> (plus the logo archive’s <code>mark</code> keys), as a
 few others do (<code>"easl"</code>, <code>"lba"</code>,
 <code>"soccer"</code>). Their <code>team_id</code> is the id the
@@ -873,6 +925,22 @@ resolves as it is. Names work everywhere.</p>
 </td>
 </tr>
 <tr class="odd">
+<td><code>"cba"</code></td>
+<td>Chinese Basketball Association</td>
+<td>the CBA’s <code>teamId</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>"plg"</code></td>
+<td>P. LEAGUE+ (Taiwan)</td>
+<td>the league site’s club id</td>
+</tr>
+<tr class="odd">
+<td><code>"tpbl"</code></td>
+<td>Taiwan Professional Basketball League</td>
+<td>the TPBL team id</td>
+</tr>
+<tr class="even">
 <td>
 <code>"nbl_au"</code>, <code>"wnbl"</code>
 </td>
@@ -880,25 +948,58 @@ resolves as it is. Names work everywhere.</p>
 <td>the DataCore team UUID (ESPN’s NBL stays league <code>"nbl"</code>,
 with ESPN ids)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>"shl"</code></td>
 <td>SHL (Sweden)</td>
 <td>the StatNet team code (<code>"FBK"</code>, <code>"DIF"</code>)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>"ha"</code></td>
 <td>HockeyAllsvenskan (Sweden)</td>
 <td>the StatNet team id (<code>team_statnet_id</code>)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>"elh"</code></td>
 <td>Czech Extraliga</td>
 <td>hokej.cz’s team id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>"magnus"</code></td>
 <td>Ligue Magnus (France)</td>
 <td>the French federation’s team id</td>
+</tr>
+<tr class="odd">
+<td>
+<code>"nl"</code>, <code>"sihf"</code>
+</td>
+<td>National League (Switzerland), the same clubs under both keys</td>
+<td>the Swiss federation’s (SIHF) team id</td>
+</tr>
+<tr class="even">
+<td><code>"liiga"</code></td>
+<td>Liiga (Finland)</td>
+<td>the number in the Liiga team id (<code>"168761288"</code> of
+<code>"168761288:hifk"</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>"del"</code></td>
+<td>Deutsche Eishockey Liga (Germany)</td>
+<td>the DEL team id</td>
+</tr>
+<tr class="even">
+<td><code>"icehl"</code></td>
+<td>ICE Hockey League (Austria and its neighbors)</td>
+<td>the league’s team id</td>
+</tr>
+<tr class="odd">
+<td><code>"eihl"</code></td>
+<td>Elite Ice Hockey League (United Kingdom)</td>
+<td>the league’s team id</td>
+</tr>
+<tr class="even">
+<td><code>"metal"</code></td>
+<td>Metal Ligaen (Denmark)</td>
+<td>the league’s team id</td>
 </tr>
 </tbody>
 </table>
@@ -987,13 +1088,13 @@ ids can go straight into a plot:</p>
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sdv_aliases.html">sdv_aliases</a></span><span class="op">(</span><span class="st">"mbb"</span><span class="op">)</span></span>
 <span><span class="va">a</span><span class="op">[</span><span class="va">a</span><span class="op">$</span><span class="va">team_id</span> <span class="op">==</span> <span class="st">"41"</span> <span class="op">&amp;</span> <span class="va">a</span><span class="op">$</span><span class="va">id_system</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"espn"</span>, <span class="st">"kenpom"</span>, <span class="st">"torvik"</span>, <span class="st">"fox"</span>, <span class="st">"yahoo"</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="co">#&gt;       league id_system       value team_id valid_from valid_to</span></span>
-<span><span class="co">#&gt; 419      mbb      espn          41      41         NA       NA</span></span>
-<span><span class="co">#&gt; 1148     mbb       fox          54      41         NA       NA</span></span>
-<span><span class="co">#&gt; 1282     mbb    kenpom Connecticut      41         NA       NA</span></span>
-<span><span class="co">#&gt; 12487    mbb    torvik Connecticut      41         NA       NA</span></span>
-<span><span class="co">#&gt; 12900    mbb     yahoo ncaab.t.129      41       2004     2007</span></span>
-<span><span class="co">#&gt; 12901    mbb     yahoo ncaab.t.129      41       2014       NA</span></span>
-<span><span class="co">#&gt; 12902    mbb     yahoo ncaab.t.129      41         NA     2002</span></span></code></pre></div>
+<span><span class="co">#&gt; 421      mbb      espn          41      41         NA       NA</span></span>
+<span><span class="co">#&gt; 1151     mbb       fox          54      41         NA       NA</span></span>
+<span><span class="co">#&gt; 1285     mbb    kenpom Connecticut      41         NA       NA</span></span>
+<span><span class="co">#&gt; 12495    mbb    torvik Connecticut      41         NA       NA</span></span>
+<span><span class="co">#&gt; 12908    mbb     yahoo ncaab.t.129      41       2004     2007</span></span>
+<span><span class="co">#&gt; 12909    mbb     yahoo ncaab.t.129      41       2014       NA</span></span>
+<span><span class="co">#&gt; 12910    mbb     yahoo ncaab.t.129      41         NA     2002</span></span></code></pre></div>
 <p>Some aliases carry <code>valid_from</code> / <code>valid_to</code>
 seasons, for a code reused by another team or an id a provider changed.
 Pass <code>season</code> to pick the team that held the code that season

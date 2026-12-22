@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-21:** the 2026-27 season through December 20.
+**Updated 2026-12-22:** the 2026-27 season through December 20.
 
 This page is rebuilt every week with the site. It builds the standings
 with offensive, defensive and net ratings, charts net rating with logos

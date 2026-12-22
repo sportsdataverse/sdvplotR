@@ -1,5 +1,14 @@
 # Changelog
 
+## sdvplotR (development version)
+
+- The bundled team index (`c2040e5f2334`, team data as of 2026-12-22)
+  covers 80 leagues. Ten international leagues (`"tpbl"`, `"cba"`,
+  `"plg"`, `"nl"`, `"sihf"`, `"liiga"`, `"del"`, `"icehl"`, `"eihl"`,
+  `"metal"`) add 127 teams with their logos and colors. Existing leagues
+  gain new teams, names and colors; the former names and codes still
+  resolve.
+
 ## sdvplotR 0.3.0
 
 First CRAN release. Earlier development builds were published only on

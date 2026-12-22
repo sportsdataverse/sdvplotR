@@ -32,26 +32,28 @@ head(nfl_team_names)
 #> [1] "Atlanta Falcons"    "Tennessee Titans"   "Indianapolis Colts"
 #> [4] "Kansas City Chiefs" "Las Vegas Raiders"  "Los Angeles Rams"
 
-# The 70 leagues of the team index
+# The 80 leagues of the team index
 sdv_leagues()
 #>  [1] "aaf"           "aba"           "acb"           "ahl"          
 #>  [5] "ajhl"          "bbl"           "bchl"          "bleague"      
-#>  [9] "bnxt"          "cchl"          "cebl"          "cfb"          
-#> [13] "cfl"           "chl"           "cricket"       "dbbl"         
-#> [17] "dbl"           "easl"          "echl"          "elh"          
-#> [21] "euroleague"    "f1"            "feb"           "fiba"         
-#> [25] "gojhl"         "ha"            "ibba"          "iihf"         
-#> [29] "kbl"           "kijhl"         "kzs"           "lba"          
-#> [33] "lkl"           "magnus"        "mbb"           "mhl"          
-#> [37] "milb"          "mjhl"          "mlb"           "nba"          
-#> [41] "nbagl"         "nbl"           "nbl_au"        "ncaa_baseball"
-#> [45] "ncaa_mhockey"  "ncaa_softball" "ncaa_whockey"  "nfl"          
-#> [49] "nhl"           "nojhl"         "ohl"           "ojhl"         
-#> [53] "phf"           "pwhl"          "qmjhl"         "shl"          
-#> [57] "sjhl"          "soccer"        "sphl"          "ufl"          
-#> [61] "usfl"          "ushl"          "vijhl"         "vtb"          
-#> [65] "wbb"           "whl"           "wjbl"          "wnba"         
-#> [69] "wnbl"          "xfl"
+#>  [9] "bnxt"          "cba"           "cchl"          "cebl"         
+#> [13] "cfb"           "cfl"           "chl"           "cricket"      
+#> [17] "dbbl"          "dbl"           "del"           "easl"         
+#> [21] "echl"          "eihl"          "elh"           "euroleague"   
+#> [25] "f1"            "feb"           "fiba"          "gojhl"        
+#> [29] "ha"            "ibba"          "icehl"         "iihf"         
+#> [33] "kbl"           "kijhl"         "kzs"           "lba"          
+#> [37] "liiga"         "lkl"           "magnus"        "mbb"          
+#> [41] "metal"         "mhl"           "milb"          "mjhl"         
+#> [45] "mlb"           "nba"           "nbagl"         "nbl"          
+#> [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"
+#> [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           
+#> [57] "nojhl"         "ohl"           "ojhl"          "phf"          
+#> [61] "plg"           "pwhl"          "qmjhl"         "shl"          
+#> [65] "sihf"          "sjhl"          "soccer"        "sphl"         
+#> [69] "tpbl"          "ufl"           "usfl"          "ushl"         
+#> [73] "vijhl"         "vtb"           "wbb"           "whl"          
+#> [77] "wjbl"          "wnba"          "wnbl"          "xfl"
 ```
 
 ## Identifiers from any source
@@ -237,7 +239,7 @@ ggplot(cfb_df, aes(x = x, y = y)) +
 ## Every league
 
 [`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
-lists all 70 leagues of the team index, from the NFL and the Premier
+lists all 80 leagues of the team index, from the NFL and the Premier
 League to the junior hockey leagues, NCAA softball and cricket. The loop
 below draws up to five teams of each that have a logo, one row per
 league. This article reads teams from the snapshot bundled with the
@@ -267,7 +269,7 @@ ggplot() +
   )
 ```
 
-![Up to five team logos for each of the 70 leagues of the
+![Up to five team logos for each of the 80 leagues of the
 SportsDataverse team index, one labelled row per league, from the AAF to
 the XFL.](getting-started_files/figure-html/every-league-1.png)
 
