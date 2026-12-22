@@ -1,6 +1,6 @@
 Package: sdvplotR
 Title: Sports Team Logo Plots in 'ggplot2', 'gt' and 'reactable'
-Version: 0.3.0
+Version: 0.3.0.9000
 Authors@R: c(
     person("Saiem", "Gilani", , "saiem.gilani@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-7194-9067")),
@@ -13,7 +13,7 @@ Authors@R: c(
 Description: Sports team logos, word marks, player head shots and team
     colors are drawn in 'ggplot2' plots, 'gt' and 'reactable' tables, and
     interactive 'plotly', 'ggiraph' and 'leaflet' charts and maps. The
-    functions cover the 70 leagues of the 'SportsDataverse' team index,
+    functions cover the 80 leagues of the 'SportsDataverse' team index,
     including
     the National Football League, National Basketball Association,
     Women's National Basketball Association, Major League Baseball,
