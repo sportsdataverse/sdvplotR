@@ -3,13 +3,13 @@
 ## Package Overview
 
 `sdvplotR` plots team logos, wordmarks, player headshots and team colors for
-the 70 leagues of the SportsDataverse team index (`sdv_leagues()`) in
+the 80 leagues of the SportsDataverse team index (`sdv_leagues()`) in
 ggplot2, gt, reactable, plotly, ggiraph and leaflet, and draws 59
 team-styled playing surfaces through sportyR. It is the multi-league successor to `nflplotR` / `cfbplotR` /
 `nbaplotR` / `mlbplotR`, built on `ggpath`, with one `league` argument on every
 function instead of one package per league.
 
-- **Version**: 0.3.0 (`DESCRIPTION`), the first CRAN submission (earlier
+- **Version**: 0.3.0.9000 (`DESCRIPTION`), development after 0.3.0, the first CRAN submission (earlier
   r-universe builds were all numbered 0.1.0)
 - **R**: >= 4.1; `ggplot2 (>= 4.0.0)`, `ggpath (>= 1.1.0)`, `gt (>= 0.10.0)`
 - **License**: MIT; **Branch**: `main`
@@ -65,15 +65,16 @@ team id / name / code (any of 25 id systems, or id_system = "auto")
   raises instead of warning on an unresolved value. See NEWS.md (0.3.0) for
   exactly which helpers take which.
 - Leagues come only from the index: a new league (as the 21 international
-  basketball and European hockey leagues of index `4ce85fb64837` did) lands in
+  basketball and European hockey leagues of index `4ce85fb64837` and the ten of
+  `c2040e5f2334` did) lands in
   sdvplot's index first, then here as a snapshot PR (`data-raw/export_index.py`,
-  `build_index_snapshot.R`), with no R code change. Those 21 leagues carry only
+  `build_index_snapshot.R`), with no R code change. Those 31 leagues carry only
   the `team_id` (each league's own source id: EuroLeague club codes, DataCore
   UUIDs for `nbl_au` / `wnbl`, StatNet codes for `shl`) and `name` id systems
   (plus the archive's `mark` keys).
   When leagues or id systems change, update `vignettes/leagues-and-identifiers.Rmd`
   (its id-system table is generated, its `team_id` table is not), the README
-  league families, and every hard-coded league count (`grep -rn "70 leagues"`:
+  league families, and every hard-coded league count (`grep -rn "80 leagues"`:
   README.Rmd, DESCRIPTION, `_pkgdown.yml`, getting-started.Rmd,
   leagues-and-identifiers.Rmd, cran-comments.md, this file and
   `.github/copilot-instructions.md`). User-facing fixes for a value that does not
