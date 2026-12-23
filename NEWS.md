@@ -1,7 +1,7 @@
 # sdvplotR (development version)
 
-* The bundled team index (`f49a40aaaac6`, team data as of 2026-12-23) covers
-  94 leagues. Fourteen are new from ESPN, with 933 teams, their logos and
+* The bundled team index (`634fffa93de4`, team data as of 2026-12-23) covers
+  94 leagues. Fourteen are new from ESPN, with 932 teams, their logos and
   colors: `"pll"` and `"nll"` (lacrosse), `"afl"` (Australian football),
   `"nrl"` (rugby league), `"rugby"` (rugby union, clubs and countries), `"tgl"`
   and `"wtgl"` (indoor golf), and the college leagues `"ncaa_mlacrosse"`,
