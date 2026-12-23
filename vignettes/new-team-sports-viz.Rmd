@@ -237,10 +237,10 @@ team a few points, every week, in every game. But Melbourne's clubs share two
 grounds, so in nearly a third of the Victorian clubs' home games the "visitors" are
 at home too. When should you count home ground, and for how much?
 
-**The data:** 1,488 AFL games since 2017 and 1,739 NRL games since 2015, regular
-season only, without 2020 and 2021, when the pandemic moved clubs away from home. A
-ground counts as a club's own if it hosted three or more games there that season.
-That makes three kinds of game: the visitors share the ground, they are local but have
+**The data:** regular-season games at the home club's own ground, 1,488 from the AFL
+since 2017 and 1,739 from the NRL since 2015, without 2020 and 2021, when the pandemic
+moved clubs away from home. A ground counts as a club's own if it hosted three or more
+games there that season. That makes three kinds of game: the visitors share the ground, they are local but have
 their own, or they traveled. The numbers below come from the Python version of this
 recipe,
 [Lacrosse, Australian football, rugby & college volleyball in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports#recipe-what-is-home-ground-worth),
