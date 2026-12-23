@@ -29,13 +29,15 @@ sdvplot](https://img.shields.io/npm/v/@sportsdataverse/sdvplot?label=npm%20sdvpl
 <!-- badges: end -->
 
 [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) plots sports
-team logos, wordmarks, player headshots and team colors across the **80
+team logos, wordmarks, player headshots and team colors across the **94
 leagues** of the SportsDataverse team index (`sdv_leagues()`) — NFL,
 NBA, WNBA, MLB, NHL, college football, men’s and women’s college
 basketball, soccer, junior and minor-league hockey, international
 basketball (EuroLeague, Liga ACB, B.League, the CBA, the NBL and more),
-European hockey (SHL, Liiga, DEL, Czech Extraliga and more) and others —
-in [**`ggplot2`**](https://ggplot2.tidyverse.org/) plots,
+European hockey (SHL, Liiga, DEL, Czech Extraliga and more), pro and
+college lacrosse, Australian football, rugby league and union, indoor
+golf, college volleyball, field hockey and water polo, and others — in
+[**`ggplot2`**](https://ggplot2.tidyverse.org/) plots,
 [**`gt`**](https://gt.rstudio.com/) tables and
 [**`reactable`**](https://glin.github.io/reactable/) tables, and in
 interactive [**`plotly`**](https://plotly-r.com/),

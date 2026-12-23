@@ -13,7 +13,7 @@ Authors@R: c(
 Description: Sports team logos, word marks, player head shots and team
     colors are drawn in 'ggplot2' plots, 'gt' and 'reactable' tables, and
     interactive 'plotly', 'ggiraph' and 'leaflet' charts and maps. The
-    functions cover the 80 leagues of the 'SportsDataverse' team index,
+    functions cover the 94 leagues of the 'SportsDataverse' team index,
     including
     the National Football League, National Basketball Association,
     Women's National Basketball Association, Major League Baseball,
