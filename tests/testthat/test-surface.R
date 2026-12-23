@@ -168,6 +168,8 @@ test_that("a lacrosse team's logo sits at midfield, in the field's own unit", {
   expect_equal(size("ncaa_wlacrosse"), 9.144)
   expect_equal(size("ncaa_wlacrosse", field_units = "yd"), 10)
   expect_equal(size("nll", field_units = "yd"), 22 / 3)
+  # sportyR reads a field with no unit of its own as feet
+  expect_equal(size("nll", field_updates = list(field_units = NULL)), 22)
 
   # the field keeps its regulation colors
   expect_identical(surface_data(sdv_surface("nll", first("nll"))), surface_data(sdv_surface("nll")))
