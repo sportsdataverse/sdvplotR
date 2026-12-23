@@ -1,6 +1,6 @@
 ---
 title: "Leagues and Identifiers"
-description: "The 80 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems."
+description: "The 94 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems."
 author: "Saiem Gilani <br><a href='https://x.com/saiemgilani' target='blank'><img src='https://img.shields.io/twitter/follow/saiemgilani?color=blue&amp;label=%40saiemgilani&amp;logo=x&amp;style=for-the-badge' alt='@saiemgilani'/></a> <a href='https://github.com/saiemgilani' target='blank'><img src='https://img.shields.io/github/followers/saiemgilani?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@saiemgilani'/></a>"
 opengraph:
   image:
@@ -33,7 +33,7 @@ to tell sdvplotR which provider's ids you have.
 
 ## The leagues
 
-`sdv_leagues()` returns the 80 league keys of the SportsDataverse team index,
+`sdv_leagues()` returns the 94 league keys of the SportsDataverse team index,
 the same index sdvplot (Python) and sdvplot-js read:
 
 ```{r leagues}
@@ -46,6 +46,14 @@ They fall into a few families:
   `"nhl"`, `"cfb"`, `"mbb"`, `"wbb"`, the NCAA baseball, softball and hockey
   leagues, the NBA G League (`"nbagl"`), Minor League Baseball (`"milb"`), and
   the spring football leagues (`"ufl"`, `"usfl"`, `"xfl"`, `"aaf"`).
+- **More college sports:** lacrosse (`"ncaa_mlacrosse"`, `"ncaa_wlacrosse"`),
+  volleyball (`"ncaa_mvolleyball"`, `"ncaa_wvolleyball"`), field hockey
+  (`"ncaa_fieldhockey"`) and water polo (`"ncaa_mwaterpolo"`,
+  `"ncaa_wwaterpolo"`).
+- **Lacrosse, rugby, Australian football and indoor golf:** `"pll"`, `"nll"`,
+  `"afl"`, `"nrl"` (rugby league), `"rugby"` (rugby union: every ESPN
+  competition's clubs and countries), `"tgl"` and `"wtgl"`. These and the
+  college sports above use ESPN's team ids.
 - **Other North American leagues:** `"cfl"`, `"cebl"`, the women's hockey
   leagues (`"pwhl"`, `"phf"`), and the minor-pro and junior hockey leagues the
   HockeyTech feeds cover (`"ahl"`, `"echl"`, `"sphl"`, `"chl"`, `"ohl"`, `"whl"`,
