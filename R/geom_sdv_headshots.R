@@ -68,7 +68,7 @@ geom_sdv_headshots <- function(
     show.legend = FALSE,
     inherit.aes = TRUE
 ) {
-  league <- check_league(league)
+  league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
 
   ggplot2::layer(

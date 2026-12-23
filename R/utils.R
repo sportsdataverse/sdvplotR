@@ -124,8 +124,20 @@ espn_slug <- c(
   wbb = "womens-college-basketball",
   # ESPN files G League photos under nba/ (nba-development/ 404s): G League
   # and NBA athletes share one ESPN id space
-  nbagl = "nba", soccer = "soccer"
+  nbagl = "nba", soccer = "soccer",
+  # individual sports: no teams in the index, so sdv_leagues() lists none but f1.
+  # ESPN files every racing series (F1, NASCAR, IndyCar) under rpm/
+  golf = "golf", tennis = "tennis", mma = "mma", racing = "rpm", f1 = "rpm"
 )
+
+# check_league() for the headshot helpers: also takes the individual sports,
+# which have athletes at ESPN but no teams to index
+check_headshot_league <- function(league, call = rlang::caller_env()) {
+  if (rlang::is_string(league) && league %in% names(espn_slug)) {
+    return(league)
+  }
+  check_league(league, call)
+}
 
 espn_headshot_url <- function(espn_id, league) {
   paste0("https://a.espncdn.com/combiner/i?img=/i/headshots/", espn_slug[[league]], "/players/full/", espn_id, ".png")
@@ -282,16 +294,22 @@ headshot_from_id <- function(player_id, league, id_system = "espn") {
 #' | nbagl | ESPN athlete id (the NBA's id space) | none |
 #' | soccer | ESPN athlete id | none |
 #' | cfb, mbb, wbb | ESPN athlete id | none |
+#' | golf, tennis, mma | ESPN athlete id | none |
+#' | racing, f1 | ESPN athlete id (one id space for F1, NASCAR and IndyCar) | none |
 #' | pwhl, ahl, echl, ohl, whl, qmjhl, ushl | none | HockeyTech `player_id` |
 #' | sphl, chl, bchl, ajhl, sjhl, ojhl, cchl, gojhl, mhl, nojhl, vijhl, kijhl, mjhl | none | HockeyTech `player_id` |
 #'
 #' ESPN files G League photos with the NBA's, so a G League player's ESPN id
 #' is the one ESPN uses for him in the NBA. ESPN has photos for only part of
-#' the G League and soccer rosters. The HockeyTech leagues' images come from
+#' the G League and soccer rosters, and of the golf, tennis, MMA and racing
+#' fields. `"golf"`, `"tennis"`, `"mma"` and `"racing"` cover every tour,
+#' promotion or series ESPN has; they are headshot leagues only, with no teams,
+#' so [sdv_leagues()] does not list them. The HockeyTech leagues' images come from
 #' the leagues' stats provider's CDN (`assets.leaguestat.com`), keyed by the
-#' `player_id` in their HockeyTech feeds. Other leagues have no headshots;
-#' F1 drivers have none because formula1.com keys its photos by its own driver
-#' reference (`MAXVER01`), not a driver number or Jolpica `driver_id`.
+#' `player_id` in their HockeyTech feeds. Other leagues have no headshots.
+#' F1 drivers go by their ESPN athlete id only: formula1.com keys its photos by
+#' its own driver reference (`MAXVER01`), not a driver number or Jolpica
+#' `driver_id`.
 #'
 #' Other providers' player ids map to ESPN athlete ids through
 #' sdv-reference-data's `{league}_player_aliases` tables (the
@@ -313,13 +331,14 @@ headshot_from_id <- function(player_id, league, id_system = "espn") {
 #' sdv_headshot_url(3139477, "nfl")
 #' sdv_headshot_url("2544", "nba", id_system = "league")
 #' sdv_headshot_url(52, "pwhl", id_system = "league")
+#' sdv_headshot_url(9478, "golf")
 #' \donttest{
 #' # nflverse gsis ids read the published headshot map
 #' sdv_headshot_url("00-0033873", "nfl", id_system = "gsis")
 #' }
 # nolint end
 sdv_headshot_url <- function(player_id, league, id_system = "espn") {
-  check_league(league)
+  check_headshot_league(league)
   headshot_from_id(player_id, league, check_id_system(id_system, league))
 }
 

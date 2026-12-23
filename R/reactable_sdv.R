@@ -86,7 +86,7 @@ reactable_sdv_headshots <- function(
     default_img = NULL,
     id_system = "espn"
 ) {
-  league <- check_league(league)
+  league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
   function(value, index) {
     img_tag(headshot_from_id(value, league, id_system), headshot_alt(value), height, default_img, value)

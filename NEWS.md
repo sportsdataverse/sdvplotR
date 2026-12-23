@@ -5,6 +5,12 @@
   `"sihf"`, `"liiga"`, `"del"`, `"icehl"`, `"eihl"`, `"metal"`) add 127 teams
   with their logos and colors. Existing leagues gain new teams, names and
   colors; the former names and codes still resolve.
+* Headshots for golf, tennis, MMA, racing and F1 by ESPN athlete id:
+  `sdv_headshot_url(9478, "golf")`, and every headshot helper with
+  `league = "golf"`, `"tennis"`, `"mma"`, `"racing"` or `"f1"`. The individual
+  sports are headshot leagues only, each covering every tour, promotion or
+  series ESPN has: they have no teams, so `sdv_leagues()` does not list them
+  (F1 excepted). F1, NASCAR and IndyCar drivers share one ESPN id space.
 * `id_system = "auto"` no longer reads stats.ncaa.org ids, as sdvplot no longer
   does. ESPN uses many of the same numbers for schools outside the index, so
   `"auto"` returned another school: `sdv_resolve("513", "mbb")` was Notre Dame

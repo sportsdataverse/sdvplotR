@@ -130,7 +130,7 @@ add_sdv_wordmarks <- function(p, x, y, team, league, size = 0.08, season = NULL,
 #' @export
 add_sdv_headshots <- function(p, x, y, player_id, league, size = 0.08, id_system = "espn", xref = "x", yref = "y") {
   rlang::check_installed("plotly", reason = "to draw headshots on plotly charts.")
-  check_league(league)
+  check_headshot_league(league)
   urls <- headshot_from_id(player_id, league, check_id_system(id_system, league))
   add_layout_images(p, x, y, urls, size, xref, yref)
 }
