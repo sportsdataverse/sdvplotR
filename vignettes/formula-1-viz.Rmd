@@ -65,7 +65,7 @@ season_results <- function(year) {
         season = as.integer(race$season), round = as.integer(race$round), circuit = race$Circuit$circuitId,
         team_id = row$Constructor$constructorId, driver = paste(row$Driver$givenName, row$Driver$familyName),
         grid = as.integer(row$grid), position = as.integer(row$position), position_text = row$positionText,
-        laps = as.integer(row$laps), points = as.numeric(row$points)
+        status = row$status, laps = as.integer(row$laps), points = as.numeric(row$points)
       )
     }) |> bind_rows()
   }) |> bind_rows()) |> bind_rows()
@@ -127,13 +127,13 @@ A position that isn't a number (`"R"` for retired, `"D"` for disqualified) means
 driver wasn't classified.
 
 ```{r drivers}
-finished <- \(position_text) grepl("^[0-9]+$", position_text)
+classified <- \(position_text) grepl("^[0-9]+$", position_text)
 
 now |>
   arrange(round) |>
   summarise(
     team_id = last(team_id), points = sum(points), wins = sum(position == 1), podiums = sum(position <= 3),
-    poles = sum(grid == 1), out = sum(!finished(position_text)), .by = driver
+    poles = sum(grid == 1), out = sum(!classified(position_text)), .by = driver
   ) |>
   arrange(desc(points), desc(wins)) |>
   head(10) |>
@@ -155,12 +155,15 @@ which Jolpica doesn't carry. The Python version has a photo for each of Jolpica'
 ## 3. Who gains places on Sunday?
 
 The average gap between where a driver started and finished, counting only the races they
-finished. Drivers near the front have little to gain, so the label shows each one's
-average start.
+finished. A driver who stops in the last few laps still gets a position, so the filter
+asks for the status too. Drivers near the front have little to gain, so the label shows
+each one's average start.
 
 ```{r places-gained, fig.width = 9, fig.height = 7.5, fig.alt = "Horizontal bars of the average places each 2026 Formula 1 driver gained or lost between the grid and the finish, in team colors with team logos."}
+finished <- \(position_text, status) classified(position_text) & grepl("Finished|Lap", status)
+
 moves <- now |>
-  filter(finished(position_text), grid > 0) |>
+  filter(finished(position_text, status), grid > 0) |>
   arrange(round) |>
   summarise(team_id = last(team_id), gained = mean(grid - position), start = mean(grid), races = n(), .by = driver) |>
   filter(races >= 10) |>

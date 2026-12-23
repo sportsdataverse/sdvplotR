@@ -108,21 +108,31 @@ because the site does not call ESPN's data service when it is built.
 
 ## 2. The 2022 standings, from the games
 
-A win is worth two points and a tie one, and each row's games add up to the table:
+A win is worth two points and a tie one, and each row's games add up to the table. BC and
+Calgary finished level, and BC is second because it won two of their three games:
 
 ```{r standings}
 regular <- filter(cfl, stage == "regular-season")
-standings <- bind_rows(
-  transmute(regular, season, team_id = home_id, scored = home_score, allowed = away_score),
-  transmute(regular, season, team_id = away_id, scored = away_score, allowed = home_score)
-) |>
+sides <- bind_rows(
+  transmute(regular, season, team_id = home_id, rival = away_id, scored = home_score, allowed = away_score),
+  transmute(regular, season, team_id = away_id, rival = home_id, scored = away_score, allowed = home_score)
+)
+standings <- sides |>
   summarise(
     gp = n(), w = sum(scored > allowed), l = sum(scored < allowed), pf = sum(scored), pa = sum(allowed),
     .by = c(season, team_id)
   ) |>
   mutate(points = 2 * w + (gp - w - l), diff = pf - pa) |>
-  left_join(select(teams, team_id, team, division), by = "team_id") |>
-  arrange(desc(division), desc(points), desc(diff))
+  left_join(select(teams, team_id, team, division), by = "team_id")
+# teams level on points are ranked by the games between them, then by point difference
+level <- select(standings, season, division, points, team_id)
+between <- sides |>
+  inner_join(level, by = c("season", "team_id")) |>
+  inner_join(rename(level, rival = team_id), by = c("season", "division", "points", "rival")) |>
+  summarise(between = mean(scored > allowed), .by = c(season, team_id))
+standings <- standings |>
+  left_join(between, by = c("season", "team_id")) |>
+  arrange(desc(division), desc(points), desc(between), desc(diff))
 
 standings |>
   filter(season == 2022) |>
@@ -189,7 +199,7 @@ NFL?
 
 **The data:** the two CFL seasons, playoffs included, and eleven NFL regular seasons to
 measure them against. A league with smaller leads would lose more of them, so compare leads
-of the same size.
+of the same size. The question is who won, so the ten NFL games that ended tied are left out.
 
 ```{r sizes}
 leads <- function(games) {

@@ -481,7 +481,7 @@ fx_formula_1 <- function() {
           season = as.integer(race$season), round = as.integer(race$round), circuit = race$Circuit$circuitId,
           team_id = row$Constructor$constructorId, driver = paste(row$Driver$givenName, row$Driver$familyName),
           grid = as.integer(row$grid), position = as.integer(row$position), position_text = row$positionText,
-          laps = as.integer(row$laps), points = as.numeric(row$points)
+          status = row$status, laps = as.integer(row$laps), points = as.numeric(row$points)
         )
       }) |> bind_rows()
     }) |> bind_rows()) |> bind_rows()
