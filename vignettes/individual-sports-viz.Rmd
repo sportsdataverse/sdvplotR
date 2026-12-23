@@ -25,8 +25,8 @@ knitr::opts_chunk$set(
 
 These sports have players instead of teams, so there are no logos or team
 colors to draw. What sdvplotR has is the players' photos: give any headshot
-helper an ESPN athlete id and `league = "golf"`, `"tennis"`, `"mma"`, `"racing"`
-or `"f1"`. This page draws:
+helper an ESPN athlete id and `league = "golf"`, `"tennis"`, `"mma"` or
+`"racing"`. This page draws:
 
 - the golfers who won more than once in 2026;
 - the ATP top ten, with a flag where ESPN has no photo;
@@ -60,7 +60,11 @@ something else there, ask first:
 ```{r has-photo}
 has_photo <- function(player_id, league) {
   vapply(sdv_headshot_url(player_id, league), \(url) {
-    curl::curl_fetch_memory(url, curl::new_handle(nobody = TRUE))$status_code == 200
+    # no connection counts as no photo
+    tryCatch(
+      curl::curl_fetch_memory(url, curl::new_handle(nobody = TRUE, timeout = 10))$status_code == 200,
+      error = \(e) FALSE
+    )
   }, logical(1), USE.NAMES = FALSE)
 }
 
@@ -80,7 +84,8 @@ espn <- function(path) {
 # a round's score against par: "-3", "+2", "E" for even; "-" or nothing when it was not played
 to_par <- function(player, round) {
   line <- Filter(\(l) l$period == round && !isTRUE(l$isPlayoff), player$linescores)
-  score <- if (length(line)) line[[1]]$displayValue %||% NA else NA
+  score <- if (length(line)) line[[1]]$displayValue
+  if (is.null(score)) score <- NA
   suppressWarnings(as.integer(if (identical(score, "E")) 0 else score))
 }
 golf <- espn(paste0("site/v2/sports/golf/pga/scoreboard?dates=", season))$events |>
@@ -380,8 +385,10 @@ by one or two did.
 "about four in five" could easily be seven in ten or nine in ten, and the true step
 from three shots to four is probably gentler than these bars. The size of the lead
 is all this looks at: it doesn't know how good the leader is, who is chasing, or how
-many are close. Shared leads (110 of 461 past events) are left out. And big leads
-do go: Dustin Johnson led by six in Shanghai in 2017 and lost.
+many are close. Shared leads (110 of 461 past events) are left out. One of them
+wasn't shared: Jon Rahm led the 2021 Memorial by six but withdrew before the last
+round, and only players with four rounds count here. And big leads do go: Dustin
+Johnson led by six in Shanghai in 2017 and lost.
 
 ## Related articles
 
