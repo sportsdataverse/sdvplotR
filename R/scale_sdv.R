@@ -251,7 +251,7 @@ scale_x_sdv_headshots <- function(
     size = 20,
     id_system = "espn"
 ) {
-  league <- check_league(league)
+  league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
   position <- rlang::arg_match0(position, c("top", "bottom"))
 
@@ -277,7 +277,7 @@ scale_y_sdv_headshots <- function(
     size = 30,
     id_system = "espn"
 ) {
-  league <- check_league(league)
+  league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
   position <- rlang::arg_match0(position, c("left", "right"))
 

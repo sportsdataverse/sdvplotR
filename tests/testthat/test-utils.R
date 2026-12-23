@@ -323,6 +323,38 @@ test_that("HockeyTech leagues read their player ids on the leaguestat CDN", {
   expect_error(sdv_headshot_url(52, "pwhl"), "id_system = \"league\"", fixed = TRUE)
 })
 
+test_that("the individual sports take ESPN athlete ids in every headshot helper", {
+  slugs <- c(golf = "golf", tennis = "tennis", mma = "mma", racing = "rpm", f1 = "rpm")
+  for (lg in names(slugs)) {
+    url <- sprintf("https://a.espncdn.com/combiner/i?img=/i/headshots/%s/players/full/4665.png", slugs[[lg]])
+    expect_identical(sdv_headshot_url(c(4665, NA), lg), c(url, NA))
+    expect_no_error(geom_sdv_headshots(league = lg))
+    expect_no_error(element_sdv_headshot(lg))
+    expect_no_error(scale_x_sdv_headshots(league = lg))
+    expect_no_error(scale_y_sdv_headshots(league = lg))
+    html <- gt::as_raw_html(gt_sdv_headshots(gt::gt(data.frame(id = 4665)), "id", league = lg))
+    expect_match(html, url, fixed = TRUE)
+    head <- gt::gt(data.frame("4665" = 1, check.names = FALSE))
+    html <- gt::as_raw_html(gt_sdv_cols_label(head, league = lg, mark_type = "headshot"))
+    expect_match(html, url, fixed = TRUE)
+  }
+  # headshots only: no teams there, so the team helpers still refuse them
+  expect_false(any(c("golf", "tennis", "mma", "racing") %in% sdv_leagues()))
+  expect_error(sdv_logo_url("KC", "golf"), "Unknown league")
+  expect_error(gt_sdv_cols_label(gt::gt(data.frame(KC = 1)), league = "golf"), "Unknown league")
+  expect_error(sdv_headshot_url(1, "curling"), "Unknown league")
+  expect_error(sdv_headshot_url(1, "golf", id_system = "league"), "not available by league player id")
+})
+
+test_that("ESPN serves a golfer's, tennis player's, fighter's and driver's photo", {
+  skip_on_cran()
+  skip_if_offline("a.espncdn.com")
+  known <- c(golf = 9478, tennis = 3782, mma = 3022677, racing = 4665, f1 = 4665)
+  for (lg in names(known)) {
+    expect_identical(curlGetHeaders(sdv_headshot_url(known[[lg]], lg))[[1]] |> grepl(pattern = " 200"), TRUE)
+  }
+})
+
 test_that("the new headshot CDNs serve a known player's photo", {
   skip_on_cran()
   skip_if_offline("assets.leaguestat.com")
