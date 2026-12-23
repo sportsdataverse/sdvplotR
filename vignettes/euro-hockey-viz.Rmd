@@ -321,6 +321,8 @@ and Malmö, did not.
 
 **Before you rely on it:** this is seven seasons, one team per place in each. Even
 a cushion of ten points or more was lost about one time in ten at that stage.
+Teams are compared after the same number of games, so the table on a given date
+can look a little different.
 
 ## More leagues
 
