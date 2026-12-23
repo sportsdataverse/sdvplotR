@@ -258,8 +258,9 @@ surface_logo_layer <- function(geom, sporty_league, team, league, season, args) 
       sportyR::get_surface_dimensions("lacrosse", sporty_league),
       as.list(args$field_updates)
     )
-    # feet indoors (the NLL), yards or meters outdoors: the field's own unit
-    from <- dims$field_units %||% "yd"
+    # feet indoors (the NLL), yards or meters outdoors: the field's own unit,
+    # and sportyR's fallback (feet) when field_updates drops it
+    from <- dims$field_units %||% "ft"
     # the NLL floor's center circle, or a football field's 10 yards
     size <- if (sporty_league == "nll") {
       sportyR::convert_units(22, "ft", from)
