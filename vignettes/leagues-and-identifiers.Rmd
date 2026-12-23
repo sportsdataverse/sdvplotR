@@ -240,6 +240,8 @@ list them. The headshot helpers take them by ESPN athlete id: see
 [Golf, Tennis, UFC and NASCAR](individual-sports-viz.html). Lacrosse, Australian
 football, rugby and college volleyball charts are in
 [Lacrosse, Footy, Rugby and Volleyball](new-team-sports-viz.html).
+[Formula 1](formula-1-viz.html), the [CFL](cfl-viz.html) and
+[Junior Hockey](junior-hockey-viz.html) have articles of their own.
 
 ## **Our Authors**
 

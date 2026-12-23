@@ -456,6 +456,101 @@ fx_new_team_sports <- function() {
   )
 }
 
+fx_formula_1 <- function() {
+  # formula-1-viz, chunk load-results: every Grand Prix since 2014 from Jolpica, 100 rows a request
+  season <- 2026
+  page <- function(year, offset) {
+    url <- sprintf("https://api.jolpi.ca/ergast/f1/%d/results.json?limit=100&offset=%d", year, offset)
+    for (wait in c(5, 15, 45, 90, NA)) { # the free server says "too many requests" when it is busy
+      Sys.sleep(0.5)
+      answer <- tryCatch(jsonlite::fromJSON(url, simplifyVector = FALSE)$MRData, error = identity)
+      if (!inherits(answer, "error")) {
+        return(answer)
+      }
+      if (is.na(wait)) stop(answer)
+      Sys.sleep(wait)
+    }
+  }
+  season_results <- function(year) {
+    first <- page(year, 0)
+    starts <- seq(0, as.integer(first$total) - 1, by = 100)[-1]
+    pages <- c(list(first), lapply(starts, \(offset) page(year, offset)))
+    lapply(pages, \(answer) lapply(answer$RaceTable$Races, \(race) {
+      lapply(race$Results, \(row) {
+        tibble(
+          season = as.integer(race$season), round = as.integer(race$round), circuit = race$Circuit$circuitId,
+          team_id = row$Constructor$constructorId, driver = paste(row$Driver$givenName, row$Driver$familyName),
+          grid = as.integer(row$grid), position = as.integer(row$position), position_text = row$positionText,
+          status = row$status, laps = as.integer(row$laps), points = as.numeric(row$points)
+        )
+      }) |> bind_rows()
+    }) |> bind_rows()) |> bind_rows()
+  }
+  results <- lapply(2014:season, season_results) |> bind_rows()
+  stopifnot(nrow(distinct(results, season, round)) == 275, nrow(results) == 5611)
+  list(
+    season = season, results = results,
+    call = "api.jolpi.ca: ergast/f1/{2014 to 2026}/results.json", package = "jsonlite"
+  )
+}
+
+fx_cfl <- function() {
+  # cfl-viz, chunk load-games: ESPN's scoreboards for the CFL (it has 2021 and 2022) and the NFL
+  scoreboard <- function(league, year) {
+    page <- jsonlite::fromJSON(
+      paste0("https://site.api.espn.com/apis/site/v2/sports/football/", league, "/scoreboard?limit=1000&dates=", year),
+      simplifyVector = FALSE
+    )
+    lapply(Filter(\(event) event$status$type$completed, page$events), \(event) {
+      teams <- event$competitions[[1]]$competitors
+      host <- Find(\(team) team$homeAway == "home", teams)
+      guest <- Find(\(team) team$homeAway == "away", teams)
+      # the score after three quarters; NA when ESPN has no quarters for the game
+      three <- \(team) if (length(team$linescores) >= 4) sum(sapply(team$linescores[1:3], \(q) q$value)) else NA
+      tibble(
+        season = event$season$year, stage = event$season$slug,
+        home_id = host$team$id, home = host$team$displayName, home_score = as.integer(host$score), home_three = three(host),
+        away_id = guest$team$id, away = guest$team$displayName, away_score = as.integer(guest$score), away_three = three(guest)
+      )
+    }) |> bind_rows()
+  }
+  cfl <- bind_rows(scoreboard("cfl", 2021), scoreboard("cfl", 2022))
+  # ESPN files games by calendar year, so the 2025 season's January games come with 2026
+  nfl <- lapply(2015:2026, \(year) scoreboard("nfl", year)) |>
+    bind_rows() |>
+    filter(stage == "regular-season", season %in% 2015:2025) |>
+    select(season, home_score, away_score, home_three, away_three)
+  stopifnot(nrow(cfl) == 154, nrow(nfl) == 2895)
+  list(
+    season = "2021, 2022", cfl = cfl, nfl = nfl,
+    call = "site.api.espn.com: football/cfl/scoreboard?dates=2021 and 2022, football/nfl/scoreboard?dates=2015 to 2026",
+    package = "jsonlite"
+  )
+}
+
+fx_junior_hockey <- function() {
+  # junior-hockey-viz, chunk load-games: the CHL's three leagues from HockeyTech
+  season <- 2026
+  schedules <- list(
+    ohl = fastRhockey::ohl_schedule(season = season),
+    whl = fastRhockey::whl_schedule(season = season),
+    qmjhl = fastRhockey::qmjhl_schedule(season = season)
+  )
+  games <- bind_rows(lapply(schedules, as_tibble), .id = "league") |>
+    filter(startsWith(game_status, "Final")) |>
+    transmute(
+      league, game_id,
+      date = as.Date(substr(game_date, 1, 10)),
+      home_id = as.character(home_team_id), home = home_team, home_goals = as.integer(home_score),
+      away_id = as.character(away_team_id), away = away_team, away_goals = as.integer(away_score)
+    )
+  stopifnot(nrow(games) > 1900, !anyNA(games))
+  list(
+    season = season, games = games,
+    call = "ohl_schedule(), whl_schedule(), qmjhl_schedule(season = 2026)", package = "fastRhockey"
+  )
+}
+
 fixtures <- list(
   "cfb-viz/cfb_schedule" = fx_cfb_viz,
   "border_bars/mbb_team_box" = fx_border_bars_mbb,
@@ -473,7 +568,10 @@ fixtures <- list(
   "intl-basketball-viz/standings" = fx_intl_basketball,
   "euro-hockey-viz/standings" = fx_euro_hockey,
   "individual-sports-viz/espn" = fx_individual_sports,
-  "new-team-sports-viz/espn" = fx_new_team_sports
+  "new-team-sports-viz/espn" = fx_new_team_sports,
+  "formula-1-viz/jolpica" = fx_formula_1,
+  "cfl-viz/espn" = fx_cfl,
+  "junior-hockey-viz/hockeytech" = fx_junior_hockey
 )
 
 fixture_dir <- file.path("vignettes", "fixtures")

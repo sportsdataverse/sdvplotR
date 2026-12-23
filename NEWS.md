@@ -36,6 +36,10 @@
 * New article for the 14 newest leagues: *Lacrosse, Footy, Rugby and Volleyball
   Visualizations*, with a recipe on what home ground is worth in the AFL and NRL,
   and when it is worth nothing.
+* New articles for three subjects that had none: *Formula 1*, *CFL* and *Junior
+  Hockey Visualizations*. Each ends with a recipe: whether a circuit decides how
+  much qualifying matters, whether a CFL lead is less safe than an NFL one, and
+  what a second game in two nights costs.
 
 # sdvplotR 0.3.0
 
