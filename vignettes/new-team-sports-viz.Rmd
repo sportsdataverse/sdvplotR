@@ -327,8 +327,8 @@ ggplot(real_home, aes(place)) +
 **The answer:** in the AFL, home ground is worth about 8 points, and about nothing when
 the visitors share the ground. How far the visitors came makes no difference you can
 see. So give the home side its points at Fremantle and Brisbane, and hold them back when
-Carlton hosts Collingwood at the MCG. In the NRL a home game is worth 2 to 4 points, and
-distance doesn't add to it there either.
+Carlton hosts Collingwood at the MCG. In the NRL a home game is worth 2 to 4 points
+when the visitors don't share the ground, and distance doesn't add to it there either.
 
 Don't expect it to win the competition. Counting home ground at all was worth 15 more
 correct tips out of 372 in 2025 and 2026. Knowing which grounds are shared added two
