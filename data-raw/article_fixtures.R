@@ -349,6 +349,68 @@ fx_euro_hockey <- function() {
   )
 }
 
+fx_individual_sports <- function() {
+  # individual-sports-viz, chunk load-espn: ESPN's public JSON for golf, tennis, UFC and NASCAR
+  season <- 2026
+  espn <- function(path) {
+    jsonlite::fromJSON(paste0("https://site.api.espn.com/apis/", path), simplifyVector = FALSE)
+  }
+  # a round's score against par: "-3", "+2", "E" for even; "-" or nothing when it was not played
+  to_par <- function(player, round) {
+    line <- Filter(\(l) l$period == round && !isTRUE(l$isPlayoff), player$linescores)
+    score <- if (length(line)) line[[1]]$displayValue %||% NA else NA
+    suppressWarnings(as.integer(if (identical(score, "E")) 0 else score))
+  }
+  golf <- espn(paste0("site/v2/sports/golf/pga/scoreboard?dates=", season))$events |>
+    lapply(\(event) {
+      lapply(event$competitions[[1]]$competitors, \(p) {
+        tibble(
+          event = event$name, order = p$order, player_id = p$id, player = p$athlete$displayName,
+          r1 = to_par(p, 1), r2 = to_par(p, 2), r3 = to_par(p, 3), r4 = to_par(p, 4)
+        )
+      }) |> bind_rows()
+    }) |>
+    bind_rows(.id = "event_no")
+  ranking <- espn("site/v2/sports/tennis/atp/rankings")$rankings[[1]]
+  atp <- lapply(ranking$ranks[1:10], \(r) {
+    tibble(player_id = r$athlete$id, player = r$athlete$displayName, points = r$points, flag = r$athlete$flag)
+  }) |> bind_rows()
+  card <- espn("site/v2/sports/mma/ufc/scoreboard?dates=20261212")$events[[1]]
+  ufc <- lapply(rev(tail(card$competitions, 5)), \(bout) {
+    won <- vapply(bout$competitors, \(p) p$winner, logical(1))
+    winner <- bout$competitors[[which(won)]]
+    loser <- bout$competitors[[which(!won)]]
+    detail <- vapply(bout$details, \(d) d$type$text, character(1))
+    tibble(
+      weight = bout$type$abbreviation,
+      winner_id = winner$id, winner = winner$athlete$displayName,
+      loser_id = loser$id, loser = loser$athlete$displayName,
+      result = sub("Unofficial Winner ", "", grep("Unofficial Winner", detail, value = TRUE)[1]),
+      round = bout$status$period, time = bout$status$displayClock
+    )
+  }) |> bind_rows()
+  entries <- espn(paste0("v2/sports/racing/nascar-premier/standings?season=", season))$children[[1]]$standings$entries
+  cup <- lapply(entries, \(e) {
+    stat <- \(name) Find(\(s) identical(s$name, name), e$stats)$value
+    tibble(
+      driver_id = e$athlete$id, driver = e$athlete$displayName,
+      rank = stat("rank"), wins = stat("wins"), top5 = stat("top5"), top10 = stat("top10")
+    )
+  }) |>
+    bind_rows() |>
+    filter(rank <= 10) |>
+    arrange(rank)
+  stopifnot(n_distinct(golf$event_no) >= 45, nrow(atp) == 10, nrow(ufc) == 5, nrow(cup) == 10)
+  list(
+    season = season, golf = golf, atp = atp, atp_date = as.Date(ranking$update), ufc = ufc, ufc_card = card$name, cup = cup,
+    call = paste(
+      "site.api.espn.com: golf/pga/scoreboard?dates=2026, tennis/atp/rankings,",
+      "mma/ufc/scoreboard?dates=20261212, racing/nascar-premier/standings?season=2026"
+    ),
+    package = "jsonlite"
+  )
+}
+
 fixtures <- list(
   "cfb-viz/cfb_schedule" = fx_cfb_viz,
   "border_bars/mbb_team_box" = fx_border_bars_mbb,
@@ -364,7 +426,8 @@ fixtures <- list(
   "workflows/nhl_teams" = fx_workflows_nhl,
   "recipe-mlb-run-differential/mlb_schedule" = fx_recipe_mlb,
   "intl-basketball-viz/standings" = fx_intl_basketball,
-  "euro-hockey-viz/standings" = fx_euro_hockey
+  "euro-hockey-viz/standings" = fx_euro_hockey,
+  "individual-sports-viz/espn" = fx_individual_sports
 )
 
 fixture_dir <- file.path("vignettes", "fixtures")
