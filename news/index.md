@@ -8,6 +8,17 @@
   `"metal"`) add 127 teams with their logos and colors. Existing leagues
   gain new teams, names and colors; the former names and codes still
   resolve.
+- `id_system = "auto"` no longer reads stats.ncaa.org ids, as sdvplot no
+  longer does. ESPN uses many of the same numbers for schools outside
+  the index, so `"auto"` returned another school:
+  `sdv_resolve("513", "mbb")` was Notre Dame (its NCAA id) when 513 is
+  Dakota Wesleyan at ESPN. Pass `id_system = "ncaa"` for NCAA ids; the
+  warning for a value that does not resolve says so when the value is
+  one. A data column of NCAA ids no longer matches
+  [`scale_color_sdv()`](https://sdvplotR.sportsdataverse.org/reference/scale_sdv.md)
+  and
+  [`scale_fill_sdv()`](https://sdvplotR.sportsdataverse.org/reference/scale_sdv.md):
+  resolve it to team ids first.
 
 ## sdvplotR 0.3.0
 

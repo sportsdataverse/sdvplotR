@@ -293,14 +293,31 @@ sdv_resolve(c(1610612747, 13, "LAL"), league = "nba")
 
 Pass `id_system` when you know which provider your values come from.
 That is needed for the id systems `"auto"` never tries, because their
-numbers overlap ESPN’s: `"nhl_id"` (NHL stats API ids), `"fox"`,
-`"cbs"`, `"sports247"` and `"on3"`. Fox’s id for UConn is `54`, which
-`"auto"` reads as an ESPN id and does not find:
+numbers overlap ESPN’s: `"nhl_id"` (NHL stats API ids), `"ncaa"`
+(stats.ncaa.org ids), `"fox"`, `"cbs"`, `"sports247"` and `"on3"`. Fox’s
+id for UConn is `54`, which `"auto"` reads as an ESPN id and does not
+find:
 
 ``` r
 
 sdv_resolve("54", league = "mbb", id_system = "fox")
 #> [1] "41"
+```
+
+NCAA ids are the ones most easily taken for ESPN’s. `513` is Notre Dame
+at the NCAA, but at ESPN it is Dakota Wesleyan, a school outside
+Division I that the index does not carry. So `"auto"` returns `NA` with
+a warning that names `id_system = "ncaa"`, instead of the wrong school:
+
+``` r
+
+sdv_resolve("513", league = "mbb")
+#> Warning in sdv_resolve("513", league = "mbb"): 1 value did not resolve to a "mbb" team: '513' (unknown).
+#> ℹ If they are NCAA ids, pass `id_system = "ncaa"`.
+#> ℹ Use `sdv_suggest()` for candidates, or `strict = TRUE` to error.
+#> [1] NA
+sdv_resolve("513", league = "mbb", id_system = "ncaa")
+#> [1] "87"
 ```
 
 Naming the id system also stops a value matching by accident under

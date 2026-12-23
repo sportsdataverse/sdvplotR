@@ -49,7 +49,7 @@ league
 #>    <chr>     <chr>           <int>  <dbl>
 #>  1 MICH      Michigan            1  47.4 
 #>  2 ILL       Illinois            4  40.8 
-#>  3 PUR       Purdue              8  37.8 
+#>  3 PUR       Purdue              8  37.9 
 #>  4 MSU       Michigan St        11  35.2 
 #>  5 NEB       Nebraska           17  32.3 
 #>  6 IOWA      Iowa               23  29.7 
@@ -63,8 +63,8 @@ league
 #> 14 MINN      Minnesota          78  15.0 
 #> 15 ORE       Oregon             92  12.3 
 #> 16 MD        Maryland          121   7.17
-#> 17 RUTG      Rutgers           124   6.90
-#> 18 PSU       Penn State        130   6.37
+#> 17 RUTG      Rutgers           124   6.91
+#> 18 PSU       Penn State        130   6.38
 ```
 
 ## 2. The first draft

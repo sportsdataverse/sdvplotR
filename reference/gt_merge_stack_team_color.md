@@ -75,12 +75,12 @@ gt_merge_stack_team_color(
 
   `"auto"` (try every id system in priority order) or one id system:
   `"team_id"`, `"espn"`, `"espn_abbr"`, `"nhl"`, `"nflverse"`,
-  `"mlbstats"`, `"nba_api"`, `"hockeytech"`, `"ncaa"`, `"pff"`,
-  `"cricinfo"`, `"cfbd"`, `"bref"`, `"sportsipy"`, `"fangraphs"`,
-  `"yahoo"`, `"kenpom"`, `"torvik"`, `"sdvplotr"`, `"name"`, or one
-  `"auto"` never tries because its numbers overlap ESPN's: `"nhl_id"`
-  (NHL stats API ids), `"fox"`, `"cbs"`, `"sports247"` (247Sports team
-  and institution ids) or `"on3"`.
+  `"mlbstats"`, `"nba_api"`, `"hockeytech"`, `"pff"`, `"cricinfo"`,
+  `"cfbd"`, `"bref"`, `"sportsipy"`, `"fangraphs"`, `"yahoo"`,
+  `"kenpom"`, `"torvik"`, `"sdvplotr"`, `"name"`, or one `"auto"` never
+  tries because its numbers overlap ESPN's: `"nhl_id"` (NHL stats API
+  ids), `"ncaa"` (stats.ncaa.org ids), `"fox"`, `"cbs"`, `"sports247"`
+  (247Sports team and institution ids) or `"on3"`.
 
 ## Value
 
