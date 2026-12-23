@@ -1,2 +1,2 @@
 sdvplot commit the team index 634fffa93de4 (R/sysdata.rda, the test fixtures and the golden file) was exported from (data-raw/export_index.py):
-6601c3576d516679d0587c864740782fcf9c5905
+a452dd52268e254eccfccd7c5e7304f8ad88b523
