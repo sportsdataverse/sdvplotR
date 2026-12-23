@@ -223,6 +223,8 @@ def golden(aliases: pl.DataFrame, ver: str) -> list[dict]:
         ("soccer", "Atlético Madrid"),
         ("soccer", "VästerÅs SK"),  # the Angstrom sign, folded as Västerås SK
         ("mlb", "Montréal Expos"),
+        ("mbb", "513"),  # Notre Dame's NCAA id: "auto" does not guess (ESPN 513 is Dakota Wesleyan, not in the index)
+        ("wbb", "513"),
     ):
         case(league, value, None, "auto")
     names = (

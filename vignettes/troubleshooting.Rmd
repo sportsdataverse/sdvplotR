@@ -48,10 +48,9 @@ Things to try, in order:
     ```
 
 3. **Name the id system.** The default `id_system = "auto"` tries the index's
-   own `team_id` first, then the provider ids in a fixed order (an ESPN id wins
-   over an equal NCAA id). It never tries `"nhl_id"`, `"fox"`, `"cbs"`,
-   `"sports247"` or `"on3"`, whose numbers overlap ESPN's. Pass the provider
-   your values come from:
+   own `team_id` first, then the provider ids in a fixed order. It never tries
+   `"nhl_id"`, `"ncaa"`, `"fox"`, `"cbs"`, `"sports247"` or `"on3"`, whose
+   numbers overlap ESPN's. Pass the provider your values come from:
 
     ```{r id-system}
     sdv_resolve("54", league = "mbb", id_system = "fox")

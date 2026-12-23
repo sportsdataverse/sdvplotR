@@ -33,11 +33,11 @@ in the archive has is an error listing the league's variants.}
 
 \item{id_system}{\code{"auto"} (try every id system in priority order) or one
 id system: \code{"team_id"}, \code{"espn"}, \code{"espn_abbr"}, \code{"nhl"}, \code{"nflverse"},
-\code{"mlbstats"}, \code{"nba_api"}, \code{"hockeytech"}, \code{"ncaa"}, \code{"pff"},
-\code{"cricinfo"}, \code{"cfbd"}, \code{"bref"}, \code{"sportsipy"}, \code{"fangraphs"},
-\code{"yahoo"}, \code{"kenpom"}, \code{"torvik"}, \code{"sdvplotr"}, \code{"name"}, or one
-\code{"auto"} never tries because its numbers overlap ESPN's: \code{"nhl_id"} (NHL
-stats API ids), \code{"fox"}, \code{"cbs"}, \code{"sports247"} (247Sports team and
+\code{"mlbstats"}, \code{"nba_api"}, \code{"hockeytech"}, \code{"pff"}, \code{"cricinfo"},
+\code{"cfbd"}, \code{"bref"}, \code{"sportsipy"}, \code{"fangraphs"}, \code{"yahoo"}, \code{"kenpom"},
+\code{"torvik"}, \code{"sdvplotr"}, \code{"name"}, or one \code{"auto"} never tries because
+its numbers overlap ESPN's: \code{"nhl_id"} (NHL stats API ids), \code{"ncaa"}
+(stats.ncaa.org ids), \code{"fox"}, \code{"cbs"}, \code{"sports247"} (247Sports team and
 institution ids) or \code{"on3"}.}
 
 \item{strict}{If \code{TRUE}, a value that does not resolve is an error;

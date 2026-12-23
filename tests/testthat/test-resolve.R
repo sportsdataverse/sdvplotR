@@ -189,6 +189,34 @@ test_that("NCAA and WNBA Stats team ids resolve through the crosswalk aliases", 
   expect_identical(sdv_resolve("1611661319", "wnba"), "17")
 })
 
+test_that("auto never reads an NCAA id, and the warning names the id system", {
+  local_snapshot_index()
+  hint <- "If they are NCAA ids, pass `id_system = \"ncaa\"`"
+  # 513 is Notre Dame at the NCAA, and at ESPN Dakota Wesleyan, which the index does not carry
+  for (league in c("mbb", "wbb")) {
+    for (value in list("513", 513, factor("513"))) {
+      expect_warning(id <- sdv_resolve(value, league), hint, fixed = TRUE, class = "sdvplotR_unresolved_warning")
+      expect_identical(id, NA_character_)
+    }
+    expect_identical(sdv_resolve("513", league, id_system = "ncaa"), "87")
+    expect_error(sdv_resolve("513", league, strict = TRUE), hint, fixed = TRUE, class = "sdvplotR_unresolved")
+  }
+  expect_identical(sdv_resolve("87", "mbb"), "87")
+  # every helper resolves the same way
+  expect_warning(url <- sdv_logo_url("513", "mbb"), hint, fixed = TRUE, class = "sdvplotR_unresolved_warning")
+  expect_identical(url, NA_character_)
+  # a value that is no NCAA id gets no such advice
+  w <- expect_warning(sdv_resolve("nobody", "mbb"), class = "sdvplotR_unresolved_warning")
+  expect_no_match(conditionMessage(w), "NCAA")
+})
+
+test_that("auto and the id systems it never tries are sdvplot's, and cover the index", {
+  expect_setequal(resolve_explicit_only, c("nhl_id", "ncaa", "fox", "cbs", "sports247", "on3"))
+  expect_length(intersect(resolve_priority, resolve_explicit_only), 0)
+  local_snapshot_index()
+  expect_in(unique(index_aliases()$id_system), c(resolve_priority, resolve_explicit_only, marks_only_systems))
+})
+
 test_that("team_aliases ids: Fox / CBS / 247 / On3 only when named, Yahoo under auto", {
   local_snapshot_index()
   expect_identical(sdv_resolve("25", "cfb"), "25") # ESPN's California
