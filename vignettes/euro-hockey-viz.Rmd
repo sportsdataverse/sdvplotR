@@ -1,6 +1,6 @@
 ---
 title: "European Hockey Visualizations"
-description: "The 2025-26 SHL season built from its 364 games, and the Ligue Magnus table, drawn with sdvplotR team logos and colors from fastRhockey."
+description: "The 2025-26 SHL season built from its 364 games, how safe a top-six place is at halfway, and the Ligue Magnus table, drawn with sdvplotR team logos and colors from fastRhockey."
 author: "Saiem Gilani <br><a href='https://x.com/saiemgilani' target='blank'><img src='https://img.shields.io/twitter/follow/saiemgilani?color=blue&amp;label=%40saiemgilani&amp;logo=x&amp;style=for-the-badge' alt='@saiemgilani'/></a> <a href='https://github.com/saiemgilani' target='blank'><img src='https://img.shields.io/github/followers/saiemgilani?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@saiemgilani'/></a>"
 opengraph:
   image:
@@ -26,12 +26,13 @@ knitr::opts_chunk$set(
 options(sdvplotR.offline = TRUE)
 ```
 
-Three charts and a table from two European hockey leagues' 2025-26 seasons:
+Three charts, a table and a recipe from two European hockey leagues:
 
 - the SHL's final table, built from every regular-season game;
 - the SHL's points race;
 - the SHL's goals for against goals against;
-- the Ligue Magnus table in team colors.
+- the Ligue Magnus table in team colors;
+- when a top-six place in the SHL is safe, checked against seven past seasons.
 
 The data comes from [fastRhockey](https://fastRhockey.sportsdataverse.org),
 which reads the SHL's and the French federation's own data services. The team
@@ -240,6 +241,88 @@ ggplot(magnus_pts, aes(points, team_id)) +
     plot.title = element_text(face = "bold")
   )
 ```
+
+## 5. Recipe: when is a top-six place safe?
+
+**The brief:** your SHL team is fourth at the halfway point. Sixth or better
+means a week off and a place in the quarterfinals. You'd like to book the trip
+now, while it's cheap. How often does a team in fourth hold on?
+
+**The data:** the seven seasons from 2018-19 to 2024-25. Rank the teams after 26
+of their 52 games, on points and then goal difference, and count how many in each
+place finished in the top six. The counts below come from the Python version of
+this recipe, [European hockey in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey),
+which downloads those 2,548 games and shows every step.
+
+```{r halfway-counts}
+# one team a season in each place, so each count is out of 7
+halfway <- tibble(place = 1:14, top_six = c(7, 7, 6, 4, 4, 4, 4, 3, 3, 0, 0, 0, 0, 0)) |>
+  mutate(held = top_six / 7)
+stopifnot(sum(halfway$top_six) == 6 * 7)
+```
+
+**The test:** 2025-26 is not in those counts, so it can check them. `team_games`
+from above has every game. The table after 26:
+
+```{r halfway-now}
+now <- team_games |>
+  arrange(team, date) |>
+  group_by(team) |>
+  slice_head(n = 26) |>
+  summarise(points = sum(pts), diff = sum(gf - ga)) |>
+  arrange(desc(points), desc(diff)) |>
+  mutate(place = row_number(), cushion = points - points[place == 7]) |>
+  left_join(select(shl, team, name, finish = rank), by = "team")
+
+now |>
+  select(place, name, points, cushion, finish) |>
+  head(10) |>
+  knitr::kable()
+```
+
+**The chart:** bars for the seven past seasons, and on top the 2025-26 teams in
+the places they held at halfway. The faded logos missed the top six.
+
+```{r halfway-chart, fig.width = 9, fig.height = 5, fig.alt = "Bar chart of how often SHL teams finished in the top six by their place at halfway, 2018-19 to 2024-25: always from first and second, 86% from third, 57% from fourth to seventh, 43% from eighth and ninth, never from tenth or lower. The 2025-26 teams' logos stand on the bars, faded for the teams that missed the top six."}
+now <- left_join(now, halfway, by = "place")
+
+ggplot(halfway, aes(place, held)) +
+  geom_col(aes(fill = place <= 6), width = 0.75) +
+  geom_sdv_logos(aes(y = held + 0.08, team = team), data = filter(now, finish <= 6), league = "shl", width = 0.05) +
+  geom_sdv_logos(
+    aes(y = held + 0.08, team = team),
+    data = filter(now, finish > 6), league = "shl", width = 0.05, alpha = 0.3
+  ) +
+  scale_fill_manual(values = c(`TRUE` = "#1d3557", `FALSE` = "#b9c4d0"), guide = "none") +
+  scale_x_continuous(breaks = 1:14) +
+  scale_y_continuous(breaks = seq(0, 1, 0.25), labels = c("0%", "25%", "50%", "75%", "100%"), limits = c(0, 1.15)) +
+  labs(
+    title = "When is a top-six place safe?",
+    subtitle = "Bars: SHL 2018-19 to 2024-25. Logos: 2025-26 teams at halfway, faded if they missed the top six",
+    x = "Place in the table after 26 of 52 games",
+    y = "Finished in the top six",
+    caption = caption_shl
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+**The answer:** not often enough to book. Fourth place at halfway finished in the
+top six in four seasons of seven, no better than fifth, sixth or seventh. Look at
+the cushion instead: in games 20 to 28 of those seasons, top-six teams within
+three points of seventh stayed up 55% of the time, and teams further clear did so
+78% to 90% of the time. 2025-26 went the same way. The four teams at least eight
+points clear all made it, and the two within three points of seventh, Djurgården
+and Malmö, did not.
+
+**Before you rely on it:** this is seven seasons, one team per place in each. Even
+a cushion of ten points or more was lost about one time in ten at that stage.
+Teams are compared after the same number of games, so the table on a given date
+can look a little different.
 
 ## More leagues
 

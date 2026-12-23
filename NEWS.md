@@ -12,6 +12,9 @@
   for NCAA ids; the warning for a value that does not resolve says so when the
   value is one. A data column of NCAA ids no longer matches `scale_color_sdv()`
   and `scale_fill_sdv()`: resolve it to team ids first.
+* The International Basketball and European Hockey articles each end with a recipe
+  that answers a real question from past seasons: whether a good EuroLeague start
+  is real, and when a top-six place in the SHL is safe.
 
 # sdvplotR 0.3.0
 
