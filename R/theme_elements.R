@@ -113,10 +113,9 @@ element_sdv_headshot <- function(
     size = 0.5,
     id_system = "espn"
 ) {
-  league <- check_league(league)
   new_sdv_element(
     sdv_headshot_element, league, alpha, colour, color, hjust, vjust, size,
-    id_system = check_id_system(id_system, league)
+    id_system = check_id_system(id_system, check_headshot_league(league)), check = check_headshot_league
   )
 }
 
@@ -181,8 +180,8 @@ sdv_headshot_element <- S7::new_class(
 # the element it merges into, and a plain element_text has no such property.
 element_season <- function(element) if (is.na(element@season)) NULL else element@season
 
-new_sdv_element <- function(cls, league, alpha, colour, color, hjust, vjust, size, ...) {
-  league <- check_league(league)
+new_sdv_element <- function(cls, league, alpha, colour, color, hjust, vjust, size, ..., check = check_league) {
+  league <- check(league)
   season <- list(...)$season
   # one element draws every label of an axis or strip: there is no row to match a season vector to
   if (!is.null(season) && length(season) != 1L) {

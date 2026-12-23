@@ -165,7 +165,7 @@ gt_sdv_headshots <- function(
     locations = NULL,
     id_system = "espn"
 ) {
-  league <- check_league(league)
+  league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
 
   if (is.null(locations)) {
@@ -242,8 +242,8 @@ gt_sdv_cols_label <- function(
     season = NULL,
     strict = FALSE
 ) {
-  league <- check_league(league)
   mark_type <- rlang::arg_match0(mark_type, c("logo", "wordmark", "headshot"))
+  league <- if (mark_type == "headshot") check_headshot_league(league) else check_league(league)
   if (mark_type == "headshot") {
     id_system <- check_id_system(if (identical(id_system, "auto")) "espn" else id_system, league)
   }
