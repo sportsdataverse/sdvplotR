@@ -369,6 +369,12 @@ Basketball](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.md
 and [European
 Hockey](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.md).
 
+Golf, tennis, MMA and racing have players and no teams, so
+[`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
+does not list them. The headshot helpers take them by ESPN athlete id:
+see [Golf, Tennis, UFC and
+NASCAR](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md).
+
 ## **Our Authors**
 
 - [Saiem Gilani](https://x.com/saiemgilani)  

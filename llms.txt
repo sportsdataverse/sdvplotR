@@ -1212,6 +1212,13 @@ visualization, for each sport.
   place is at halfway, and the Ligue Magnus table, drawn with sdvplotR
   team logos and colors from fastRhockey.
 
+- [Golf, Tennis, UFC and NASCAR
+  Visualizations](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md):
+
+  Player photos for the sports with no teams: PGA Tour winners, the ATP
+  top ten, a UFC card and the NASCAR Cup Series, and how safe a 54-hole
+  golf lead is, drawn with sdvplotR headshots.
+
 ### Cookbooks
 
 Task-oriented, cross-league recipes: logos and headshots in ggplot2,

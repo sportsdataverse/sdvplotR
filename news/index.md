@@ -31,6 +31,9 @@
   with a recipe that answers a real question from past seasons: whether
   a good EuroLeague start is real, and when a top-six place in the SHL
   is safe.
+- New article for sports that have players and no teams: *Golf, Tennis,
+  UFC and NASCAR Visualizations*, with player photos for each and a
+  recipe on how safe a 54-hole golf lead is.
 
 ## sdvplotR 0.3.0
 

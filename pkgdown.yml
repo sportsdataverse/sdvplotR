@@ -17,6 +17,7 @@ articles:
   getting-started: getting-started.html
   grid_tables: grid_tables.html
   gt-toolkit: gt-toolkit.html
+  individual-sports-viz: individual-sports-viz.html
   intl-basketball-viz: intl-basketball-viz.html
   leaderboard-cfb-weekly: leaderboard-cfb-weekly.html
   leaderboard-dashboards: leaderboard-dashboards.html
@@ -64,7 +65,7 @@ articles:
   window_wins: window_wins.html
   wnba-viz: wnba-viz.html
   workflows: workflows.html
-last_built: 2026-12-23T05:52Z
+last_built: 2026-12-23T07:03Z
 urls:
   reference: https://sdvplotR.sportsdataverse.org/reference
   article: https://sdvplotR.sportsdataverse.org/articles

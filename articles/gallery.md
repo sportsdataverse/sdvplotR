@@ -28,6 +28,9 @@ Basketball](https://sdvplotR.sportsdataverse.org/articles/wbb-viz.md)
 Basketball](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.md)
 [![Figure](../articles/euro-hockey-viz_files/figure-html/points-race-1.png)European
 Hockey](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.md)
+[![Figure](../articles/individual-sports-viz_files/figure-html/lead-chart-1.png)Golf,
+Tennis, UFC and
+NASCAR](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md)
 [![Figure](../articles/social-posting_files/figure-html/logo-scatter-1.png)Social
 Posting](https://sdvplotR.sportsdataverse.org/articles/social-posting.md)
 [![Table theme preview](../reference/figures/gt_theme_pl.png)Leaderboard
