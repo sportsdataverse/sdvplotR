@@ -355,6 +355,9 @@ articles:
       - euro-hockey-viz
       - individual-sports-viz
       - new-team-sports-viz
+      - formula-1-viz
+      - cfl-viz
+      - junior-hockey-viz
   - title: "Cookbooks"
     desc: >
       Task-oriented, cross-league recipes: logos and headshots in ggplot2,
@@ -608,6 +611,12 @@ navbar:
         href: articles/individual-sports-viz.html
       - text: "Lacrosse, Footy, Rugby and Volleyball"
         href: articles/new-team-sports-viz.html
+      - text: "Formula 1"
+        href: articles/formula-1-viz.html
+      - text: "CFL"
+        href: articles/cfl-viz.html
+      - text: "Junior Hockey"
+        href: articles/junior-hockey-viz.html
       - text: --------------------------------
       - text: "Cookbooks"
       - text: "Logos in ggplot2"
