@@ -354,6 +354,7 @@ articles:
       - intl-basketball-viz
       - euro-hockey-viz
       - individual-sports-viz
+      - new-team-sports-viz
   - title: "Cookbooks"
     desc: >
       Task-oriented, cross-league recipes: logos and headshots in ggplot2,
@@ -605,6 +606,8 @@ navbar:
         href: articles/euro-hockey-viz.html
       - text: "Golf, Tennis, UFC and NASCAR"
         href: articles/individual-sports-viz.html
+      - text: "Lacrosse, Footy, Rugby and Volleyball"
+        href: articles/new-team-sports-viz.html
       - text: --------------------------------
       - text: "Cookbooks"
       - text: "Logos in ggplot2"

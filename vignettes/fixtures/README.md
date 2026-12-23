@@ -17,6 +17,7 @@ Limits: 200 KB a file, 2 MB in all.
 | `intl-basketball-viz/standings.rds` | `hoopR::euroleague_standings("E", "E2025", round = 38), acb_standings(season = 2026), aba_standings(season = 2026), kbl_standings(season = 2026), bleague_standings(season = 2026)` | 2026 | 2026-11-26 | hoopR 3.2.0 | 3.0 |
 | `mlb-viz/mlb_stats_api.rds` | `baseballr::mlb_teams(), mlb_standings(league_id = "103,104"), mlb_schedule(), mlb_stats(player_pool = "All"), mlb_teams(season = 1901:2026)` | 2026 | 2026-10-05 | baseballr 2.0.0 | 13.1 |
 | `mlb-viz/savant.rds` | `baseballr::statcast_leaderboards("expected_statistics", "exit_velocity_barrels"), statcast_search_batters()` | 2026 | 2026-10-05 | baseballr 2.0.0 | 5.9 |
+| `new-team-sports-viz/espn.rds` | `site.api.espn.com: lacrosse/nll, australian-football/afl and volleyball/womens-college-volleyball standings?season=2026, australian-football/afl/scoreboard?dates=2026` | 2026 | 2026-12-23 | jsonlite 2.0.0 | 7.4 |
 | `nhl-viz/nhl_api.rds` | `fastRhockey::nhl_standings(), nhl_records_franchise_season_results()` | 2026 | 2026-10-05 | fastRhockey 1.0.0 | 2.0 |
 | `reactable-integration/espn_fpi.rds` | `cfbfastR::espn_ratings_fpi()` | 2025 | 2026-10-04 | cfbfastR 3.0.0 | 0.6 |
 | `reactable-integration/nfl_schedule.rds` | `nflreadr::load_schedules(season)` | 2025 | 2026-11-24 | nflreadr 1.5.1 | 2.4 |
@@ -25,4 +26,4 @@ Limits: 200 KB a file, 2 MB in all.
 | `workflows/mlb_standings.rds` | `baseballr::mlb_teams(), mlb_standings(league_id = "103,104")` | 2026 | 2026-10-05 | baseballr 2.0.0 | 0.8 |
 | `workflows/nhl_teams.rds` | `fastRhockey::nhl_stats_teams()` | 2026 | 2026-10-04 | fastRhockey 1.0.0 | 1.2 |
 
-Total: 271.8 KB.
+Total: 279.2 KB.

@@ -237,7 +237,9 @@ ids, see [International Basketball](intl-basketball-viz.html) and
 
 Golf, tennis, MMA and racing have players and no teams, so `sdv_leagues()` does not
 list them. The headshot helpers take them by ESPN athlete id: see
-[Golf, Tennis, UFC and NASCAR](individual-sports-viz.html).
+[Golf, Tennis, UFC and NASCAR](individual-sports-viz.html). Lacrosse, Australian
+football, rugby and college volleyball charts are in
+[Lacrosse, Footy, Rugby and Volleyball](new-team-sports-viz.html).
 
 ## **Our Authors**
 

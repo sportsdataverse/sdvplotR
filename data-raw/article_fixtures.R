@@ -411,6 +411,51 @@ fx_individual_sports <- function() {
   )
 }
 
+fx_new_team_sports <- function() {
+  # new-team-sports-viz, chunk load-espn: ESPN's public JSON for the NLL, AFL and women's volleyball
+  season <- 2026
+  espn <- function(path) {
+    jsonlite::fromJSON(paste0("https://site.api.espn.com/apis/", path), simplifyVector = FALSE)
+  }
+  # one row per team, with the standings columns asked for
+  standings <- function(path, columns) {
+    page <- espn(paste0("v2/sports/", path, "/standings?season=", season))
+    groups <- if (length(page$children)) page$children else list(page)
+    lapply(groups, \(group) {
+      lapply(group$standings$entries, \(entry) {
+        stat <- \(name) Find(\(s) identical(s$name, name), entry$stats)$value
+        bind_cols(
+          tibble(team_id = entry$team$id, team = entry$team$displayName),
+          as_tibble(sapply(columns, stat, simplify = FALSE))
+        )
+      }) |> bind_rows()
+    }) |> bind_rows()
+  }
+  nll <- standings("lacrosse/nll", c("wins", "losses", "winPercent", "pointsFor", "pointsAgainst", "pointDifferential"))
+  ladder <- standings("australian-football/afl", c("rank", "percentage"))
+  volleyball <- standings(
+    "volleyball/womens-college-volleyball",
+    c("wins", "losses", "homeWins", "roadWins", "neutralWins")
+  )
+  afl_games <- espn(paste0("site/v2/sports/australian-football/afl/scoreboard?limit=1000&dates=", season))$events |>
+    Filter(f = \(event) grepl("reg", event$season$slug) && event$status$type$completed) |>
+    lapply(\(event) {
+      game <- event$competitions[[1]]
+      side <- \(where) Find(\(team) team$homeAway == where, game$competitors)$team$displayName
+      tibble(ground = game$venue$fullName, home = side("home"), away = side("away"))
+    }) |>
+    bind_rows()
+  stopifnot(nrow(nll) == 14, nrow(ladder) == 18, nrow(volleyball) > 300, nrow(afl_games) > 200)
+  list(
+    season = season, nll = nll, ladder = ladder, volleyball = volleyball, afl_games = afl_games,
+    call = paste(
+      "site.api.espn.com: lacrosse/nll, australian-football/afl and volleyball/womens-college-volleyball",
+      "standings?season=2026, australian-football/afl/scoreboard?dates=2026"
+    ),
+    package = "jsonlite"
+  )
+}
+
 fixtures <- list(
   "cfb-viz/cfb_schedule" = fx_cfb_viz,
   "border_bars/mbb_team_box" = fx_border_bars_mbb,
@@ -427,7 +472,8 @@ fixtures <- list(
   "recipe-mlb-run-differential/mlb_schedule" = fx_recipe_mlb,
   "intl-basketball-viz/standings" = fx_intl_basketball,
   "euro-hockey-viz/standings" = fx_euro_hockey,
-  "individual-sports-viz/espn" = fx_individual_sports
+  "individual-sports-viz/espn" = fx_individual_sports,
+  "new-team-sports-viz/espn" = fx_new_team_sports
 )
 
 fixture_dir <- file.path("vignettes", "fixtures")
