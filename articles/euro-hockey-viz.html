@@ -16,8 +16,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <script src="../extra.js"></script><meta property="og:title" content="European Hockey Visualizations">
-<meta name="description" content="The 2025-26 SHL season built from its 364 games, and the Ligue Magnus table, drawn with sdvplotR team logos and colors from fastRhockey.">
-<meta property="og:description" content="The 2025-26 SHL season built from its 364 games, and the Ligue Magnus table, drawn with sdvplotR team logos and colors from fastRhockey.">
+<meta name="description" content="The 2025-26 SHL season built from its 364 games, how safe a top-six place is at halfway, and the Ligue Magnus table, drawn with sdvplotR team logos and colors from fastRhockey.">
+<meta property="og:description" content="The 2025-26 SHL season built from its 364 games, how safe a top-six place is at halfway, and the Ligue Magnus table, drawn with sdvplotR team logos and colors from fastRhockey.">
 <meta property="og:image" content="https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz_files/figure-html/points-race-1.png">
 <meta property="og:image:alt" content="sdvplotR: team logos, wordmarks, headshots and colors in ggplot2, gt and reactable">
 <meta name="twitter:card" content="summary_large_image">
@@ -309,13 +309,15 @@
     </div>
 
     <!-- sdvplotR: phones get "On this page" here, collapsed; pkgdown/extra.js copies the list in -->
-    <details class="toc-mobile d-md-none"><summary>On this page</summary><nav aria-label="Table of contents"></nav></details><p>Three charts and a table from two European hockey leagues’ 2025-26
-seasons:</p>
+    <details class="toc-mobile d-md-none"><summary>On this page</summary><nav aria-label="Table of contents"></nav></details><p>Three charts, a table and a recipe from two European hockey
+leagues:</p>
 <ul>
 <li>the SHL’s final table, built from every regular-season game;</li>
 <li>the SHL’s points race;</li>
 <li>the SHL’s goals for against goals against;</li>
-<li>the Ligue Magnus table in team colors.</li>
+<li>the Ligue Magnus table in team colors;</li>
+<li>when a top-six place in the SHL is safe, checked against seven past
+seasons.</li>
 </ul>
 <p>The data comes from <a href="https://fastRhockey.sportsdataverse.org" class="external-link">fastRhockey</a>, which
 reads the SHL’s and the French federation’s own data services. The team
@@ -1218,6 +1220,166 @@ its logo at the end of the bar.</p>
 <p><img src="euro-hockey-viz_files/figure-html/magnus-points-1.png" class="r-plt" alt="Horizontal bar chart of the 12 Ligue Magnus teams' 2025-26 regular-season points, sorted from most to fewest, each bar in its team's color with the team logo at the end of the bar." width="768"></p>
 </div>
 <div class="section level2">
+<h2 id="recipe-when-is-a-top-six-place-safe">5. Recipe: when is a top-six place safe?<a class="anchor" aria-label="anchor" href="#recipe-when-is-a-top-six-place-safe"></a>
+</h2>
+<p><strong>The brief:</strong> your SHL team is fourth at the halfway
+point. Sixth or better means a week off and a place in the
+quarterfinals. You’d like to book the trip now, while it’s cheap. How
+often does a team in fourth hold on?</p>
+<p><strong>The data:</strong> the seven seasons from 2018-19 to 2024-25.
+Rank the teams after 26 of their 52 games, on points and then goal
+difference, and count how many in each place finished in the top six.
+The counts below come from the Python version of this recipe, <a href="https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey" class="external-link">European
+hockey in sdvplot</a>, which downloads those 2,548 games and shows every
+step.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># one team a season in each place, so each count is out of 7</span></span>
+<span><span class="va">halfway</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>place <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span>, top_six <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">7</span>, <span class="fl">6</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">3</span>, <span class="fl">3</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>held <span class="op">=</span> <span class="va">top_six</span> <span class="op">/</span> <span class="fl">7</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">halfway</span><span class="op">$</span><span class="va">top_six</span><span class="op">)</span> <span class="op">==</span> <span class="fl">6</span> <span class="op">*</span> <span class="fl">7</span><span class="op">)</span></span></code></pre></div>
+<p><strong>The test:</strong> 2025-26 is not in those counts, so it can
+check them. <code>team_games</code> from above has every game. The table
+after 26:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">now</span> <span class="op">&lt;-</span> <span class="va">team_games</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">team</span>, <span class="va">date</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">team</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">26</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>points <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">pts</span><span class="op">)</span>, diff <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">gf</span> <span class="op">-</span> <span class="va">ga</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">points</span><span class="op">)</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">diff</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>place <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span>, cushion <span class="op">=</span> <span class="va">points</span> <span class="op">-</span> <span class="va">points</span><span class="op">[</span><span class="va">place</span> <span class="op">==</span> <span class="fl">7</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">shl</span>, <span class="va">team</span>, <span class="va">name</span>, finish <span class="op">=</span> <span class="va">rank</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"team"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">now</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">place</span>, <span class="va">name</span>, <span class="va">points</span>, <span class="va">cushion</span>, <span class="va">finish</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="right">place</th>
+<th align="left">name</th>
+<th align="right">points</th>
+<th align="right">cushion</th>
+<th align="right">finish</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="left">Frölunda HC</td>
+<td align="right">64</td>
+<td align="right">25</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="left">Skellefteå AIK</td>
+<td align="right">51</td>
+<td align="right">12</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="left">Rögle BK</td>
+<td align="right">49</td>
+<td align="right">10</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="right">4</td>
+<td align="left">Växjö Lakers</td>
+<td align="right">47</td>
+<td align="right">8</td>
+<td align="right">3</td>
+</tr>
+<tr class="odd">
+<td align="right">5</td>
+<td align="left">Djurgårdens IF</td>
+<td align="right">42</td>
+<td align="right">3</td>
+<td align="right">9</td>
+</tr>
+<tr class="even">
+<td align="right">6</td>
+<td align="left">Malmö Redhawks</td>
+<td align="right">41</td>
+<td align="right">2</td>
+<td align="right">8</td>
+</tr>
+<tr class="odd">
+<td align="right">7</td>
+<td align="left">Färjestad BK</td>
+<td align="right">39</td>
+<td align="right">0</td>
+<td align="right">5</td>
+</tr>
+<tr class="even">
+<td align="right">8</td>
+<td align="left">Timrå IK</td>
+<td align="right">37</td>
+<td align="right">-2</td>
+<td align="right">12</td>
+</tr>
+<tr class="odd">
+<td align="right">9</td>
+<td align="left">Brynäs IF</td>
+<td align="right">34</td>
+<td align="right">-5</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="right">10</td>
+<td align="left">Örebro Hockey</td>
+<td align="right">34</td>
+<td align="right">-5</td>
+<td align="right">10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The chart:</strong> bars for the seven past seasons, and on
+top the 2025-26 teams in the places they held at halfway. The faded
+logos missed the top six.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">now</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">now</span>, <span class="va">halfway</span>, by <span class="op">=</span> <span class="st">"place"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">halfway</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">place</span>, <span class="va">held</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">place</span> <span class="op">&lt;=</span> <span class="fl">6</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">0.75</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_sdv_logos.html">geom_sdv_logos</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">held</span> <span class="op">+</span> <span class="fl">0.08</span>, team <span class="op">=</span> <span class="va">team</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">now</span>, <span class="va">finish</span> <span class="op">&lt;=</span> <span class="fl">6</span><span class="op">)</span>, league <span class="op">=</span> <span class="st">"shl"</span>, width <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_sdv_logos.html">geom_sdv_logos</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">held</span> <span class="op">+</span> <span class="fl">0.08</span>, team <span class="op">=</span> <span class="va">team</span><span class="op">)</span>,</span>
+<span>    data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">now</span>, <span class="va">finish</span> <span class="op">&gt;</span> <span class="fl">6</span><span class="op">)</span>, league <span class="op">=</span> <span class="st">"shl"</span>, width <span class="op">=</span> <span class="fl">0.05</span>, alpha <span class="op">=</span> <span class="fl">0.3</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>`TRUE` <span class="op">=</span> <span class="st">"#1d3557"</span>, `FALSE` <span class="op">=</span> <span class="st">"#b9c4d0"</span><span class="op">)</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">14</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.25</span><span class="op">)</span>, labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0%"</span>, <span class="st">"25%"</span>, <span class="st">"50%"</span>, <span class="st">"75%"</span>, <span class="st">"100%"</span><span class="op">)</span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1.15</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"When is a top-six place safe?"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Bars: SHL 2018-19 to 2024-25. Logos: 2025-26 teams at halfway, faded if they missed the top six"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Place in the table after 26 of 52 games"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Finished in the top six"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="va">caption_shl</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>    panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    panel.grid.major.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="euro-hockey-viz_files/figure-html/halfway-chart-1.png" class="r-plt" alt="Bar chart of how often SHL teams finished in the top six by their place at halfway, 2018-19 to 2024-25: always from first and second, 86% from third, 57% from fourth to seventh, 43% from eighth and ninth, never from tenth or lower. The 2025-26 teams' logos stand on the bars, faded for the teams that missed the top six." width="864"></p>
+<p><strong>The answer:</strong> not often enough to book. Fourth place
+at halfway finished in the top six in four seasons of seven, no better
+than fifth, sixth or seventh. Look at the cushion instead: in games 20
+to 28 of those seasons, top-six teams within three points of seventh
+stayed up 55% of the time, and teams further clear did so 78% to 90% of
+the time. 2025-26 went the same way. The four teams at least eight
+points clear all made it, and the two within three points of seventh,
+Djurgården and Malmö, did not.</p>
+<p><strong>Before you rely on it:</strong> this is seven seasons, one
+team per place in each. Even a cushion of ten points or more was lost
+about one time in ten at that stage. Teams are compared after the same
+number of games, so the table on a given date can look a little
+different.</p>
+</div>
+<div class="section level2">
 <h2 id="more-leagues">More leagues<a class="anchor" aria-label="anchor" href="#more-leagues"></a>
 </h2>
 <p>fastRhockey also reads HockeyAllsvenskan (<code>ha_*()</code>) and
@@ -1273,12 +1435,12 @@ Visualizations</a></li>
 <p>To cite the <a href="https://sdvplotR.sportsdataverse.org/"><strong><code>sdvplotR</code></strong></a>
 R package in publications, use:</p>
 <p>BibTeX Citation</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">gilani_carl_lee_kay_weatherman_sdvplotR</span>,</span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  <span class="dt">author</span> = {Gilani, Saiem and Carl, Sebastian and Lee, Jared and Kay, Camden and Weatherman, Andrew},</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="dt">title</span> = {sdvplotR: The SportsDataverse's R Package for Multi-League Sports Plotting.},</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://sdvplotR.sportsdataverse.org},</span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">gilani_carl_lee_kay_weatherman_sdvplotR</span>,</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a>  <span class="dt">author</span> = {Gilani, Saiem and Carl, Sebastian and Lee, Jared and Kay, Camden and Weatherman, Andrew},</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>  <span class="dt">title</span> = {sdvplotR: The SportsDataverse's R Package for Multi-League Sports Plotting.},</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://sdvplotR.sportsdataverse.org},</span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="related-sportsdataverse-packages">

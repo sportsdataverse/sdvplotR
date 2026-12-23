@@ -99,14 +99,15 @@ visualization, for each sport.
   Visualizations](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.md):
 
   The 2025-26 seasons of the EuroLeague, Liga ACB, the ABA League, the
-  KBL and the B.League, drawn with sdvplotR team logos and colors from
-  hoopR’s standings.
+  KBL and the B.League with sdvplotR team logos and colors, and whether
+  a good EuroLeague start is real.
 
 - [European Hockey
   Visualizations](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.md):
 
-  The 2025-26 SHL season built from its 364 games, and the Ligue Magnus
-  table, drawn with sdvplotR team logos and colors from fastRhockey.
+  The 2025-26 SHL season built from its 364 games, how safe a top-six
+  place is at halfway, and the Ligue Magnus table, drawn with sdvplotR
+  team logos and colors from fastRhockey.
 
 ### Cookbooks
 

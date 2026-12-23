@@ -2,13 +2,15 @@
 
 On this page
 
-Three charts and a table from five leagues’ 2025-26 seasons:
+Three charts, a table and a recipe from five leagues:
 
 - the EuroLeague’s point differential in team colors;
 - the B.League’s final standings;
 - the top of the EuroLeague, Liga ACB, the ABA League, the KBL and the
   B.League side by side;
-- Liga ACB’s offense against defense.
+- Liga ACB’s offense against defense;
+- whether a good start in the EuroLeague is real, checked on nine
+  seasons.
 
 The standings come from [hoopR](https://hoopR.sportsdataverse.org),
 which reads each league’s own data service. The team ids those services
@@ -279,6 +281,86 @@ ggplot(acb_rates, aes(ppg, opp_ppg)) +
 against points allowed per game, each club drawn as its logo, with
 dashed lines at the league averages and the points-allowed axis
 reversed.](intl-basketball-viz_files/figure-html/acb-scatter-1.png)
+
+## 5. Recipe: is a good start real?
+
+**The brief:** it’s January, and your EuroLeague club is halfway through
+its season near the top of the table. But you keep winning by three and
+losing by twenty. Should the owner trust the record?
+
+**The data:** nine EuroLeague regular seasons, 2016-17 to 2025-26
+without 2019-20 (which stopped in March 2020). Cut each club’s season in
+half and it makes 155 club-seasons. The figures below come from the
+Python version of this recipe, [international basketball in
+sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball),
+which downloads those 2,534 games and shows every step.
+
+**The test:** a straight line from a club’s average margin to its share
+of games won says how many it would normally have won. Group the clubs
+by how far their record was from that, and look at what came next.
+
+``` r
+
+first_half <- tribble(
+  ~record, ~clubs, ~`Games won,\nfirst half`, ~`What the\nmargin said`, ~`Games won,\nsecond half`,
+  "a win or more too good", 35, 58.1, 48.4, 48.8,
+  "about right", 85, 51.4, 51.0, 51.5,
+  "a win or more too poor", 35, 38.3, 48.9, 47.7
+)
+stopifnot(sum(first_half$clubs) == 155)
+```
+
+``` r
+
+steps <- names(first_half)[3:5]
+steps_long <- bind_rows(lapply(steps, function(s) {
+  transmute(first_half, record, clubs, step = factor(s, levels = steps), won = .data[[s]])
+}))
+ends <- filter(steps_long, step == steps[3]) |>
+  mutate(
+    label = paste0(record, " (", clubs, " clubs)"),
+    y = c(49.6, 53.4, 46.2) # apart, so the labels do not touch
+  )
+
+ggplot(steps_long, aes(step, won, colour = record, group = record)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 3) +
+  geom_text(aes(label = round(won)), data = filter(steps_long, step == steps[1]), nudge_x = -0.12, fontface = "bold") +
+  geom_text(aes(y = y, label = label), data = ends, hjust = 0, nudge_x = 0.08) +
+  scale_colour_manual(
+    values = c(
+      "a win or more too good" = "#d1495b", "about right" = "#8d99ae", "a win or more too poor" = "#1d3557"
+    ),
+    guide = "none"
+  ) +
+  scale_x_discrete(expand = expansion(add = c(0.3, 1.2))) +
+  labs(
+    title = "Is a good start real? EuroLeague clubs by how lucky their first half was",
+    subtitle = "Games won (%), 155 club-seasons, 2016-17 to 2025-26 without 2019-20",
+    x = NULL,
+    y = "Games won (%)",
+    caption = "Data: EuroLeague | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+```
+
+![Line chart of three groups of EuroLeague club-seasons. Clubs whose
+record was a win or more too good for their margin won 58% of the first
+half and 49% of the second; clubs about right stayed at 51%; clubs a win
+or more too poor went from 38% to
+48%.](intl-basketball-viz_files/figure-html/first-half-chart-1.png)
+
+**The answer:** trust the margin. The 35 clubs that were a win or more
+better than their margin won 58% of their first half and 49% of their
+second, almost exactly what the margin had said. The 35 unlucky ones
+went the other way, from 38% to 48%.
+
+**Before you rely on it:** as a forecast for one club the margin is only
+a little better than the record. Fitted on the older seasons and tried
+on the last three, it missed by 2.16 games in 19 on average, and the
+record by 2.26. Neither knows about injuries, transfers or who is left
+to play.
 
 ## More leagues
 

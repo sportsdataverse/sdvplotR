@@ -19,6 +19,10 @@
   and
   [`scale_fill_sdv()`](https://sdvplotR.sportsdataverse.org/reference/scale_sdv.md):
   resolve it to team ids first.
+- The International Basketball and European Hockey articles each end
+  with a recipe that answers a real question from past seasons: whether
+  a good EuroLeague start is real, and when a top-six place in the SHL
+  is safe.
 
 ## sdvplotR 0.3.0
 
