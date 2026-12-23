@@ -403,6 +403,12 @@ NASCAR](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md).
 Lacrosse, Australian football, rugby and college volleyball charts are
 in [Lacrosse, Footy, Rugby and
 Volleyball](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md).
+[Formula
+1](https://sdvplotR.sportsdataverse.org/articles/formula-1-viz.md), the
+[CFL](https://sdvplotR.sportsdataverse.org/articles/cfl-viz.md) and
+[Junior
+Hockey](https://sdvplotR.sportsdataverse.org/articles/junior-hockey-viz.md)
+have articles of their own.
 
 ## **Our Authors**
 

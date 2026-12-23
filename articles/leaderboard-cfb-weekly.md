@@ -171,12 +171,12 @@ head(top25)
 #> # A tibble: 6 × 9
 #>    rank logo        school      conf_logo conference record   off      dfn   net
 #>   <int> <chr>       <chr>       <chr>     <chr>      <chr>  <dbl>    <dbl> <dbl>
-#> 1     1 Notre Dame  Notre Dame  FBS Inde… FBS Indep. 11-1   0.240 -0.166   0.406
-#> 2     2 Wake Forest Wake Forest ACC       ACC        12-1   0.253 -0.138   0.391
+#> 1     1 Notre Dame  Notre Dame  FBS Inde… FBS Indep. 11-1   0.239 -0.167   0.406
+#> 2     2 Wake Forest Wake Forest ACC       ACC        12-1   0.252 -0.139   0.391
 #> 3     3 Georgia     Georgia     SEC       SEC        12-1   0.214 -0.153   0.367
-#> 4     4 Miami       Miami       ACC       ACC        12-2   0.280 -0.00266 0.283
-#> 5     5 LSU         LSU         SEC       SEC        7-5    0.128 -0.137   0.265
-#> 6     6 Liberty     Liberty     CUSA      CUSA       11-2   0.191 -0.0600  0.251
+#> 4     4 Miami       Miami       ACC       ACC        12-2   0.280 -0.00323 0.283
+#> 5     5 LSU         LSU         SEC       SEC        7-5    0.127 -0.138   0.265
+#> 6     6 Liberty     Liberty     CUSA      CUSA       11-2   0.191 -0.0591  0.250
 ```
 
 sdvplotR has a row for every FBS conference too, so

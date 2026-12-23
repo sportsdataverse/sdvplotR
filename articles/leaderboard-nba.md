@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-23:** the 2026-27 season through December 21.
+**Updated 2026-12-23:** the 2026-27 season through December 22.
 
 This page is rebuilt every week with the site. It builds the standings
 with offensive, defensive and net ratings, charts net rating with logos
@@ -115,7 +115,7 @@ head(ratings)
 #> 1 SA       25     6     8  115.  105. 0.806  9.96 Spurs        Western   
 #> 2 LAL      23     6     8  115.  110. 0.793  5.56 Lakers       Western   
 #> 3 BOS      21     8     9  114.  105. 0.724  9.35 Celtics      Eastern   
-#> 4 HOU      21     8     7  118.  109. 0.724  8.59 Rockets      Western   
+#> 4 HOU      21     8     7  118.  109. 0.724  8.58 Rockets      Western   
 #> 5 MIA      20     9     8  114.  111. 0.690  2.81 Heat         Eastern   
 #> 6 MIN      20    10     6  113.  106. 0.667  6.89 Timberwolves Western
 ```

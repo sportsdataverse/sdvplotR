@@ -34,6 +34,11 @@ NASCAR](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md)
 [![Figure](../articles/new-team-sports-viz_files/figure-html/worth-chart-1.png)Lacrosse,
 Footy, Rugby and
 Volleyball](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md)
+[![Figure](../articles/formula-1-viz_files/figure-html/winners-1.png)Formula
+1](https://sdvplotR.sportsdataverse.org/articles/formula-1-viz.md)
+[![Figure](../articles/cfl-viz_files/figure-html/leads-1.png)CFL](https://sdvplotR.sportsdataverse.org/articles/cfl-viz.md)
+[![Figure](../articles/junior-hockey-viz_files/figure-html/last-night-1.png)Junior
+Hockey](https://sdvplotR.sportsdataverse.org/articles/junior-hockey-viz.md)
 [![Figure](../articles/social-posting_files/figure-html/logo-scatter-1.png)Social
 Posting](https://sdvplotR.sportsdataverse.org/articles/social-posting.md)
 [![Table theme preview](../reference/figures/gt_theme_pl.png)Leaderboard

@@ -1228,6 +1228,27 @@ visualization, for each sport.
   the AFL ladder, the best volleyball records and a lacrosse field, and
   what home ground is worth in the AFL and NRL.
 
+- [Formula 1
+  Visualizations](https://sdvplotR.sportsdataverse.org/articles/formula-1-viz.md):
+
+  The 2026 Formula 1 season in constructor logos and colors: the title
+  race, the drivers’ table and places gained, and a recipe that asks
+  whether the circuit decides how much qualifying matters.
+
+- [CFL
+  Visualizations](https://sdvplotR.sportsdataverse.org/articles/cfl-viz.md):
+
+  The nine CFL teams’ logos, colors and field: the 2022 standings, how
+  each team changed in a year, and a recipe that asks whether a CFL lead
+  is less safe than an NFL lead.
+
+- [Junior Hockey
+  Visualizations](https://sdvplotR.sportsdataverse.org/articles/junior-hockey-viz.md):
+
+  Team logos for 15 junior hockey leagues, with standings, rinks and
+  back-to-back nights for the OHL, WHL and QMJHL, and a recipe on what a
+  second game in two nights costs.
+
 ### Cookbooks
 
 Task-oriented, cross-league recipes: logos and headshots in ggplot2,
