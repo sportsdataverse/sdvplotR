@@ -2,12 +2,22 @@
 
 ## sdvplotR (development version)
 
-- The bundled team index (`c2040e5f2334`, team data as of 2026-12-22)
-  covers 80 leagues. Ten international leagues (`"tpbl"`, `"cba"`,
+- The bundled team index (`634fffa93de4`, team data as of 2026-12-23)
+  covers 94 leagues. Fourteen are new from ESPN, with 932 teams, their
+  logos and colors: `"pll"` and `"nll"` (lacrosse), `"afl"` (Australian
+  football), `"nrl"` (rugby league), `"rugby"` (rugby union, clubs and
+  countries), `"tgl"` and `"wtgl"` (indoor golf), and the college
+  leagues `"ncaa_mlacrosse"`, `"ncaa_wlacrosse"`, `"ncaa_mvolleyball"`,
+  `"ncaa_wvolleyball"`, `"ncaa_fieldhockey"`, `"ncaa_mwaterpolo"` and
+  `"ncaa_wwaterpolo"`. Ten international leagues (`"tpbl"`, `"cba"`,
   `"plg"`, `"nl"`, `"sihf"`, `"liiga"`, `"del"`, `"icehl"`, `"eihl"`,
   `"metal"`) add 127 teams with their logos and colors. Existing leagues
   gain new teams, names and colors; the former names and codes still
   resolve.
+- [`sdv_surface()`](https://sdvplotR.sportsdataverse.org/reference/sdv_surface.md)
+  takes a team for `"pll"`, `"nll"`, `"ncaa_mlacrosse"` and
+  `"ncaa_wlacrosse"`, and `center_logo = TRUE` draws its logo at
+  midfield. They drew only the plain field before.
 - Headshots for golf, tennis, MMA, racing and F1 by ESPN athlete id:
   `sdv_headshot_url(9478, "golf")`, and every headshot helper with
   `league = "golf"`, `"tennis"`, `"mma"`, `"racing"` or `"f1"`. The

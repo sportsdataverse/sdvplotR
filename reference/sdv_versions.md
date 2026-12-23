@@ -26,13 +26,13 @@ sdv_versions()
 #> [1] "0.3.0.9000"
 #> 
 #> $index_version
-#> [1] "abd1a34c1550"
+#> [1] "c2040e5f2334"
 #> 
 #> $index_source
 #> [1] "live"
 #> 
 #> $manifest_rows
-#> [1] 49031
+#> [1] 56584
 #> 
 #> $manifest_source
 #> [1] "live"

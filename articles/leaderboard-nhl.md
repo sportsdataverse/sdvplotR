@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-23:** the 2026-27 season, 34-39 games in per team.
+**Updated 2026-12-23:** the 2026-27 season, 34-40 games in per team.
 Early-season tables move a lot from week to week.
 
 This page is rebuilt every week with the site. It builds the standings,
@@ -136,7 +136,7 @@ standings |>
 
 | NHL standings, 2026-27 |  |  |  |  |  |  |  |  |  |  |  |  |
 |----|----|----|----|----|----|----|----|----|----|----|----|----|
-| Through Dec 21 (34-39 games in) |  |  |  |  |  |  |  |  |  |  |  |  |
+| Through Dec 22 (34-40 games in) |  |  |  |  |  |  |  |  |  |  |  |  |
 |  | Team | GP | W | L | OTL | PTS | PTS% | GF | GA | DIFF | Last 10 | Streak |
 | Atlantic |  |  |  |  |  |  |  |  |  |  |  |  |
 | ![Ottawa Senators](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05bddfd77b0f30e13cd4a81708e41cc72cfad5b9d136a11f35eb01016b27c849.png) | Senators | 38 | 23 | 10 | 5 | 51 | 0.671 | 122 | 104 | +18 | 6-2-2 | W1 |

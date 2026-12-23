@@ -16,8 +16,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <script src="../extra.js"></script><meta property="og:title" content="Leagues and Identifiers">
-<meta name="description" content="The 80 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
-<meta property="og:description" content="The 80 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
+<meta name="description" content="The 94 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
+<meta property="og:description" content="The 94 leagues of the SportsDataverse team index, the id systems each one carries, what a team_id is in the international basketball and European hockey leagues, and how to switch between id systems.">
 <meta property="og:image" content="https://sdvplotR.sportsdataverse.org/articles/leagues-and-identifiers_files/figure-html/international-logos-1.png">
 <meta property="og:image:alt" content="sdvplotR: team logos, wordmarks, headshots and colors in ggplot2, gt and reactable">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 {"@context":"https://schema.org","@graph":[
   {"@type":"SoftwareSourceCode","@id":"https://sdvplotr.sportsdataverse.org/#package",
    "name":"sdvplotR","alternateName":"sdvplotR: Sports Team Logo Plots in 'ggplot2', 'gt' and 'reactable'",
-   "description":"An R package for plotting team logos, wordmarks and team colors across the 80 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
+   "description":"An R package for plotting team logos, wordmarks and team colors across the 94 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
    "url":"https://sdvplotr.sportsdataverse.org/",
    "codeRepository":"https://github.com/sportsdataverse/sdvplotR",
    "programmingLanguage":{"@type":"ComputerLanguage","name":"R"},
@@ -320,31 +320,35 @@ have.</p>
 <div class="section level2">
 <h2 id="the-leagues">The leagues<a class="anchor" aria-label="anchor" href="#the-leagues"></a>
 </h2>
-<p><code><a href="../reference/sdv_leagues.html">sdv_leagues()</a></code> returns the 80 league keys of the
+<p><code><a href="../reference/sdv_leagues.html">sdv_leagues()</a></code> returns the 94 league keys of the
 SportsDataverse team index, the same index sdvplot (Python) and
 sdvplot-js read:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/sdv_leagues.html">sdv_leagues</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] "aaf"           "aba"           "acb"           "ahl"          </span></span>
-<span><span class="co">#&gt;  [5] "ajhl"          "bbl"           "bchl"          "bleague"      </span></span>
-<span><span class="co">#&gt;  [9] "bnxt"          "cba"           "cchl"          "cebl"         </span></span>
-<span><span class="co">#&gt; [13] "cfb"           "cfl"           "chl"           "cricket"      </span></span>
-<span><span class="co">#&gt; [17] "dbbl"          "dbl"           "del"           "easl"         </span></span>
-<span><span class="co">#&gt; [21] "echl"          "eihl"          "elh"           "euroleague"   </span></span>
-<span><span class="co">#&gt; [25] "f1"            "feb"           "fiba"          "gojhl"        </span></span>
-<span><span class="co">#&gt; [29] "ha"            "ibba"          "icehl"         "iihf"         </span></span>
-<span><span class="co">#&gt; [33] "kbl"           "kijhl"         "kzs"           "lba"          </span></span>
-<span><span class="co">#&gt; [37] "liiga"         "lkl"           "magnus"        "mbb"          </span></span>
-<span><span class="co">#&gt; [41] "metal"         "mhl"           "milb"          "mjhl"         </span></span>
-<span><span class="co">#&gt; [45] "mlb"           "nba"           "nbagl"         "nbl"          </span></span>
-<span><span class="co">#&gt; [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"</span></span>
-<span><span class="co">#&gt; [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           </span></span>
-<span><span class="co">#&gt; [57] "nojhl"         "ohl"           "ojhl"          "phf"          </span></span>
-<span><span class="co">#&gt; [61] "plg"           "pwhl"          "qmjhl"         "shl"          </span></span>
-<span><span class="co">#&gt; [65] "sihf"          "sjhl"          "soccer"        "sphl"         </span></span>
-<span><span class="co">#&gt; [69] "tpbl"          "ufl"           "usfl"          "ushl"         </span></span>
-<span><span class="co">#&gt; [73] "vijhl"         "vtb"           "wbb"           "whl"          </span></span>
-<span><span class="co">#&gt; [77] "wjbl"          "wnba"          "wnbl"          "xfl"</span></span></code></pre></div>
+<span><span class="co">#&gt;  [1] "aaf"              "aba"              "acb"              "afl"             </span></span>
+<span><span class="co">#&gt;  [5] "ahl"              "ajhl"             "bbl"              "bchl"            </span></span>
+<span><span class="co">#&gt;  [9] "bleague"          "bnxt"             "cba"              "cchl"            </span></span>
+<span><span class="co">#&gt; [13] "cebl"             "cfb"              "cfl"              "chl"             </span></span>
+<span><span class="co">#&gt; [17] "cricket"          "dbbl"             "dbl"              "del"             </span></span>
+<span><span class="co">#&gt; [21] "easl"             "echl"             "eihl"             "elh"             </span></span>
+<span><span class="co">#&gt; [25] "euroleague"       "f1"               "feb"              "fiba"            </span></span>
+<span><span class="co">#&gt; [29] "gojhl"            "ha"               "ibba"             "icehl"           </span></span>
+<span><span class="co">#&gt; [33] "iihf"             "kbl"              "kijhl"            "kzs"             </span></span>
+<span><span class="co">#&gt; [37] "lba"              "liiga"            "lkl"              "magnus"          </span></span>
+<span><span class="co">#&gt; [41] "mbb"              "metal"            "mhl"              "milb"            </span></span>
+<span><span class="co">#&gt; [45] "mjhl"             "mlb"              "nba"              "nbagl"           </span></span>
+<span><span class="co">#&gt; [49] "nbl"              "nbl_au"           "ncaa_baseball"    "ncaa_fieldhockey"</span></span>
+<span><span class="co">#&gt; [53] "ncaa_mhockey"     "ncaa_mlacrosse"   "ncaa_mvolleyball" "ncaa_mwaterpolo" </span></span>
+<span><span class="co">#&gt; [57] "ncaa_softball"    "ncaa_whockey"     "ncaa_wlacrosse"   "ncaa_wvolleyball"</span></span>
+<span><span class="co">#&gt; [61] "ncaa_wwaterpolo"  "nfl"              "nhl"              "nl"              </span></span>
+<span><span class="co">#&gt; [65] "nll"              "nojhl"            "nrl"              "ohl"             </span></span>
+<span><span class="co">#&gt; [69] "ojhl"             "phf"              "plg"              "pll"             </span></span>
+<span><span class="co">#&gt; [73] "pwhl"             "qmjhl"            "rugby"            "shl"             </span></span>
+<span><span class="co">#&gt; [77] "sihf"             "sjhl"             "soccer"           "sphl"            </span></span>
+<span><span class="co">#&gt; [81] "tgl"              "tpbl"             "ufl"              "usfl"            </span></span>
+<span><span class="co">#&gt; [85] "ushl"             "vijhl"            "vtb"              "wbb"             </span></span>
+<span><span class="co">#&gt; [89] "whl"              "wjbl"             "wnba"             "wnbl"            </span></span>
+<span><span class="co">#&gt; [93] "wtgl"             "xfl"</span></span></code></pre></div>
 <p>They fall into a few families:</p>
 <ul>
 <li>
@@ -356,6 +360,20 @@ hockey leagues, the NBA G League (<code>"nbagl"</code>), Minor League
 Baseball (<code>"milb"</code>), and the spring football leagues
 (<code>"ufl"</code>, <code>"usfl"</code>, <code>"xfl"</code>,
 <code>"aaf"</code>).</li>
+<li>
+<strong>More college sports:</strong> lacrosse
+(<code>"ncaa_mlacrosse"</code>, <code>"ncaa_wlacrosse"</code>),
+volleyball (<code>"ncaa_mvolleyball"</code>,
+<code>"ncaa_wvolleyball"</code>), field hockey
+(<code>"ncaa_fieldhockey"</code>) and water polo
+(<code>"ncaa_mwaterpolo"</code>, <code>"ncaa_wwaterpolo"</code>).</li>
+<li>
+<strong>Lacrosse, rugby, Australian football and indoor
+golf:</strong> <code>"pll"</code>, <code>"nll"</code>,
+<code>"afl"</code>, <code>"nrl"</code> (rugby league),
+<code>"rugby"</code> (rugby union: every ESPN competition’s clubs and
+countries), <code>"tgl"</code> and <code>"wtgl"</code>. These and the
+college sports above use ESPN’s team ids.</li>
 <li>
 <strong>Other North American leagues:</strong> <code>"cfl"</code>,
 <code>"cebl"</code>, the women’s hockey leagues (<code>"pwhl"</code>,
@@ -397,9 +415,9 @@ logo archive and are never read when resolving a team.</p>
 <span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
-<col width="12%">
+<col width="14%">
 <col width="5%">
-<col width="82%">
+<col width="80%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">league</th>
@@ -423,243 +441,253 @@ logo archive and are never read when resolving a team.</p>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="even">
+<td align="left">afl</td>
+<td align="right">18</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="odd">
 <td align="left">ahl</td>
 <td align="right">61</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">ajhl</td>
 <td align="right">17</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">bbl</td>
 <td align="right">55</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">bchl</td>
 <td align="right">23</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">bleague</td>
 <td align="right">58</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">bnxt</td>
 <td align="right">23</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">cba</td>
 <td align="right">20</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">cchl</td>
 <td align="right">13</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">cebl</td>
 <td align="right">15</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">cfb</td>
 <td align="right">688</td>
 <td align="left">cbs, cfbd, espn, espn_abbr, fox, name, ncaa, on3,
 sdvplotr, sports247, team_id, yahoo</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">cfl</td>
 <td align="right">9</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">chl</td>
 <td align="right">41</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">cricket</td>
 <td align="right">111</td>
 <td align="left">cricinfo, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">dbbl</td>
 <td align="right">12</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">dbl</td>
 <td align="right">12</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">del</td>
 <td align="right">14</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">easl</td>
 <td align="right">12</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">echl</td>
 <td align="right">59</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">eihl</td>
 <td align="right">10</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">elh</td>
 <td align="right">14</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">euroleague</td>
 <td align="right">89</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">f1</td>
 <td align="right">31</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">feb</td>
 <td align="right">327</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">fiba</td>
 <td align="right">30</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">gojhl</td>
 <td align="right">45</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">ha</td>
 <td align="right">40</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">ibba</td>
 <td align="right">21</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">icehl</td>
 <td align="right">14</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">iihf</td>
 <td align="right">16</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">kbl</td>
 <td align="right">10</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">kijhl</td>
 <td align="right">23</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">kzs</td>
 <td align="right">11</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">lba</td>
 <td align="right">24</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">liiga</td>
 <td align="right">17</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">lkl</td>
 <td align="right">10</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">magnus</td>
 <td align="right">23</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">mbb</td>
 <td align="right">366</td>
 <td align="left">espn, espn_abbr, fox, kenpom, name, ncaa, on3,
 sdvplotr, sports247, team_id, torvik, yahoo</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">metal</td>
 <td align="right">9</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">mhl</td>
 <td align="right">13</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">milb</td>
 <td align="right">286</td>
 <td align="left">mlbstats, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">mjhl</td>
 <td align="right">19</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">mlb</td>
 <td align="right">30</td>
 <td align="left">bref, cbs, espn, espn_abbr, fangraphs, fox, mlbstats,
 name, sdvplotr, sportsipy, team_id, yahoo</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">nba</td>
 <td align="right">30</td>
 <td align="left">bref, cbs, espn, espn_abbr, fox, name, nba_api,
 sdvplotr, sportsipy, team_id, yahoo</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">nbagl</td>
 <td align="right">32</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">nbl</td>
 <td align="right">10</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">nbl_au</td>
 <td align="right">26</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">ncaa_baseball</td>
 <td align="right">414</td>
 <td align="left">espn, espn_abbr, name, ncaa, team_id</td>
+</tr>
+<tr class="even">
+<td align="left">ncaa_fieldhockey</td>
+<td align="right">84</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
 <tr class="odd">
 <td align="left">ncaa_mhockey</td>
@@ -667,13 +695,43 @@ sdvplotr, sportsipy, team_id, yahoo</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
 <tr class="even">
+<td align="left">ncaa_mlacrosse</td>
+<td align="right">77</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">ncaa_mvolleyball</td>
+<td align="right">55</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="even">
+<td align="left">ncaa_mwaterpolo</td>
+<td align="right">8</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="odd">
 <td align="left">ncaa_softball</td>
 <td align="right">415</td>
 <td align="left">espn, espn_abbr, name, ncaa, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">ncaa_whockey</td>
 <td align="right">48</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">ncaa_wlacrosse</td>
+<td align="right">134</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="even">
+<td align="left">ncaa_wvolleyball</td>
+<td align="right">347</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">ncaa_wwaterpolo</td>
+<td align="right">9</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
 <tr class="even">
@@ -694,9 +752,19 @@ team_id, yahoo</td>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="odd">
+<td align="left">nll</td>
+<td align="right">14</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="even">
 <td align="left">nojhl</td>
 <td align="right">27</td>
 <td align="left">hockeytech, name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">nrl</td>
+<td align="right">19</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
 <tr class="even">
 <td align="left">ohl</td>
@@ -719,14 +787,24 @@ team_id, yahoo</td>
 <td align="left">name, team_id</td>
 </tr>
 <tr class="even">
+<td align="left">pll</td>
+<td align="right">20</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="odd">
 <td align="left">pwhl</td>
 <td align="right">12</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">qmjhl</td>
 <td align="right">26</td>
 <td align="left">hockeytech, name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">rugby</td>
+<td align="right">135</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
 <tr class="even">
 <td align="left">shl</td>
@@ -754,61 +832,71 @@ team_id, yahoo</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
 <tr class="odd">
+<td align="left">tgl</td>
+<td align="right">7</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
+</tr>
+<tr class="even">
 <td align="left">tpbl</td>
 <td align="right">7</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">ufl</td>
 <td align="right">11</td>
 <td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">usfl</td>
 <td align="right">9</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">ushl</td>
 <td align="right">17</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">vijhl</td>
 <td align="right">12</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">vtb</td>
 <td align="right">11</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">wbb</td>
 <td align="right">364</td>
 <td align="left">espn, espn_abbr, fox, name, ncaa, on3, sdvplotr,
 sports247, team_id, torvik, yahoo</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">whl</td>
 <td align="right">23</td>
 <td align="left">hockeytech, name, team_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">wjbl</td>
 <td align="right">15</td>
 <td align="left">name, team_id</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">wnba</td>
 <td align="right">15</td>
 <td align="left">bref, espn, espn_abbr, fox, name, nba_api, sdvplotr,
 sportsipy, team_id, yahoo</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td align="left">wnbl</td>
 <td align="right">11</td>
 <td align="left">name, team_id</td>
+</tr>
+<tr class="odd">
+<td align="left">wtgl</td>
+<td align="right">5</td>
+<td align="left">espn, espn_abbr, name, team_id</td>
 </tr>
 <tr class="even">
 <td align="left">xfl</td>

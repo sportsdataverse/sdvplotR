@@ -157,13 +157,13 @@ sdv_versions()
 #> [1] "0.3.0.9000"
 #> 
 #> $index_version
-#> [1] "c2040e5f2334"
+#> [1] "634fffa93de4"
 #> 
 #> $index_source
 #> [1] "snapshot"
 #> 
 #> $manifest_rows
-#> [1] 49031
+#> [1] 56584
 #> 
 #> $manifest_source
 #> [1] "snapshot"

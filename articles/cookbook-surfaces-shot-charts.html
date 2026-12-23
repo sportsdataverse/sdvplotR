@@ -27,7 +27,7 @@
 {"@context":"https://schema.org","@graph":[
   {"@type":"SoftwareSourceCode","@id":"https://sdvplotr.sportsdataverse.org/#package",
    "name":"sdvplotR","alternateName":"sdvplotR: Sports Team Logo Plots in 'ggplot2', 'gt' and 'reactable'",
-   "description":"An R package for plotting team logos, wordmarks and team colors across the 80 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
+   "description":"An R package for plotting team logos, wordmarks and team colors across the 94 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
    "url":"https://sdvplotr.sportsdataverse.org/",
    "codeRepository":"https://github.com/sportsdataverse/sdvplotR",
    "programmingLanguage":{"@type":"ComputerLanguage","name":"R"},
@@ -858,9 +858,10 @@ sdvplot-js uses: beyond the leagues above, the CFL and NFHS fields, the
 NFHS court, Little League, PONY and NFHS baseball, the IIHF, NWHL and
 the PWHL’s own rink, the EPL, MLS, NWSL, FIFA and NCAA pitches, and four
 sports of their own: lacrosse, tennis, volleyball and curling. Only the
-keys that are also leagues of <code><a href="../reference/sdv_leagues.html">sdv_leagues()</a></code> (the PWHL among
-these) take a <code>team</code>; the others have no team identities yet
-and error if given one.</p>
+keys that are also leagues of <code><a href="../reference/sdv_leagues.html">sdv_leagues()</a></code> (the PWHL and,
+in lacrosse, the PLL, the NLL and the NCAA’s among these) take a
+<code>team</code>; the others have no team identities yet and error if
+given one.</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">more</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  cfl <span class="op">=</span> <span class="st">"CFL field"</span>, nfhs_football <span class="op">=</span> <span class="st">"NFHS football field"</span>, nfhs_basketball <span class="op">=</span> <span class="st">"NFHS basketball court"</span>,</span>

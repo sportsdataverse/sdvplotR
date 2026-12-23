@@ -70,7 +70,8 @@ sdv_surface(league, team = NULL, season = NULL, center_logo = FALSE, ...)
   [`sdv_resolve()`](https://sdvplotR.sportsdataverse.org/reference/sdv_resolve.md).
   Only keys that are also team leagues of
   [`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
-  take one; the others (`"fifa"`, `"atp"`, `"nll"`, `"epl"`, ...) error.
+  take one; the others (`"fifa"`, `"atp"`, `"world_lacrosse"`, `"epl"`,
+  ...) error.
 
 - season:
 
@@ -127,8 +128,11 @@ white:
   team-colored (the green background is the outfield grass), so the team
   is checked and the surface stays 'sportyR”s.
 
-Lacrosse, tennis, volleyball and curling surfaces have no team
-identities yet and take no `team`.
+- Lacrosse: nothing. The PLL, NLL and NCAA men's and women's fields keep
+  their regulation colors, so the team shows through `center_logo`.
+
+Tennis, volleyball and curling surfaces, and the World Lacrosse and USA
+Lacrosse fields, have no team identities yet and take no `team`.
 
 Soccer and FIBA surfaces are drawn in meters. "soccer" defaults to a
 regulation 105 x 68 m pitch, the frame
@@ -139,11 +143,12 @@ the pitch keeps its regulation colors. FIBA takes a national team
 (`"fiba"` pools them).
 
 Surfaces use 'sportyR”s coordinates: the origin at the center, in feet
-(yards for football, meters for soccer and FIBA). The center logo is
-sized in those units (12 feet on a court, 10 yards on a field, 24 feet
-on a rink, 18.3 m on a pitch, 0.15 x the center-field distance on a
-baseball or softball field, whose origin is home plate) and follows
-`x_trans`, `y_trans`, `rotation` and the unit arguments.
+(yards for football and most lacrosse fields, meters for soccer, FIBA
+and the NCAA women's lacrosse field). The center logo is sized in those
+units (12 feet on a court, 10 yards on a field, 22 feet on the NLL's
+floor, 24 feet on a rink, 18.3 m on a pitch, 0.15 x the center-field
+distance on a baseball or softball field, whose origin is home plate)
+and follows `x_trans`, `y_trans`, `rotation` and the unit arguments.
 
 ## Examples
 

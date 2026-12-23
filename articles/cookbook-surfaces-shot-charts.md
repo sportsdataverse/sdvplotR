@@ -662,8 +662,9 @@ MLS, NWSL, FIFA and NCAA pitches, and four sports of their own:
 lacrosse, tennis, volleyball and curling. Only the keys that are also
 leagues of
 [`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
-(the PWHL among these) take a `team`; the others have no team identities
-yet and error if given one.
+(the PWHL and, in lacrosse, the PLL, the NLL and the NCAA’s among these)
+take a `team`; the others have no team identities yet and error if given
+one.
 
 ``` r
 

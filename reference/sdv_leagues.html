@@ -11,7 +11,7 @@ names each league and lists the id systems it carries."><meta property="og:image
 {"@context":"https://schema.org","@graph":[
   {"@type":"SoftwareSourceCode","@id":"https://sdvplotr.sportsdataverse.org/#package",
    "name":"sdvplotR","alternateName":"sdvplotR: Sports Team Logo Plots in 'ggplot2', 'gt' and 'reactable'",
-   "description":"An R package for plotting team logos, wordmarks and team colors across the 80 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
+   "description":"An R package for plotting team logos, wordmarks and team colors across the 94 leagues of the SportsDataverse team index, from the NFL, NBA, WNBA, MLB and NHL to college sports and soccer, and player headshots for the major US leagues and college basketball and football, in ggplot2, gt, reactable, plotly, ggiraph and leaflet.",
    "url":"https://sdvplotr.sportsdataverse.org/",
    "codeRepository":"https://github.com/sportsdataverse/sdvplotR",
    "programmingLanguage":{"@type":"ComputerLanguage","name":"R"},
@@ -294,22 +294,24 @@ identifiers each league carries.</p></div>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">sdv_leagues</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "aaf"           "aba"           "acb"           "ahl"          </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "ajhl"          "bbl"           "bchl"          "bleague"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "bnxt"          "cchl"          "cebl"          "cfb"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "cfl"           "chl"           "cricket"       "dbbl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "dbl"           "easl"          "echl"          "elh"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "euroleague"    "f1"            "feb"           "fiba"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "gojhl"         "ha"            "ibba"          "iihf"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "kbl"           "kijhl"         "kzs"           "lba"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "lkl"           "magnus"        "mbb"           "mhl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "milb"          "mjhl"          "mlb"           "nba"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "nbagl"         "nbl"           "nbl_au"        "ncaa_baseball"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "ncaa_mhockey"  "ncaa_softball" "ncaa_whockey"  "nfl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "nhl"           "nojhl"         "ohl"           "ojhl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "phf"           "pwhl"          "qmjhl"         "shl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "sjhl"          "soccer"        "sphl"          "ufl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "usfl"          "ushl"          "vijhl"         "vtb"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "wbb"           "whl"           "wjbl"          "wnba"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "wnbl"          "xfl"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "bnxt"          "cba"           "cchl"          "cebl"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "cfb"           "cfl"           "chl"           "cricket"      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "dbbl"          "dbl"           "del"           "easl"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "echl"          "eihl"          "elh"           "euroleague"   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "f1"            "feb"           "fiba"          "gojhl"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "ha"            "ibba"          "icehl"         "iihf"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "kbl"           "kijhl"         "kzs"           "lba"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "liiga"         "lkl"           "magnus"        "mbb"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "metal"         "mhl"           "milb"          "mjhl"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "mlb"           "nba"           "nbagl"         "nbl"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "nojhl"         "ohl"           "ojhl"          "phf"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "plg"           "pwhl"          "qmjhl"         "shl"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "sihf"          "sjhl"          "soccer"        "sphl"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "tpbl"          "ufl"           "usfl"          "ushl"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [73] "vijhl"         "vtb"           "wbb"           "whl"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [77] "wjbl"          "wnba"          "wnbl"          "xfl"          </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

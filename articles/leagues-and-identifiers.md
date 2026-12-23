@@ -15,32 +15,36 @@ understands, and how to tell sdvplotR which provider’s ids you have.
 ## The leagues
 
 [`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
-returns the 80 league keys of the SportsDataverse team index, the same
+returns the 94 league keys of the SportsDataverse team index, the same
 index sdvplot (Python) and sdvplot-js read:
 
 ``` r
 
 sdv_leagues()
-#>  [1] "aaf"           "aba"           "acb"           "ahl"          
-#>  [5] "ajhl"          "bbl"           "bchl"          "bleague"      
-#>  [9] "bnxt"          "cba"           "cchl"          "cebl"         
-#> [13] "cfb"           "cfl"           "chl"           "cricket"      
-#> [17] "dbbl"          "dbl"           "del"           "easl"         
-#> [21] "echl"          "eihl"          "elh"           "euroleague"   
-#> [25] "f1"            "feb"           "fiba"          "gojhl"        
-#> [29] "ha"            "ibba"          "icehl"         "iihf"         
-#> [33] "kbl"           "kijhl"         "kzs"           "lba"          
-#> [37] "liiga"         "lkl"           "magnus"        "mbb"          
-#> [41] "metal"         "mhl"           "milb"          "mjhl"         
-#> [45] "mlb"           "nba"           "nbagl"         "nbl"          
-#> [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"
-#> [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           
-#> [57] "nojhl"         "ohl"           "ojhl"          "phf"          
-#> [61] "plg"           "pwhl"          "qmjhl"         "shl"          
-#> [65] "sihf"          "sjhl"          "soccer"        "sphl"         
-#> [69] "tpbl"          "ufl"           "usfl"          "ushl"         
-#> [73] "vijhl"         "vtb"           "wbb"           "whl"          
-#> [77] "wjbl"          "wnba"          "wnbl"          "xfl"
+#>  [1] "aaf"              "aba"              "acb"              "afl"             
+#>  [5] "ahl"              "ajhl"             "bbl"              "bchl"            
+#>  [9] "bleague"          "bnxt"             "cba"              "cchl"            
+#> [13] "cebl"             "cfb"              "cfl"              "chl"             
+#> [17] "cricket"          "dbbl"             "dbl"              "del"             
+#> [21] "easl"             "echl"             "eihl"             "elh"             
+#> [25] "euroleague"       "f1"               "feb"              "fiba"            
+#> [29] "gojhl"            "ha"               "ibba"             "icehl"           
+#> [33] "iihf"             "kbl"              "kijhl"            "kzs"             
+#> [37] "lba"              "liiga"            "lkl"              "magnus"          
+#> [41] "mbb"              "metal"            "mhl"              "milb"            
+#> [45] "mjhl"             "mlb"              "nba"              "nbagl"           
+#> [49] "nbl"              "nbl_au"           "ncaa_baseball"    "ncaa_fieldhockey"
+#> [53] "ncaa_mhockey"     "ncaa_mlacrosse"   "ncaa_mvolleyball" "ncaa_mwaterpolo" 
+#> [57] "ncaa_softball"    "ncaa_whockey"     "ncaa_wlacrosse"   "ncaa_wvolleyball"
+#> [61] "ncaa_wwaterpolo"  "nfl"              "nhl"              "nl"              
+#> [65] "nll"              "nojhl"            "nrl"              "ohl"             
+#> [69] "ojhl"             "phf"              "plg"              "pll"             
+#> [73] "pwhl"             "qmjhl"            "rugby"            "shl"             
+#> [77] "sihf"             "sjhl"             "soccer"           "sphl"            
+#> [81] "tgl"              "tpbl"             "ufl"              "usfl"            
+#> [85] "ushl"             "vijhl"            "vtb"              "wbb"             
+#> [89] "whl"              "wjbl"             "wnba"             "wnbl"            
+#> [93] "wtgl"             "xfl"
 ```
 
 They fall into a few families:
@@ -50,6 +54,14 @@ They fall into a few families:
   softball and hockey leagues, the NBA G League (`"nbagl"`), Minor
   League Baseball (`"milb"`), and the spring football leagues (`"ufl"`,
   `"usfl"`, `"xfl"`, `"aaf"`).
+- **More college sports:** lacrosse (`"ncaa_mlacrosse"`,
+  `"ncaa_wlacrosse"`), volleyball (`"ncaa_mvolleyball"`,
+  `"ncaa_wvolleyball"`), field hockey (`"ncaa_fieldhockey"`) and water
+  polo (`"ncaa_mwaterpolo"`, `"ncaa_wwaterpolo"`).
+- **Lacrosse, rugby, Australian football and indoor golf:** `"pll"`,
+  `"nll"`, `"afl"`, `"nrl"` (rugby league), `"rugby"` (rugby union:
+  every ESPN competition’s clubs and countries), `"tgl"` and `"wtgl"`.
+  These and the college sports above use ESPN’s team ids.
 - **Other North American leagues:** `"cfl"`, `"cebl"`, the women’s
   hockey leagues (`"pwhl"`, `"phf"`), and the minor-pro and junior
   hockey leagues the HockeyTech feeds cover (`"ahl"`, `"echl"`,
@@ -90,6 +102,7 @@ knitr::kable(data.frame(
 | aaf | 8 | name, pff, team_id |
 | aba | 30 | name, team_id |
 | acb | 25 | name, team_id |
+| afl | 18 | espn, espn_abbr, name, team_id |
 | ahl | 61 | hockeytech, name, team_id |
 | ajhl | 17 | hockeytech, name, team_id |
 | bbl | 55 | name, team_id |
@@ -137,24 +150,36 @@ knitr::kable(data.frame(
 | nbl | 10 | espn, espn_abbr, name, team_id |
 | nbl_au | 26 | name, team_id |
 | ncaa_baseball | 414 | espn, espn_abbr, name, ncaa, team_id |
+| ncaa_fieldhockey | 84 | espn, espn_abbr, name, team_id |
 | ncaa_mhockey | 110 | espn, espn_abbr, name, team_id |
+| ncaa_mlacrosse | 77 | espn, espn_abbr, name, team_id |
+| ncaa_mvolleyball | 55 | espn, espn_abbr, name, team_id |
+| ncaa_mwaterpolo | 8 | espn, espn_abbr, name, team_id |
 | ncaa_softball | 415 | espn, espn_abbr, name, ncaa, team_id |
 | ncaa_whockey | 48 | espn, espn_abbr, name, team_id |
+| ncaa_wlacrosse | 134 | espn, espn_abbr, name, team_id |
+| ncaa_wvolleyball | 347 | espn, espn_abbr, name, team_id |
+| ncaa_wwaterpolo | 9 | espn, espn_abbr, name, team_id |
 | nfl | 32 | bref, cbs, espn, espn_abbr, fox, name, nflverse, sdvplotr, sportsipy, team_id, yahoo |
 | nhl | 32 | cbs, espn, espn_abbr, fox, name, nhl, nhl_id, sdvplotr, team_id, yahoo |
 | nl | 14 | name, team_id |
+| nll | 14 | espn, espn_abbr, name, team_id |
 | nojhl | 27 | hockeytech, name, team_id |
+| nrl | 19 | espn, espn_abbr, name, team_id |
 | ohl | 27 | hockeytech, name, team_id |
 | ojhl | 28 | hockeytech, name, team_id |
 | phf | 8 | name, team_id |
 | plg | 8 | name, team_id |
+| pll | 20 | espn, espn_abbr, name, team_id |
 | pwhl | 12 | hockeytech, name, team_id |
 | qmjhl | 26 | hockeytech, name, team_id |
+| rugby | 135 | espn, espn_abbr, name, team_id |
 | shl | 25 | name, team_id |
 | sihf | 14 | name, team_id |
 | sjhl | 13 | hockeytech, name, team_id |
 | soccer | 2709 | name, team_id |
 | sphl | 16 | hockeytech, name, team_id |
+| tgl | 7 | espn, espn_abbr, name, team_id |
 | tpbl | 7 | name, team_id |
 | ufl | 11 | espn, espn_abbr, name, team_id |
 | usfl | 9 | name, team_id |
@@ -166,6 +191,7 @@ knitr::kable(data.frame(
 | wjbl | 15 | name, team_id |
 | wnba | 15 | bref, espn, espn_abbr, fox, name, nba_api, sdvplotr, sportsipy, team_id, yahoo |
 | wnbl | 11 | name, team_id |
+| wtgl | 5 | espn, espn_abbr, name, team_id |
 | xfl | 11 | espn_abbr, name, team_id |
 
 Every league has `team_id` (the index’s own id) and `name` (team names,

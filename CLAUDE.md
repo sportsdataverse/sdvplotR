@@ -3,7 +3,7 @@
 ## Package Overview
 
 `sdvplotR` plots team logos, wordmarks, player headshots and team colors
-for the 80 leagues of the SportsDataverse team index
+for the 94 leagues of the SportsDataverse team index
 ([`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md))
 in ggplot2, gt, reactable, plotly, ggiraph and leaflet, and draws 59
 team-styled playing surfaces through sportyR. It is the multi-league
@@ -92,7 +92,7 @@ package per league.
   or id systems change, update `vignettes/leagues-and-identifiers.Rmd`
   (its id-system table is generated, its `team_id` table is not), the
   README league families, and every hard-coded league count
-  (`grep -rn "80 leagues"`: README.Rmd, DESCRIPTION, `_pkgdown.yml`,
+  (`grep -rn "94 leagues"`: README.Rmd, DESCRIPTION, `_pkgdown.yml`,
   getting-started.Rmd, leagues-and-identifiers.Rmd, cran-comments.md,
   this file and `.github/copilot-instructions.md`). User-facing fixes
   for a value that does not resolve, a missing image or stale data go in
