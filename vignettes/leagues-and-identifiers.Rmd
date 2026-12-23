@@ -235,6 +235,10 @@ For the international leagues at work, with real standings joined by these
 ids, see [International Basketball](intl-basketball-viz.html) and
 [European Hockey](euro-hockey-viz.html).
 
+Golf, tennis, MMA and racing have players and no teams, so `sdv_leagues()` does not
+list them. The headshot helpers take them by ESPN athlete id: see
+[Golf, Tennis, UFC and NASCAR](individual-sports-viz.html).
+
 ## **Our Authors**
 
 -   [Saiem Gilani](https://x.com/saiemgilani)<br>
