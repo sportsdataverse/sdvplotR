@@ -129,124 +129,124 @@ resolve,nba,1610612750,character,,auto,16,ok,c2040e5f2334
 resolve,nba,PHI,character,,nba_api,20,ok,c2040e5f2334
 resolve,nba,BOS,character,,auto,2,ok,c2040e5f2334
 resolve,wnba,1611661324,character,,auto,8,ok,c2040e5f2334
-resolve,mbb,486773,character,,auto,68,ok,c2040e5f2334
-resolve,wbb,560760,character,,auto,231,ok,c2040e5f2334
-resolve,wbb,591833,character,,auto,2885,ok,c2040e5f2334
-resolve,mbb,590527,character,,auto,2065,ok,c2040e5f2334
-resolve,mbb,542181,character,,auto,2344,ok,c2040e5f2334
+resolve,mbb,486773,character,,ncaa,68,ok,c2040e5f2334
+resolve,wbb,560760,character,,ncaa,231,ok,c2040e5f2334
+resolve,wbb,591833,character,,ncaa,2885,ok,c2040e5f2334
+resolve,mbb,590527,character,,ncaa,2065,ok,c2040e5f2334
+resolve,mbb,542181,character,,ncaa,2344,ok,c2040e5f2334
 resolve,mbb,486934,character,,ncaa,2885,ok,c2040e5f2334
-resolve,wbb,22904,character,,auto,339,ok,c2040e5f2334
-resolve,mbb,450733,character,,auto,309,ok,c2040e5f2334
-resolve,cfb,62683,character,,auto,5,ok,c2040e5f2334
-resolve,ncaa_baseball,494471,character,,auto,64,ok,c2040e5f2334
-resolve,nfl,MIA,character,,nflverse,15,ok,c2040e5f2334
-resolve,nfl,PHI,character,,auto,21,ok,c2040e5f2334
-resolve,nfl,LAR,character,,auto,14,ok,c2040e5f2334
-resolve,nfl,KC,character,,auto,12,ok,c2040e5f2334
-resolve,nfl,OAK,character,,nflverse,13,ok,c2040e5f2334
-resolve,nfl,HOU,character,,auto,34,ok,c2040e5f2334
-resolve,nfl,LV,character,,nflverse,13,ok,c2040e5f2334
-resolve,nfl,LA,character,,auto,14,ok,c2040e5f2334
-resolve,nfl,SD,character,,nflverse,24,ok,c2040e5f2334
+resolve,wbb,22904,character,,ncaa,339,ok,c2040e5f2334
+resolve,mbb,450733,character,,ncaa,309,ok,c2040e5f2334
+resolve,cfb,62683,character,,ncaa,5,ok,c2040e5f2334
+resolve,ncaa_baseball,494471,character,,ncaa,64,ok,c2040e5f2334
+resolve,nfl,ATL,character,,auto,1,ok,c2040e5f2334
 resolve,nfl,BAL,character,,auto,33,ok,c2040e5f2334
-resolve,nhl,QUE,character,,auto,17,ok,c2040e5f2334
-resolve,nhl,WSH,character,,auto,23,ok,c2040e5f2334
-resolve,nhl,LAK,character,,auto,8,ok,c2040e5f2334
-resolve,nhl,CHI,character,,auto,4,ok,c2040e5f2334
-resolve,nhl,CAR,character,,auto,7,ok,c2040e5f2334
-resolve,nhl,WIN,character,,nhl,28,ok,c2040e5f2334
-resolve,nhl,ANA,character,,nhl,25,ok,c2040e5f2334
-resolve,nhl,NYR,character,,auto,13,ok,c2040e5f2334
-resolve,nhl,MTL,character,,auto,10,ok,c2040e5f2334
-resolve,nhl,PIT,character,,auto,16,ok,c2040e5f2334
-resolve,nhl,33,character,,nhl_id,28,ok,c2040e5f2334
-resolve,nhl,7,character,,nhl_id,2,ok,c2040e5f2334
-resolve,nhl,40,character,,nhl_id,5,ok,c2040e5f2334
-resolve,nhl,9,character,,nhl_id,14,ok,c2040e5f2334
-resolve,nhl,59,character,,nhl_id,129764,ok,c2040e5f2334
+resolve,nfl,HOU,character,,auto,34,ok,c2040e5f2334
+resolve,nfl,SD,character,,auto,24,ok,c2040e5f2334
+resolve,nfl,DEN,character,,auto,7,ok,c2040e5f2334
+resolve,nfl,OAK,character,,auto,13,ok,c2040e5f2334
+resolve,nfl,STL,character,,auto,14,ok,c2040e5f2334
+resolve,nfl,BUF,character,,auto,2,ok,c2040e5f2334
+resolve,nfl,NO,character,,auto,18,ok,c2040e5f2334
+resolve,nfl,SF,character,,auto,25,ok,c2040e5f2334
+resolve,nhl,VAN,character,,auto,22,ok,c2040e5f2334
+resolve,nhl,TAN,character,,auto,21,ok,c2040e5f2334
+resolve,nhl,STL,character,,auto,19,ok,c2040e5f2334
+resolve,nhl,WIN,character,,auto,28,ok,c2040e5f2334
+resolve,nhl,PHI,character,,auto,15,ok,c2040e5f2334
+resolve,nhl,MNS,character,,auto,9,ok,c2040e5f2334
+resolve,nhl,TOR,character,,auto,21,ok,c2040e5f2334
+resolve,nhl,NSH,character,,auto,27,ok,c2040e5f2334
+resolve,nhl,DAL,character,,auto,9,ok,c2040e5f2334
+resolve,nhl,EDM,character,,auto,6,ok,c2040e5f2334
+resolve,nhl,24,character,,nhl_id,25,ok,c2040e5f2334
+resolve,nhl,17,character,,nhl_id,5,ok,c2040e5f2334
+resolve,nhl,10,character,,nhl_id,21,ok,c2040e5f2334
+resolve,nhl,22,character,,nhl_id,6,ok,c2040e5f2334
+resolve,nhl,30,character,,nhl_id,30,ok,c2040e5f2334
+resolve,nhl,16,character,,nhl_id,4,ok,c2040e5f2334
+resolve,nhl,26,character,,nhl_id,8,ok,c2040e5f2334
 resolve,nhl,58,character,,nhl_id,21,ok,c2040e5f2334
-resolve,nhl,33,character,,nhl_id,28,ok,c2040e5f2334
-resolve,nhl,23,character,,nhl_id,22,ok,c2040e5f2334
-resolve,nhl,21,character,,nhl_id,17,ok,c2040e5f2334
-resolve,nhl,1,character,,nhl_id,11,ok,c2040e5f2334
-resolve,wbb,17951,character,,on3,290,ok,c2040e5f2334
-resolve,mbb,24127,character,,on3,300,ok,c2040e5f2334
-resolve,wbb,16626,character,,on3,2571,ok,c2040e5f2334
-resolve,wbb,27171,character,,on3,2885,ok,c2040e5f2334
-resolve,wbb,8776,character,,on3,84,ok,c2040e5f2334
-resolve,cfb,8776,character,,on3,84,ok,c2040e5f2334
-resolve,wbb,19483,character,,on3,50,ok,c2040e5f2334
-resolve,wbb,10087,character,,on3,2473,ok,c2040e5f2334
-resolve,cfb,8296,character,,on3,2294,ok,c2040e5f2334
-resolve,mbb,21357,character,,on3,3084,ok,c2040e5f2334
+resolve,nhl,55,character,,nhl_id,124292,ok,c2040e5f2334
+resolve,nhl,34,character,,nhl_id,7,ok,c2040e5f2334
+resolve,mbb,9586,character,,on3,195,ok,c2040e5f2334
+resolve,mbb,6591,character,,on3,2711,ok,c2040e5f2334
+resolve,wbb,9658,character,,on3,2459,ok,c2040e5f2334
+resolve,mbb,14051,character,,on3,2172,ok,c2040e5f2334
+resolve,wbb,27499,character,,on3,2330,ok,c2040e5f2334
+resolve,cfb,7615,character,,on3,304,ok,c2040e5f2334
+resolve,wbb,13152,character,,on3,331,ok,c2040e5f2334
+resolve,wbb,7115,character,,on3,43,ok,c2040e5f2334
+resolve,cfb,16253,character,,on3,344,ok,c2040e5f2334
+resolve,wbb,21359,character,,on3,254,ok,c2040e5f2334
 resolve,aaf,719,character,,auto,719,ok,c2040e5f2334
-resolve,aaf,720,character,,pff,720,ok,c2040e5f2334
+resolve,aaf,720,character,,auto,720,ok,c2040e5f2334
 resolve,aaf,721,character,,auto,721,ok,c2040e5f2334
-resolve,aaf,722,character,,auto,722,ok,c2040e5f2334
+resolve,aaf,722,character,,pff,722,ok,c2040e5f2334
 resolve,aaf,723,character,,auto,723,ok,c2040e5f2334
-resolve,aaf,724,character,,auto,724,ok,c2040e5f2334
-resolve,aaf,725,character,,pff,725,ok,c2040e5f2334
+resolve,aaf,724,character,,pff,724,ok,c2040e5f2334
+resolve,aaf,725,character,,auto,725,ok,c2040e5f2334
 resolve,aaf,726,character,,auto,726,ok,c2040e5f2334
-resolve,mbb,OREGON STATE,character,,auto,204,ok,c2040e5f2334
-resolve,nba,BUCKS,character,,auto,15,ok,c2040e5f2334
-resolve,mlb,CLEVELAND GUARDIANS,character,,auto,5,ok,c2040e5f2334
-resolve,wbb,WASHINGTON,character,,sdvplotr,264,ok,c2040e5f2334
-resolve,mbb,SF,character,,auto,2539,ok,c2040e5f2334
-resolve,mbb,NORTHERN KENTUCKY,character,,sdvplotr,94,ok,c2040e5f2334
-resolve,mbb,CAL ST. NORTHRIDGE,character,,auto,2463,ok,c2040e5f2334
-resolve,cfb,NCSU,character,,auto,152,ok,c2040e5f2334
-resolve,cfb,VANDERBILT COMMODORES,character,,sdvplotr,238,ok,c2040e5f2334
-resolve,cfb,SIU,character,,auto,79,ok,c2040e5f2334
-resolve,mbb,24060,character,,sports247,2116,ok,c2040e5f2334
-resolve,cfb,24014,character,,sports247,153,ok,c2040e5f2334
-resolve,mbb,24052,character,,sports247,276,ok,c2040e5f2334
-resolve,mbb,633,character,,sports247,2755,ok,c2040e5f2334
-resolve,cfb,125,character,,sports247,195,ok,c2040e5f2334
-resolve,cfb,24017,character,,sports247,259,ok,c2040e5f2334
-resolve,mbb,24038,character,,sports247,277,ok,c2040e5f2334
-resolve,wbb,24048,character,,sports247,2509,ok,c2040e5f2334
-resolve,mbb,24176,character,,sports247,2415,ok,c2040e5f2334
-resolve,mbb,24094,character,,sports247,264,ok,c2040e5f2334
-resolve,mlb,STL,character,,auto,24,ok,c2040e5f2334
-resolve,mlb,COL,character,,auto,27,ok,c2040e5f2334
-resolve,mlb,WSH,character,,auto,20,ok,c2040e5f2334
-resolve,nba,HOU,character,,sportsipy,10,ok,c2040e5f2334
-resolve,wnba,CHI,character,,sportsipy,19,ok,c2040e5f2334
-resolve,mlb,SFG,character,,sportsipy,26,ok,c2040e5f2334
-resolve,nfl,det,character,,auto,8,ok,c2040e5f2334
-resolve,nfl,htx,character,,auto,34,ok,c2040e5f2334
-resolve,nba,BOS,character,,auto,2,ok,c2040e5f2334
-resolve,wnba,TOR,character,,sportsipy,131935,ok,c2040e5f2334
-resolve,mbb,2050,character,,auto,2050,ok,c2040e5f2334
-resolve,dbl,140898,character,,auto,140898,ok,c2040e5f2334
-resolve,sphl,2,character,,auto,2,ok,c2040e5f2334
-resolve,ncaa_baseball,376,character,,auto,376,ok,c2040e5f2334
-resolve,ncaa_softball,888,character,,auto,888,ok,c2040e5f2334
-resolve,soccer,344,character,,auto,344,ok,c2040e5f2334
-resolve,ohl,23,character,,auto,23,ok,c2040e5f2334
-resolve,soccer,22309,character,,auto,22309,ok,c2040e5f2334
-resolve,milb,572,character,,team_id,572,ok,c2040e5f2334
-resolve,f1,force_india,character,,auto,force_india,ok,c2040e5f2334
-resolve,mbb,Saint Louis,character,,auto,139,ok,c2040e5f2334
-resolve,wbb,West Georgia,character,,auto,2698,ok,c2040e5f2334
-resolve,wbb,Kent St.,character,,auto,2309,ok,c2040e5f2334
-resolve,wbb,Niagara,character,,auto,315,ok,c2040e5f2334
-resolve,mbb,Tennessee St.,character,,auto,2634,ok,c2040e5f2334
-resolve,mbb,Portland St.,character,,auto,2502,ok,c2040e5f2334
-resolve,wbb,Oklahoma,character,,auto,201,ok,c2040e5f2334
-resolve,wbb,Southern Miss,character,,auto,2572,ok,c2040e5f2334
-resolve,mbb,Little Rock,character,,auto,2031,ok,c2040e5f2334
-resolve,mbb,Stonehill,character,,auto,284,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.2563,character,,yahoo,613,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.233,character,,auto,2450,ok,c2040e5f2334
-resolve,mbb,ncaab.t.1506,character,,yahoo,94,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.2617,character,,auto,110254,ok,c2040e5f2334
-resolve,wbb,ncaaw.t.422,character,,auto,2466,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.360,character,,auto,2396,ok,c2040e5f2334
-resolve,wbb,ncaaw.t.345,character,,yahoo,2377,ok,c2040e5f2334
-resolve,mbb,ncaab.t.127,character,,auto,171,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.1019,character,,yahoo,58,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.224,character,,auto,98,ok,c2040e5f2334
+resolve,wbb,BU,character,,auto,104,ok,c2040e5f2334
+resolve,mbb,NIU,character,,auto,2459,ok,c2040e5f2334
+resolve,wbb,JKST,character,,sdvplotr,2296,ok,c2040e5f2334
+resolve,cfb,ARKANSAS ST,character,,auto,2032,ok,c2040e5f2334
+resolve,wnba,FIRE,character,,auto,132052,ok,c2040e5f2334
+resolve,wbb,TEXAS TECH,character,,auto,2641,ok,c2040e5f2334
+resolve,nfl,CHIEFS,character,,auto,12,ok,c2040e5f2334
+resolve,mbb,KANSAS STATE WILDCATS,character,,sdvplotr,2306,ok,c2040e5f2334
+resolve,mbb,EASTERN WASHINGTON,character,,auto,331,ok,c2040e5f2334
+resolve,cfb,ALST,character,,sdvplotr,2011,ok,c2040e5f2334
+resolve,mbb,24145,character,,sports247,311,ok,c2040e5f2334
+resolve,cfb,24195,character,,sports247,2529,ok,c2040e5f2334
+resolve,mbb,548,character,,sports247,2612,ok,c2040e5f2334
+resolve,wbb,24205,character,,sports247,2635,ok,c2040e5f2334
+resolve,mbb,24039,character,,sports247,356,ok,c2040e5f2334
+resolve,wbb,24227,character,,sports247,2210,ok,c2040e5f2334
+resolve,mbb,24115,character,,sports247,2653,ok,c2040e5f2334
+resolve,mbb,199,character,,sports247,2653,ok,c2040e5f2334
+resolve,mbb,183,character,,sports247,2579,ok,c2040e5f2334
+resolve,mbb,24340,character,,sports247,82,ok,c2040e5f2334
+resolve,nba,CHI,character,,auto,4,ok,c2040e5f2334
+resolve,nfl,pit,character,,auto,23,ok,c2040e5f2334
+resolve,nba,DNA,character,,sportsipy,7,ok,c2040e5f2334
+resolve,nba,DNN,character,,auto,7,ok,c2040e5f2334
+resolve,mlb,TEX,character,,sportsipy,13,ok,c2040e5f2334
+resolve,wnba,LAS,character,,sportsipy,6,ok,c2040e5f2334
+resolve,wnba,LVA,character,,auto,17,ok,c2040e5f2334
+resolve,nba,MIL,character,,auto,15,ok,c2040e5f2334
+resolve,nba,LAL,character,,auto,13,ok,c2040e5f2334
+resolve,nfl,clt,character,,auto,11,ok,c2040e5f2334
+resolve,soccer,20472,character,,auto,20472,ok,c2040e5f2334
+resolve,ncaa_baseball,203,character,,auto,203,ok,c2040e5f2334
+resolve,feb,950726,character,,team_id,950726,ok,c2040e5f2334
+resolve,cfb,2273,character,,team_id,2273,ok,c2040e5f2334
+resolve,soccer,6832,character,,team_id,6832,ok,c2040e5f2334
+resolve,soccer,2754,character,,auto,2754,ok,c2040e5f2334
+resolve,wbb,2433,character,,auto,2433,ok,c2040e5f2334
+resolve,soccer,22269,character,,auto,22269,ok,c2040e5f2334
+resolve,ncaa_softball,697,character,,team_id,697,ok,c2040e5f2334
+resolve,mbb,2272,character,,auto,2272,ok,c2040e5f2334
+resolve,wbb,Delaware St.,character,,auto,2169,ok,c2040e5f2334
+resolve,wbb,Loyola Marymount,character,,auto,2351,ok,c2040e5f2334
+resolve,mbb,California,character,,auto,25,ok,c2040e5f2334
+resolve,wbb,Northern Kentucky,character,,auto,94,ok,c2040e5f2334
+resolve,mbb,North Dakota St.,character,,auto,2449,ok,c2040e5f2334
+resolve,wbb,Duquesne,character,,auto,2184,ok,c2040e5f2334
+resolve,wbb,Pittsburgh,character,,auto,221,ok,c2040e5f2334
+resolve,wbb,Florida,character,,torvik,57,ok,c2040e5f2334
+resolve,wbb,Hawaii,character,,auto,62,ok,c2040e5f2334
+resolve,mbb,Grand Canyon,character,,auto,2253,ok,c2040e5f2334
+resolve,cfb,ncaaf.t.75,character,,auto,2,ok,c2040e5f2334
+resolve,mbb,ncaab.t.292,character,,auto,96,ok,c2040e5f2334
+resolve,mbb,ncaab.t.275,character,,auto,314,ok,c2040e5f2334
+resolve,mbb,ncaab.t.311,character,,auto,299,ok,c2040e5f2334
+resolve,cfb,ncaaf.t.555,character,,auto,2108,ok,c2040e5f2334
+resolve,cfb,ncaaf.t.345,character,,auto,2424,ok,c2040e5f2334
+resolve,mbb,ncaab.t.234,character,,auto,2755,ok,c2040e5f2334
+resolve,nfl,nfl.t.1,character,,auto,1,ok,c2040e5f2334
+resolve,mbb,ncaab.t.356,character,,auto,193,ok,c2040e5f2334
+resolve,cfb,ncaaf.t.9,character,,auto,154,ok,c2040e5f2334
 resolve,cfb,17,character,2004,auto,17,ok,c2040e5f2334
 resolve,cfb,6,character,2012,auto,6,ok,c2040e5f2334
 resolve,mbb,ncaab.t.346,character,2002,auto,2378,ok,c2040e5f2334
@@ -317,6 +317,8 @@ resolve,cfb,,character,,auto,,none,c2040e5f2334
 resolve,soccer,Atlético Madrid,character,,auto,,ambiguous,c2040e5f2334
 resolve,soccer,VästerÅs SK,character,,auto,22163,ok,c2040e5f2334
 resolve,mlb,Montréal Expos,character,,auto,,unknown,c2040e5f2334
+resolve,mbb,513,character,,auto,,unknown,c2040e5f2334
+resolve,wbb,513,character,,auto,,unknown,c2040e5f2334
 suggest,soccer,UAlbny Great Danes,character,,,20417,,c2040e5f2334
 suggest,soccer,Caniius Griffins,character,,,20483,,c2040e5f2334
 suggest,bchl,Broos Bandits,character,,,81,,c2040e5f2334
