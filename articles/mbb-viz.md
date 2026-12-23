@@ -591,6 +591,9 @@ plotly::plot_ly(
     yaxis = list(title = "Adjusted efficiency margin (per 100 possessions)")
   ) |>
   add_sdv_logos(top25$adj_tempo, top25$adj_em, top25$team, "mbb", size = 0.05)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 Only the top 25 get logos, but `size` is a share of the whole y-axis,

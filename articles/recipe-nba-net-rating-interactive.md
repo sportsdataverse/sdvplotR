@@ -145,6 +145,11 @@ plot_ly(
     xaxis = list(title = "Offensive rating (points per 100 possessions)", range = x_lim),
     yaxis = list(title = "Defensive rating (allowed per 100)", range = rev(y_lim))
   )
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 The dots already answer “who is that?”, but a reader still has to hover
@@ -220,6 +225,10 @@ quadrant <- plot_ly(
   ) |>
   add_sdv_logos(ratings$ortg, ratings$drtg, ratings$team_abbr, "nba", size = 0.07)
 quadrant
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 Hovering works as before, since the transparent markers sit where the
@@ -255,6 +264,11 @@ plot_ly(
     margin = list(t = 50, b = 50)
   ) |>
   sdv_axis_logos(levels(bars$team_abbr), "nba")
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 ## 5. Share it
@@ -272,6 +286,10 @@ out <- tempfile("sdvplotR-recipe-")
 dir.create(out)
 html <- file.path(out, "nba_net_rating_interactive.html")
 htmlwidgets::saveWidget(quadrant, html, selfcontained = TRUE, title = "NBA offense vs defense")
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 round(file.size(html) / 1024) # kilobytes, most of it plotly.js
 #> [1] 3705
 ```

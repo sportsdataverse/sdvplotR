@@ -679,6 +679,9 @@ plotly::plot_ly(
     )
   ) |>
   add_sdv_logos(epa_hover$off_epa, epa_hover$def_epa, epa_hover$team, "nfl", size = 0.08)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 A `range` given high to low reverses the axis, so good defenses sit at

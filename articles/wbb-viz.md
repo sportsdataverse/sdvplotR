@@ -616,6 +616,9 @@ plotly::plot_ly(
     yaxis = list(title = "Defensive rating (allowed per 100)", range = rev(range(top36$drtg) + c(-pad, pad)))
   ) |>
   add_sdv_logos(top36_hover$ortg, top36_hover$drtg, top36_hover$team, "wbb", size = 0.07)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 A `range` given high to low reverses the axis, so good defenses sit at

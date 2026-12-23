@@ -54,17 +54,24 @@ Headshots by league and `id_system`:
 | nbagl | ESPN athlete id (the NBA's id space) | none |
 | soccer | ESPN athlete id | none |
 | cfb, mbb, wbb | ESPN athlete id | none |
+| golf, tennis, mma | ESPN athlete id | none |
+| racing, f1 | ESPN athlete id (one id space for F1, NASCAR and IndyCar) | none |
 | pwhl, ahl, echl, ohl, whl, qmjhl, ushl | none | HockeyTech `player_id` |
 | sphl, chl, bchl, ajhl, sjhl, ojhl, cchl, gojhl, mhl, nojhl, vijhl, kijhl, mjhl | none | HockeyTech `player_id` |
 
 ESPN files G League photos with the NBA's, so a G League player's ESPN
 id is the one ESPN uses for him in the NBA. ESPN has photos for only
-part of the G League and soccer rosters. The HockeyTech leagues' images
-come from the leagues' stats provider's CDN (`assets.leaguestat.com`),
-keyed by the `player_id` in their HockeyTech feeds. Other leagues have
-no headshots; F1 drivers have none because formula1.com keys its photos
-by its own driver reference (`MAXVER01`), not a driver number or Jolpica
-`driver_id`.
+part of the G League and soccer rosters, and of the golf, tennis, MMA
+and racing fields. `"golf"`, `"tennis"`, `"mma"` and `"racing"` cover
+every tour, promotion or series ESPN has; they are headshot leagues
+only, with no teams, so
+[`sdv_leagues()`](https://sdvplotR.sportsdataverse.org/reference/sdv_leagues.md)
+does not list them. The HockeyTech leagues' images come from the
+leagues' stats provider's CDN (`assets.leaguestat.com`), keyed by the
+`player_id` in their HockeyTech feeds. Other leagues have no headshots.
+F1 drivers go by their ESPN athlete id only: formula1.com keys its
+photos by its own driver reference (`MAXVER01`), not a driver number or
+Jolpica `driver_id`.
 
 Other providers' player ids map to ESPN athlete ids through
 sdv-reference-data's `{league}_player_aliases` tables (the
@@ -96,6 +103,8 @@ sdv_headshot_url("2544", "nba", id_system = "league")
 #> [1] "https://cdn.nba.com/headshots/nba/latest/260x190/2544.png"
 sdv_headshot_url(52, "pwhl", id_system = "league")
 #> [1] "https://assets.leaguestat.com/pwhl/240x240/52.jpg"
+sdv_headshot_url(9478, "golf")
+#> [1] "https://a.espncdn.com/combiner/i?img=/i/headshots/golf/players/full/9478.png"
 # \donttest{
 # nflverse gsis ids read the published headshot map
 sdv_headshot_url("00-0033873", "nfl", id_system = "gsis")

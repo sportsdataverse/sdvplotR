@@ -307,6 +307,9 @@ plotly::plot_ly(
     margin = list(b = 50, t = 50)
   ) |>
   sdv_axis_logos(gd$team, "nhl")
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 More recipes like this one, in plotly, ggiraph, leaflet and reactable,

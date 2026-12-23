@@ -643,6 +643,9 @@ plotly::plot_ly(
     )
   ) |>
   add_sdv_logos(ratings_hover$ortg, ratings_hover$drtg, ratings_hover$team, "nba", size = 0.08)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 `x_lim` and `y_lim` are section 1’s axis limits;

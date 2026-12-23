@@ -736,6 +736,9 @@ plotly::plot_ly(
     ))
   ) |>
   add_sdv_logos(pyth_hover$xw, pyth_hover$w, pyth_hover$team, "mlb", size = 0.07)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 plotly loads each logo from its URL rather than embedding it, so the

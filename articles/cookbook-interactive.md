@@ -326,6 +326,9 @@ plot_ly(
     yaxis = list(title = "Goals against per game", range = rev(range(nhl$ga) + c(-pad, pad))),
     images = logo_images(nhl$team, nhl$gf, nhl$ga, "nhl", sizex = 0.12, sizey = 0.12)
   )
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 A `range` given high-to-low reverses the axis, here so good defense is
@@ -348,6 +351,9 @@ plot_ly(
     yaxis = list(title = "Goals against per game", range = rev(range(nhl$ga) + c(-pad, pad)))
   ) |>
   add_sdv_logos(nhl$gf, nhl$ga, nhl$team, "nhl", size = 0.08)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 [`ggplotly()`](https://rdrr.io/pkg/plotly/man/ggplotly.html) is the
@@ -382,6 +388,10 @@ plot_ly(
     ) |> lapply(modifyList, list(yanchor = "top")),
     margin = list(b = 50, t = 50)
   )
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 `sizey` is now a share of the plot’s height (paper units), and `sizex` a
@@ -399,6 +409,9 @@ plot_ly(
 ) |>
   layout(xaxis = list(title = ""), yaxis = list(title = "Run differential"), margin = list(b = 50)) |>
   sdv_axis_logos(mlb_diff$team, "mlb")
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 ## 8. reactable: a sortable, searchable table

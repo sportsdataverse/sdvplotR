@@ -368,6 +368,9 @@ plotly::plot_ly(
     yaxis = list(title = "Defense: EPA allowed per play (reversed)", range = rev(pad(power$def_epa)))
   ) |>
   add_sdv_logos(power$off_epa, power$def_epa, power$team, "nfl", size = 0.07)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 More recipes like this one, in plotly, ggiraph, leaflet and reactable,

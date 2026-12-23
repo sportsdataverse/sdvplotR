@@ -826,6 +826,9 @@ plotly::plot_ly(
     )
   ) |>
   add_sdv_logos(xg_hover$xgf_pg, xg_hover$xga_pg, xg_hover$team, "nhl", size = 0.08)
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
+#> Warning in .local(x, ...): No method asJSON S3 class: formula
 ```
 
 A `range` given high to low reverses the axis, as
