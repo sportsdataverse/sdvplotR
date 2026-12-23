@@ -78,7 +78,7 @@ Suggests:
     withr
 Config/Needs/development: devtools, httr, jsonlite, lintr, nflreadr,
     roxygen2, styler, usethis
-Config/Needs/website: r-lib/pkgdown, arrow, baseballr, cfbfastR, cfbseedR,
+Config/Needs/website: r-lib/pkgdown, arrow, baseballr, cfbfastR, cfbseedR, curl,
     fastRhockey, ggsoccer, ggiraph, ggrepel, ggsci, gtExtras, jsonlite, hoopR, leaflet, maps,
     nflfastR, nflseedR, nflreadr, oddsapiR, patchwork, plotly,
     kcuilla/reactablefmtr, sportyR, svglite, tidyverse, viridis, wehoop
