@@ -29,7 +29,7 @@ sdvplot](https://img.shields.io/npm/v/@sportsdataverse/sdvplot?label=npm%20sdvpl
 <!-- badges: end -->
 
 [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) plots sports
-team logos, wordmarks, player headshots and team colors across the **80
+team logos, wordmarks, player headshots and team colors across the **94
 leagues** of the SportsDataverse team index (`sdv_leagues()`) — NFL,
 NBA, WNBA, MLB, NHL, college football, men’s and women’s college
 basketball, soccer, junior and minor-league hockey, international

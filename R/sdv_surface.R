@@ -54,7 +54,7 @@
 #' @param team `NULL` (the default) for the plain regulation surface, or one
 #'   team identifier, resolved by [sdv_resolve()]. Only keys that are also
 #'   team leagues of [sdv_leagues()] take one; the others (`"fifa"`, `"atp"`,
-#'   `"nll"`, `"epl"`, ...) error.
+#'   `"world_lacrosse"`, `"epl"`, ...) error.
 #' @param season A season for the team's colors and center logo (see
 #'   [sdv_team_colors()]); `NULL` is the current identity.
 #' @param center_logo If `TRUE`, draw the team's logo at center court, center
@@ -85,9 +85,11 @@
 #'   * Baseball and softball: nothing. No part of a regulation infield is
 #'     team-colored (the green background is the outfield grass), so the team
 #'     is checked and the surface stays 'sportyR''s.
+#'   * Lacrosse: nothing. The PLL, NLL and NCAA men's and women's fields keep
+#'     their regulation colors, so the team shows through `center_logo`.
 #'
-#'   Lacrosse, tennis, volleyball and curling surfaces have no team identities
-#'   yet and take no `team`.
+#'   Tennis, volleyball and curling surfaces, and the World Lacrosse and USA
+#'   Lacrosse fields, have no team identities yet and take no `team`.
 #'
 #'   Soccer and FIBA surfaces are drawn in meters. "soccer" defaults to a
 #'   regulation 105 x 68 m pitch, the frame [sdv_pitch_coords()] converts to;
@@ -96,10 +98,11 @@
 #'   regulation colors. FIBA takes a national team (`"fiba"` pools them).
 #'
 #'   Surfaces use 'sportyR''s coordinates: the origin at the center, in feet
-#'   (yards for football, meters for soccer and FIBA). The center logo is sized
-#'   in those units (12 feet on a court, 10 yards on a field, 24 feet on a
-#'   rink, 18.3 m on a pitch, 0.15 x the center-field distance on a baseball or
-#'   softball field, whose origin is home plate) and follows
+#'   (yards for football and most lacrosse fields, meters for soccer, FIBA and
+#'   the NCAA women's lacrosse field). The center logo is sized in those units
+#'   (12 feet on a court, 10 yards on a field, 22 feet on the NLL's floor, 24
+#'   feet on a rink, 18.3 m on a pitch, 0.15 x the center-field distance on a
+#'   baseball or softball field, whose origin is home plate) and follows
 #'   `x_trans`, `y_trans`, `rotation` and the unit arguments.
 #'
 #' @return A ggplot object ([ggplot2::ggplot()]) with `coord_fixed()`; add
@@ -183,7 +186,8 @@ surface_base <- c(
   geom_hockey = "#ffffff",
   geom_soccer = "#195f0c",
   geom_baseball = "#395d33",
-  geom_softball = "#395d33"
+  geom_softball = "#395d33",
+  geom_lacrosse = "#195f0c"
 )
 
 # A diamond's logo goes in shallow center field, this fraction of the
@@ -225,7 +229,9 @@ surface_color_updates <- function(geom, primary, secondary) {
     geom_baseball = list(),
     geom_softball = list(),
     # the pitch keeps its regulation colors; the club is the center logo
-    geom_soccer = list()
+    geom_soccer = list(),
+    # as does the lacrosse field
+    geom_lacrosse = list()
   )
 }
 
@@ -236,7 +242,7 @@ surface_logo_layer <- function(geom, sporty_league, team, league, season, args) 
   offset <- 0
   from <- c(
     geom_basketball = "ft", geom_football = "yd", geom_hockey = "ft", geom_soccer = "m",
-    geom_baseball = "ft", geom_softball = "ft"
+    geom_baseball = "ft", geom_softball = "ft", geom_lacrosse = "yd"
   )[[geom]]
   if (geom %in% c("geom_baseball", "geom_softball")) {
     dims <- utils::modifyList(
@@ -247,12 +253,26 @@ surface_logo_layer <- function(geom, sporty_league, team, league, season, args) 
     size <- field_logo_fraction * dims$center_field_distance
     # the field's own unit, which field_updates may change
     from <- dims$field_units %||% "ft"
+  } else if (geom == "geom_lacrosse") {
+    dims <- utils::modifyList(
+      sportyR::get_surface_dimensions("lacrosse", sporty_league),
+      as.list(args$field_updates)
+    )
+    # feet indoors (the NLL), yards or meters outdoors: the field's own unit
+    from <- dims$field_units %||% "yd"
+    # the NLL floor's center circle, or a football field's 10 yards
+    size <- if (sporty_league == "nll") {
+      sportyR::convert_units(22, "ft", from)
+    } else {
+      sportyR::convert_units(10, "yd", from)
+    }
   } else {
     size <- c(geom_basketball = 12, geom_football = 10, geom_hockey = 24, geom_soccer = 18.3)[[geom]]
   }
   unit_arg <- c(
     geom_basketball = "court_units", geom_football = "field_units", geom_hockey = "rink_units",
-    geom_soccer = "pitch_units", geom_baseball = "field_units", geom_softball = "field_units"
+    geom_soccer = "pitch_units", geom_baseball = "field_units", geom_softball = "field_units",
+    geom_lacrosse = "field_units"
   )[[geom]]
   if (!is.null(args[[unit_arg]])) {
     size <- sportyR::convert_units(size, from, args[[unit_arg]])

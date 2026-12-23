@@ -1,2 +1,2 @@
-sdvplot commit the team index c2040e5f2334 (R/sysdata.rda, the test fixtures and the golden file) was exported from (data-raw/export_index.py):
-2ed2f60cccc3cefc2a945d5ca398247b1d304472
+sdvplot commit the team index f49a40aaaac6 (R/sysdata.rda, the test fixtures and the golden file) was exported from (data-raw/export_index.py):
+6f5599be88821ea7150c446f2336c48eaae6c284

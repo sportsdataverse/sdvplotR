@@ -153,7 +153,7 @@ test_that("league and id_system are checked", {
   expect_error(sdv_resolve("KC", "nfll"), "Unknown league")
   expect_error(sdv_resolve("KC", c("nfl", "nba")), "one league key")
   expect_error(sdv_resolve("KC", "nfl", id_system = "gsis"), "id_system")
-  expect_length(sdv_leagues(), 80L)
+  expect_length(sdv_leagues(), 94L)
 })
 
 test_that("sdv_teams() lists teams, and conferences on request", {
@@ -231,4 +231,18 @@ test_that("team_aliases ids: Fox / CBS / 247 / On3 only when named, Yahoo under 
   expect_identical(sdv_resolve("nba.t.1", "nba"), "1")
   expect_identical(sdv_resolve("ncaab.t.10", "mbb"), "2016")
   expect_identical(sdv_resolve("Boston College", "mbb", id_system = "kenpom"), "103")
+})
+
+test_that("ESPN's newer leagues resolve by name and code, and a shared code does not", {
+  expect_identical(sdv_resolve("Archers", "pll"), sdv_resolve("Utah Archers", "pll"))
+  for (lg in c(
+    "pll", "nll", "afl", "nrl", "tgl", "wtgl", "rugby", "ncaa_mlacrosse", "ncaa_wlacrosse", "ncaa_mvolleyball",
+    "ncaa_wvolleyball", "ncaa_fieldhockey", "ncaa_mwaterpolo", "ncaa_wwaterpolo"
+  )) {
+    t <- sdv_teams(lg)
+    expect_identical(sdv_resolve(t$team_id, lg), t$team_id, info = lg)
+    expect_false(anyNA(sdv_team_colors(lg, t$team_id)), info = lg)
+  }
+  # the NRL's Knights and Warriors share NEW
+  expect_warning(expect_true(is.na(sdv_resolve("NEW", "nrl"))))
 })

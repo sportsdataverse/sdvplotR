@@ -1,854 +1,855 @@
 kind,league,value,value_type,season,id_system,expected,reason,index_version
-resolve,mlb,MIA,character,,auto,28,ok,c2040e5f2334
-resolve,nba,NYK,character,,auto,18,ok,c2040e5f2334
-resolve,mlb,ANA,character,,bref,3,ok,c2040e5f2334
-resolve,mlb,SLB,character,,auto,1,ok,c2040e5f2334
-resolve,nfl,dal,character,,bref,6,ok,c2040e5f2334
-resolve,mlb,PHI,character,,bref,22,ok,c2040e5f2334
-resolve,mlb,ATL,character,,auto,15,ok,c2040e5f2334
-resolve,nba,DNN,character,,auto,7,ok,c2040e5f2334
-resolve,nba,OKC,character,,bref,25,ok,c2040e5f2334
-resolve,mlb,HOU,character,,auto,18,ok,c2040e5f2334
-resolve,cfb,646,character,,cbs,2309,ok,c2040e5f2334
-resolve,cfb,466,character,,cbs,2026,ok,c2040e5f2334
-resolve,cfb,747,character,,cbs,2459,ok,c2040e5f2334
-resolve,cfb,571,character,,cbs,331,ok,c2040e5f2334
-resolve,cfb,488,character,,cbs,2065,ok,c2040e5f2334
-resolve,cfb,670,character,,cbs,311,ok,c2040e5f2334
-resolve,cfb,891,character,,cbs,154,ok,c2040e5f2334
-resolve,nhl,384,character,,cbs,10,ok,c2040e5f2334
-resolve,cfb,648,character,,cbs,2310,ok,c2040e5f2334
-resolve,cfb,809,character,,cbs,2569,ok,c2040e5f2334
-resolve,cfb,Elizabeth City State,character,,cfbd,2207,ok,c2040e5f2334
-resolve,cfb,South Florida,character,,auto,58,ok,c2040e5f2334
-resolve,cfb,Delaware State,character,,cfbd,2169,ok,c2040e5f2334
-resolve,cfb,Willamette,character,,auto,2930,ok,c2040e5f2334
-resolve,cfb,Nevada,character,,auto,2440,ok,c2040e5f2334
-resolve,cfb,Savannah State,character,,cfbd,2542,ok,c2040e5f2334
-resolve,cfb,Randolph Macon,character,,auto,2516,ok,c2040e5f2334
-resolve,cfb,Southwestern U,character,,auto,2588,ok,c2040e5f2334
-resolve,cfb,Worcester State,character,,auto,402,ok,c2040e5f2334
-resolve,cfb,UT Martin,character,,cfbd,2630,ok,c2040e5f2334
-resolve,cricket,335970,character,,cricinfo,335970,ok,c2040e5f2334
-resolve,cricket,30,character,,auto,30,ok,c2040e5f2334
-resolve,cricket,975,character,,auto,975,ok,c2040e5f2334
-resolve,cricket,15,character,,auto,15,ok,c2040e5f2334
-resolve,cricket,1346027,character,,cricinfo,1346027,ok,c2040e5f2334
-resolve,cricket,509668,character,,auto,509668,ok,c2040e5f2334
-resolve,cricket,335974,character,,auto,335974,ok,c2040e5f2334
-resolve,cricket,1346030,character,,auto,1346030,ok,c2040e5f2334
-resolve,cricket,1060323,character,,auto,1060323,ok,c2040e5f2334
-resolve,cricket,335975,character,,cricinfo,335975,ok,c2040e5f2334
-resolve,nba,5,character,,auto,5,ok,c2040e5f2334
-resolve,cfb,2711,character,,auto,2711,ok,c2040e5f2334
-resolve,ncaa_baseball,451,character,,espn,451,ok,c2040e5f2334
-resolve,cfb,433,character,,auto,433,ok,c2040e5f2334
-resolve,cfb,121,character,,espn,121,ok,c2040e5f2334
-resolve,mbb,526,character,,auto,526,ok,c2040e5f2334
-resolve,cfb,233,character,,espn,233,ok,c2040e5f2334
-resolve,cfb,348,character,,auto,348,ok,c2040e5f2334
-resolve,ncaa_baseball,1191,character,,espn,1191,ok,c2040e5f2334
-resolve,cfb,2116,character,,auto,2116,ok,c2040e5f2334
-resolve,cfb,RHDS,character,,auto,2519,ok,c2040e5f2334
-resolve,wbb,UALB,character,,espn_abbr,399,ok,c2040e5f2334
-resolve,cfb,FVSU,character,,auto,2232,ok,c2040e5f2334
-resolve,cfb,CMU,character,,espn_abbr,2117,ok,c2040e5f2334
-resolve,ncaa_softball,FGCU,character,,espn_abbr,645,ok,c2040e5f2334
-resolve,cfb,TOL,character,,auto,2649,ok,c2040e5f2334
-resolve,ncaa_softball,CIN,character,,auto,573,ok,c2040e5f2334
-resolve,ncaa_softball,ARST,character,,espn_abbr,674,ok,c2040e5f2334
-resolve,nba,MIN,character,,auto,16,ok,c2040e5f2334
-resolve,ncaa_baseball,SHSU,character,,auto,190,ok,c2040e5f2334
-resolve,mlb,CHC,character,,auto,16,ok,c2040e5f2334
-resolve,mlb,MIL,character,,fangraphs,8,ok,c2040e5f2334
-resolve,mlb,ATH,character,,fangraphs,11,ok,c2040e5f2334
-resolve,mlb,ARI,character,,auto,29,ok,c2040e5f2334
-resolve,mlb,PIT,character,,fangraphs,23,ok,c2040e5f2334
-resolve,mlb,MIA,character,,auto,28,ok,c2040e5f2334
-resolve,mlb,TBR,character,,auto,30,ok,c2040e5f2334
-resolve,mlb,CLE,character,,fangraphs,5,ok,c2040e5f2334
-resolve,mlb,LAD,character,,auto,19,ok,c2040e5f2334
-resolve,mlb,CIN,character,,auto,17,ok,c2040e5f2334
-resolve,cfb,45,character,,fox,249,ok,c2040e5f2334
-resolve,cfb,239,character,,fox,2839,ok,c2040e5f2334
-resolve,cfb,179,character,,fox,2450,ok,c2040e5f2334
-resolve,mlb,13,character,,fox,12,ok,c2040e5f2334
-resolve,cfb,421,character,,fox,2226,ok,c2040e5f2334
-resolve,mbb,38,character,,fox,2535,ok,c2040e5f2334
-resolve,mbb,84,character,,fox,356,ok,c2040e5f2334
-resolve,cfb,50,character,,fox,248,ok,c2040e5f2334
-resolve,cfb,255,character,,fox,2453,ok,c2040e5f2334
-resolve,cfb,225,character,,fox,2617,ok,c2040e5f2334
-resolve,sjhl,15,character,,auto,15,ok,c2040e5f2334
-resolve,gojhl,16,character,,auto,16,ok,c2040e5f2334
-resolve,gojhl,8,character,,hockeytech,8,ok,c2040e5f2334
-resolve,cchl,2,character,,auto,2,ok,c2040e5f2334
-resolve,sphl,13,character,,auto,13,ok,c2040e5f2334
-resolve,echl,61,character,,auto,61,ok,c2040e5f2334
-resolve,ushl,9,character,,auto,9,ok,c2040e5f2334
-resolve,mhl,2,character,,auto,2,ok,c2040e5f2334
-resolve,echl,7,character,,auto,7,ok,c2040e5f2334
-resolve,sjhl,13,character,,hockeytech,13,ok,c2040e5f2334
-resolve,mbb,North Carolina,character,,auto,153,ok,c2040e5f2334
-resolve,mbb,Nevada,character,,kenpom,2440,ok,c2040e5f2334
-resolve,mbb,Longwood,character,,auto,2344,ok,c2040e5f2334
-resolve,mbb,Gardner Webb,character,,kenpom,2241,ok,c2040e5f2334
-resolve,mbb,Alabama St.,character,,auto,2011,ok,c2040e5f2334
-resolve,mbb,St. Thomas,character,,auto,2900,ok,c2040e5f2334
-resolve,mbb,UT Rio Grande Valley,character,,auto,292,ok,c2040e5f2334
-resolve,mbb,The Citadel,character,,auto,2643,ok,c2040e5f2334
-resolve,mbb,North Dakota,character,,auto,155,ok,c2040e5f2334
-resolve,mbb,Delaware,character,,auto,48,ok,c2040e5f2334
-resolve,milb,461,character,,mlbstats,461,ok,c2040e5f2334
-resolve,milb,3705,character,,auto,3705,ok,c2040e5f2334
-resolve,milb,t1370,character,,mlbstats,1370,ok,c2040e5f2334
-resolve,milb,495,character,,auto,495,ok,c2040e5f2334
-resolve,milb,akc,character,,mlbstats,412,ok,c2040e5f2334
-resolve,mlb,PIT,character,,auto,23,ok,c2040e5f2334
-resolve,milb,486,character,,auto,486,ok,c2040e5f2334
-resolve,milb,1960,character,,auto,1960,ok,c2040e5f2334
-resolve,milb,FBG,character,,auto,436,ok,c2040e5f2334
-resolve,milb,t630,character,,auto,630,ok,c2040e5f2334
-resolve,cfb,N Greenville,character,,name,2822,ok,c2040e5f2334
-resolve,ncaa_softball,Morehead State,character,,auto,745,ok,c2040e5f2334
-resolve,milb,Bristol Pirates,character,,auto,557,ok,c2040e5f2334
-resolve,ncaa_softball,Cal Poly,character,,auto,473,ok,c2040e5f2334
-resolve,ncaa_baseball,UT Arlington Mavericks,character,,name,125,ok,c2040e5f2334
-resolve,bbl,BCJ Hamburg,character,,auto,427,ok,c2040e5f2334
-resolve,soccer,Australia,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Papua New Guinea,character,,name,,ambiguous,c2040e5f2334
-resolve,soccer,Altrincham,character,,auto,633,ok,c2040e5f2334
-resolve,soccer,Juventus,character,,auto,,ambiguous,c2040e5f2334
-resolve,nba,IND,character,,auto,11,ok,c2040e5f2334
-resolve,nba,CHA,character,,nba_api,30,ok,c2040e5f2334
-resolve,wnba,ATL,character,,auto,20,ok,c2040e5f2334
-resolve,wnba,1611661330,character,,auto,20,ok,c2040e5f2334
-resolve,nba,1610612764,character,,auto,27,ok,c2040e5f2334
-resolve,wnba,1611661323,character,,auto,18,ok,c2040e5f2334
-resolve,nba,1610612750,character,,auto,16,ok,c2040e5f2334
-resolve,nba,PHI,character,,nba_api,20,ok,c2040e5f2334
-resolve,nba,BOS,character,,auto,2,ok,c2040e5f2334
-resolve,wnba,1611661324,character,,auto,8,ok,c2040e5f2334
-resolve,mbb,486773,character,,ncaa,68,ok,c2040e5f2334
-resolve,wbb,560760,character,,ncaa,231,ok,c2040e5f2334
-resolve,wbb,591833,character,,ncaa,2885,ok,c2040e5f2334
-resolve,mbb,590527,character,,ncaa,2065,ok,c2040e5f2334
-resolve,mbb,542181,character,,ncaa,2344,ok,c2040e5f2334
-resolve,mbb,486934,character,,ncaa,2885,ok,c2040e5f2334
-resolve,wbb,22904,character,,ncaa,339,ok,c2040e5f2334
-resolve,mbb,450733,character,,ncaa,309,ok,c2040e5f2334
-resolve,cfb,62683,character,,ncaa,5,ok,c2040e5f2334
-resolve,ncaa_baseball,494471,character,,ncaa,64,ok,c2040e5f2334
-resolve,nfl,ATL,character,,auto,1,ok,c2040e5f2334
-resolve,nfl,BAL,character,,auto,33,ok,c2040e5f2334
-resolve,nfl,HOU,character,,auto,34,ok,c2040e5f2334
-resolve,nfl,SD,character,,auto,24,ok,c2040e5f2334
-resolve,nfl,DEN,character,,auto,7,ok,c2040e5f2334
-resolve,nfl,OAK,character,,auto,13,ok,c2040e5f2334
-resolve,nfl,STL,character,,auto,14,ok,c2040e5f2334
-resolve,nfl,BUF,character,,auto,2,ok,c2040e5f2334
-resolve,nfl,NO,character,,auto,18,ok,c2040e5f2334
-resolve,nfl,SF,character,,auto,25,ok,c2040e5f2334
-resolve,nhl,VAN,character,,auto,22,ok,c2040e5f2334
-resolve,nhl,TAN,character,,auto,21,ok,c2040e5f2334
-resolve,nhl,STL,character,,auto,19,ok,c2040e5f2334
-resolve,nhl,WIN,character,,auto,28,ok,c2040e5f2334
-resolve,nhl,PHI,character,,auto,15,ok,c2040e5f2334
-resolve,nhl,MNS,character,,auto,9,ok,c2040e5f2334
-resolve,nhl,TOR,character,,auto,21,ok,c2040e5f2334
-resolve,nhl,NSH,character,,auto,27,ok,c2040e5f2334
-resolve,nhl,DAL,character,,auto,9,ok,c2040e5f2334
-resolve,nhl,EDM,character,,auto,6,ok,c2040e5f2334
-resolve,nhl,24,character,,nhl_id,25,ok,c2040e5f2334
-resolve,nhl,17,character,,nhl_id,5,ok,c2040e5f2334
-resolve,nhl,10,character,,nhl_id,21,ok,c2040e5f2334
-resolve,nhl,22,character,,nhl_id,6,ok,c2040e5f2334
-resolve,nhl,30,character,,nhl_id,30,ok,c2040e5f2334
-resolve,nhl,16,character,,nhl_id,4,ok,c2040e5f2334
-resolve,nhl,26,character,,nhl_id,8,ok,c2040e5f2334
-resolve,nhl,58,character,,nhl_id,21,ok,c2040e5f2334
-resolve,nhl,55,character,,nhl_id,124292,ok,c2040e5f2334
-resolve,nhl,34,character,,nhl_id,7,ok,c2040e5f2334
-resolve,mbb,9586,character,,on3,195,ok,c2040e5f2334
-resolve,mbb,6591,character,,on3,2711,ok,c2040e5f2334
-resolve,wbb,9658,character,,on3,2459,ok,c2040e5f2334
-resolve,mbb,14051,character,,on3,2172,ok,c2040e5f2334
-resolve,wbb,27499,character,,on3,2330,ok,c2040e5f2334
-resolve,cfb,7615,character,,on3,304,ok,c2040e5f2334
-resolve,wbb,13152,character,,on3,331,ok,c2040e5f2334
-resolve,wbb,7115,character,,on3,43,ok,c2040e5f2334
-resolve,cfb,16253,character,,on3,344,ok,c2040e5f2334
-resolve,wbb,21359,character,,on3,254,ok,c2040e5f2334
-resolve,aaf,719,character,,auto,719,ok,c2040e5f2334
-resolve,aaf,720,character,,auto,720,ok,c2040e5f2334
-resolve,aaf,721,character,,auto,721,ok,c2040e5f2334
-resolve,aaf,722,character,,pff,722,ok,c2040e5f2334
-resolve,aaf,723,character,,auto,723,ok,c2040e5f2334
-resolve,aaf,724,character,,pff,724,ok,c2040e5f2334
-resolve,aaf,725,character,,auto,725,ok,c2040e5f2334
-resolve,aaf,726,character,,auto,726,ok,c2040e5f2334
-resolve,wbb,BU,character,,auto,104,ok,c2040e5f2334
-resolve,mbb,NIU,character,,auto,2459,ok,c2040e5f2334
-resolve,wbb,JKST,character,,sdvplotr,2296,ok,c2040e5f2334
-resolve,cfb,ARKANSAS ST,character,,auto,2032,ok,c2040e5f2334
-resolve,wnba,FIRE,character,,auto,132052,ok,c2040e5f2334
-resolve,wbb,TEXAS TECH,character,,auto,2641,ok,c2040e5f2334
-resolve,nfl,CHIEFS,character,,auto,12,ok,c2040e5f2334
-resolve,mbb,KANSAS STATE WILDCATS,character,,sdvplotr,2306,ok,c2040e5f2334
-resolve,mbb,EASTERN WASHINGTON,character,,auto,331,ok,c2040e5f2334
-resolve,cfb,ALST,character,,sdvplotr,2011,ok,c2040e5f2334
-resolve,mbb,24145,character,,sports247,311,ok,c2040e5f2334
-resolve,cfb,24195,character,,sports247,2529,ok,c2040e5f2334
-resolve,mbb,548,character,,sports247,2612,ok,c2040e5f2334
-resolve,wbb,24205,character,,sports247,2635,ok,c2040e5f2334
-resolve,mbb,24039,character,,sports247,356,ok,c2040e5f2334
-resolve,wbb,24227,character,,sports247,2210,ok,c2040e5f2334
-resolve,mbb,24115,character,,sports247,2653,ok,c2040e5f2334
-resolve,mbb,199,character,,sports247,2653,ok,c2040e5f2334
-resolve,mbb,183,character,,sports247,2579,ok,c2040e5f2334
-resolve,mbb,24340,character,,sports247,82,ok,c2040e5f2334
-resolve,nba,CHI,character,,auto,4,ok,c2040e5f2334
-resolve,nfl,pit,character,,auto,23,ok,c2040e5f2334
-resolve,nba,DNA,character,,sportsipy,7,ok,c2040e5f2334
-resolve,nba,DNN,character,,auto,7,ok,c2040e5f2334
-resolve,mlb,TEX,character,,sportsipy,13,ok,c2040e5f2334
-resolve,wnba,LAS,character,,sportsipy,6,ok,c2040e5f2334
-resolve,wnba,LVA,character,,auto,17,ok,c2040e5f2334
-resolve,nba,MIL,character,,auto,15,ok,c2040e5f2334
-resolve,nba,LAL,character,,auto,13,ok,c2040e5f2334
-resolve,nfl,clt,character,,auto,11,ok,c2040e5f2334
-resolve,soccer,20472,character,,auto,20472,ok,c2040e5f2334
-resolve,ncaa_baseball,203,character,,auto,203,ok,c2040e5f2334
-resolve,feb,950726,character,,team_id,950726,ok,c2040e5f2334
-resolve,cfb,2273,character,,team_id,2273,ok,c2040e5f2334
-resolve,soccer,6832,character,,team_id,6832,ok,c2040e5f2334
-resolve,soccer,2754,character,,auto,2754,ok,c2040e5f2334
-resolve,wbb,2433,character,,auto,2433,ok,c2040e5f2334
-resolve,soccer,22269,character,,auto,22269,ok,c2040e5f2334
-resolve,ncaa_softball,697,character,,team_id,697,ok,c2040e5f2334
-resolve,mbb,2272,character,,auto,2272,ok,c2040e5f2334
-resolve,wbb,Delaware St.,character,,auto,2169,ok,c2040e5f2334
-resolve,wbb,Loyola Marymount,character,,auto,2351,ok,c2040e5f2334
-resolve,mbb,California,character,,auto,25,ok,c2040e5f2334
-resolve,wbb,Northern Kentucky,character,,auto,94,ok,c2040e5f2334
-resolve,mbb,North Dakota St.,character,,auto,2449,ok,c2040e5f2334
-resolve,wbb,Duquesne,character,,auto,2184,ok,c2040e5f2334
-resolve,wbb,Pittsburgh,character,,auto,221,ok,c2040e5f2334
-resolve,wbb,Florida,character,,torvik,57,ok,c2040e5f2334
-resolve,wbb,Hawaii,character,,auto,62,ok,c2040e5f2334
-resolve,mbb,Grand Canyon,character,,auto,2253,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.75,character,,auto,2,ok,c2040e5f2334
-resolve,mbb,ncaab.t.292,character,,auto,96,ok,c2040e5f2334
-resolve,mbb,ncaab.t.275,character,,auto,314,ok,c2040e5f2334
-resolve,mbb,ncaab.t.311,character,,auto,299,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.555,character,,auto,2108,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.345,character,,auto,2424,ok,c2040e5f2334
-resolve,mbb,ncaab.t.234,character,,auto,2755,ok,c2040e5f2334
-resolve,nfl,nfl.t.1,character,,auto,1,ok,c2040e5f2334
-resolve,mbb,ncaab.t.356,character,,auto,193,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.9,character,,auto,154,ok,c2040e5f2334
-resolve,cfb,17,character,2004,auto,17,ok,c2040e5f2334
-resolve,cfb,6,character,2012,auto,6,ok,c2040e5f2334
-resolve,mbb,ncaab.t.346,character,2002,auto,2378,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.279,character,2004,auto,2837,ok,c2040e5f2334
-resolve,nfl,LAR,character,2016,auto,14,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.338,character,2018,auto,223,ok,c2040e5f2334
-resolve,mbb,ncaab.t.359,character,2014,auto,2393,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.22,character,2012,auto,142,ok,c2040e5f2334
-resolve,wbb,125,character,2026,auto,,unknown,c2040e5f2334
-resolve,cfb,191,character,2012,auto,191,ok,c2040e5f2334
-resolve,cfb,237,character,2004,auto,237,ok,c2040e5f2334
-resolve,cfb,6,character,2004,auto,6,ok,c2040e5f2334
-resolve,mbb,ncaab.t.392,character,2004,auto,2426,ok,c2040e5f2334
-resolve,cfb,236,character,2012,auto,236,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.39,character,2012,auto,2440,ok,c2040e5f2334
-resolve,cfb,219,character,2006,auto,219,ok,c2040e5f2334
-resolve,cfb,524,character,2004,auto,,unknown,c2040e5f2334
-resolve,cfb,72,character,2004,auto,72,ok,c2040e5f2334
-resolve,cfb,232,character,2004,auto,,unknown,c2040e5f2334
-resolve,mbb,ncaab.t.517,character,2004,auto,2569,ok,c2040e5f2334
-resolve,mbb,ncaab.t.246,character,2002,auto,62,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.27,character,2004,auto,84,ok,c2040e5f2334
-resolve,mbb,ncaab.t.524,character,2004,auto,6,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.59,character,2004,auto,25,ok,c2040e5f2334
-resolve,mbb,ncaab.t.639,character,2004,auto,98,ok,c2040e5f2334
-resolve,cfb,105,character,2006,auto,,unknown,c2040e5f2334
-resolve,cfb,104,character,2004,auto,,unknown,c2040e5f2334
-resolve,cfb,261,character,2006,auto,,unknown,c2040e5f2334
-resolve,cfb,ncaaf.t.2525,character,2015,auto,375,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.176,character,2004,auto,276,ok,c2040e5f2334
-resolve,mbb,ncaab.t.552,character,2014,auto,326,ok,c2040e5f2334
-resolve,cfb,202,character,2006,auto,202,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.498,character,2018,auto,2746,ok,c2040e5f2334
-resolve,mbb,ncaab.t.62,character,2014,auto,71,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.230,character,2026,auto,2304,ok,c2040e5f2334
-resolve,mbb,ncaab.t.122,character,2004,auto,324,ok,c2040e5f2334
-resolve,cfb,ncaaf.t.139,character,2004,auto,2368,ok,c2040e5f2334
-resolve,mbb,2,character,2024,auto,2,ok,c2040e5f2334
-resolve,mbb,ncaab.t.633,character,2004,auto,2692,ok,c2040e5f2334
-resolve,mbb,ncaab.t.409,character,2002,auto,2447,ok,c2040e5f2334
-resolve,soccer,Seychelles,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Real Madrid,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,VCU Rams,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Le Moyne Dolphins,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Air Force Falcons,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,North Carolina Tar Heels,character,,auto,,ambiguous,c2040e5f2334
-resolve,fiba,GER,character,,auto,,ambiguous,c2040e5f2334
-resolve,feb,CADI LA SEU,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Queens University Royals,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Cleveland State Vikings,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Monmouth Hawks,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Cameroon,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Bangladesh,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,Cal Poly Mustangs,character,,auto,,ambiguous,c2040e5f2334
-resolve,feb,RECAMBIOS GAUDÍ CB MOLLET,character,,auto,,ambiguous,c2040e5f2334
-resolve,ahl,380,integer,,auto,380,ok,c2040e5f2334
-resolve,cfb,2553,integer,,auto,2553,ok,c2040e5f2334
-resolve,soccer,10739,integer,,auto,10739,ok,c2040e5f2334
-resolve,wbb,2011,integer,,auto,2011,ok,c2040e5f2334
-resolve,mbb,2309,integer,,auto,2309,ok,c2040e5f2334
-resolve,icehl,5,integer,,auto,5,ok,c2040e5f2334
-resolve,bnxt,16,integer,,auto,16,ok,c2040e5f2334
-resolve,cfb,2181,integer,,auto,2181,ok,c2040e5f2334
-resolve,soccer,359,integer,,auto,359,ok,c2040e5f2334
-resolve,cfb,70,integer,,auto,70,ok,c2040e5f2334
-resolve,nfl,zzz not a team,character,,auto,,unknown,c2040e5f2334
-resolve,cfb,,character,,auto,,none,c2040e5f2334
-resolve,soccer,Atlético Madrid,character,,auto,,ambiguous,c2040e5f2334
-resolve,soccer,VästerÅs SK,character,,auto,22163,ok,c2040e5f2334
-resolve,mlb,Montréal Expos,character,,auto,,unknown,c2040e5f2334
-resolve,mbb,513,character,,auto,,unknown,c2040e5f2334
-resolve,wbb,513,character,,auto,,unknown,c2040e5f2334
-suggest,soccer,UAlbny Great Danes,character,,,20417,,c2040e5f2334
-suggest,soccer,Caniius Griffins,character,,,20483,,c2040e5f2334
-suggest,bchl,Broos Bandits,character,,,81,,c2040e5f2334
-suggest,soccer,Portgal U21,character,,,11692,,c2040e5f2334
-suggest,ncaa_baseball,Andeson (IN) Ravens,character,,,822,,c2040e5f2334
-suggest,soccer,Polad U17,character,,,22309,,c2040e5f2334
-suggest,ncaa_baseball,Younstown State Penguins,character,,,209,,c2040e5f2334
-suggest,elh,HC ŠODA PLZEŇ,character,,,917,,c2040e5f2334
-suggest,milb,DSL igers 1,character,,,631,,c2040e5f2334
-suggest,soccer,The trongest,character,,,2687,,c2040e5f2334
-suggest,ncaa_softball,Florda Atlantic Owls,character,,,575,,c2040e5f2334
-suggest,gojhl,Guelh Hurricanes,character,,,39,,c2040e5f2334
-suggest,cricket,Punjb Kings,character,,,335973,,c2040e5f2334
-suggest,soccer,IndyEleven,character,,,17360,,c2040e5f2334
-suggest,feb,CLÍNCA PONFERRADA SDP,character,,,1008643,,c2040e5f2334
-mark,wbb,PAC-12 CONFERENCE,character,,auto,Pac-12,,c2040e5f2334
-mark,mbb,BIG WEST CONFERENCE,character,,auto,Big West,,c2040e5f2334
-mark,wbb,HORIZON LEAGUE,character,,auto,Horizon,,c2040e5f2334
-mark,wbb,PACIFIC-10 CONFERENCE,character,,auto,Pac-12,,c2040e5f2334
-mark,ncaa_softball,Big Ten Conference,character,,auto,Big Ten,,c2040e5f2334
-mark,mbb,HOR,character,,auto,Horizon,,c2040e5f2334
-mark,cfb,FBS INDEPENDENTS,character,,auto,FBS Indep.,,c2040e5f2334
-mark,wbb,B12,character,,auto,Big 12,,c2040e5f2334
-mark,mbb,BSKY,character,,auto,Big Sky,,c2040e5f2334
-mark,ncaa_baseball,Horizon League,character,,auto,Horizon,,c2040e5f2334
-mark,cfb,Central Intercollegiate Athletic Association,character,,auto,CIAA,,c2040e5f2334
-mark,mlb,American League,character,,auto,AL,,c2040e5f2334
-mark,wbb,WEST COAST CONFERENCE,character,,auto,WCC,,c2040e5f2334
-mark,mbb,P10,character,,auto,Pac-12,,c2040e5f2334
-mark,cfb,GATEWAY,character,,auto,MVFC,,c2040e5f2334
-mark,wbb,ASUN CONFERENCE,character,,auto,Atlantic Sun,,c2040e5f2334
-mark,mbb,B12,character,,auto,Big 12,,c2040e5f2334
-mark,ncaa_softball,Southern Athletic Association,character,,auto,SAA,,c2040e5f2334
-mark,cfb,COLONIAL,character,,auto,Patriot,,c2040e5f2334
-mark,mbb,MCC,character,,auto,Horizon,,c2040e5f2334
-mark,wbb,METRO,character,,auto,MAAC,,c2040e5f2334
-mark,ncaa_whockey,New England Women's Hockey Alliance,character,,auto,NEWHA,,c2040e5f2334
-mark,cfb,Massachusetts State Collegiate Athletic Conference,character,,auto,MASCAC,,c2040e5f2334
-mark,mbb,MISSOURI VALLEY,character,,auto,MVC,,c2040e5f2334
-mark,cfb,Northern Athletics Collegiate Conference,character,,auto,NACC,,c2040e5f2334
-mark,mbb,METRO,character,,auto,MAAC,,c2040e5f2334
-mark,cfb,Landmark Conference,character,,auto,Landmark,,c2040e5f2334
-mark,wbb,ASUN,character,,auto,Atlantic Sun,,c2040e5f2334
-mark,mbb,TAAC,character,,auto,Atlantic Sun,,c2040e5f2334
-mark,cfb,MID-EASTERN ATHLETIC CONFERENCE,character,,auto,MEAC,,c2040e5f2334
-mark,cfb,SEC,character,,auto,SEC,,c2040e5f2334
-mark,cfb,MAC,character,,auto,2359,,c2040e5f2334
-mark,nfl,AFC,character,,auto,AFC,,c2040e5f2334
-mark,nfl,KC,character,,auto,12,,c2040e5f2334
-mark,cfb,zzz not a conference,character,,auto,,,c2040e5f2334
-norm,,1. FC Nürnberg,character,,,1. fc nurnberg,,c2040e5f2334
-norm,,AD Alcorcón,character,,,ad alcorcon,,c2040e5f2334
-norm,,ALTER ENERSUN AL-QÁZERES EXTREMADURA,character,,,alter enersun al-qazeres extremadura,,c2040e5f2334
-norm,,AMICS CASTELLÓ,character,,,amics castello,,c2040e5f2334
-norm,,ASC 46 Göttingen,character,,,asc 46 gottingen,,c2040e5f2334
-norm,,Académica de Coimbra,character,,,academica de coimbra,,c2040e5f2334
-norm,,Académico de Viseu,character,,,academico de viseu,,c2040e5f2334
-norm,,Acqua S.Bernardo Cantù,character,,,acqua s.bernardo cantu,,c2040e5f2334
-norm,,Alavés,character,,,alaves,,c2040e5f2334
-norm,,Alianza Atlético,character,,,alianza atletico,,c2040e5f2334
-norm,,Almería,character,,,almeria,,c2040e5f2334
-norm,,América,character,,,america,,c2040e5f2334
-norm,,América Mineiro,character,,,america mineiro,,c2040e5f2334
-norm,,América de Cali,character,,,america de cali,,c2040e5f2334
-norm,,América-RN,character,,,america-rn,,c2040e5f2334
-norm,,Anzoátegui FC,character,,,anzoategui fc,,c2040e5f2334
-norm,,Anápolis,character,,,anapolis,,c2040e5f2334
-norm,,Asplöven HC,character,,,asploven hc,,c2040e5f2334
-norm,,Atlético Bucaramanga,character,,,atletico bucaramanga,,c2040e5f2334
-norm,,Atlético FC,character,,,atletico fc,,c2040e5f2334
-norm,,Atlético Goianiense,character,,,atletico goianiense,,c2040e5f2334
-norm,,Atlético Grau,character,,,atletico grau,,c2040e5f2334
-norm,,Atlético Junior,character,,,atletico junior,,c2040e5f2334
-norm,,Atlético Madrid,character,,,atletico madrid,,c2040e5f2334
-norm,,Atlético Nacional,character,,,atletico nacional,,c2040e5f2334
-norm,,Atlético Tucumán,character,,,atletico tucuman,,c2040e5f2334
-norm,,Atlético de San Luis,character,,,atletico de san luis,,c2040e5f2334
-norm,,Atlético-MG,character,,,atletico-mg,,c2040e5f2334
-norm,,Avaí,character,,,avai,,c2040e5f2334
-norm,,A千葉,character,,,a千葉,,c2040e5f2334
-norm,,A東京,character,,,a東京,,c2040e5f2334
-norm,,BANES Motor České Budějovice,character,,,banes motor ceske budejovice,,c2040e5f2334
-norm,,BARÇA,character,,,barca,,c2040e5f2334
-norm,,BARÇA CBS,character,,,barca cbs,,c2040e5f2334
-norm,,BG Göttingen,character,,,bg gottingen,,c2040e5f2334
-norm,,BG74 Veilchen Ladies Göttingen,character,,,bg74 veilchen ladies gottingen,,c2040e5f2334
-norm,,BK Häcken,character,,,bk hacken,,c2040e5f2334
-norm,,BK Mladá Boleslav,character,,,bk mlada boleslav,,c2040e5f2334
-norm,,BSC Saturn Köln,character,,,bsc saturn koln,,c2040e5f2334
-norm,,Barça,character,,,barca,,c2040e5f2334
-norm,,Basketball Löwen Braunschweig,character,,,basketball lowen braunschweig,,c2040e5f2334
-norm,,Belgrano (Córdoba),character,,,belgrano (cordoba),,c2040e5f2334
-norm,,Björklöven,character,,,bjorkloven,,c2040e5f2334
-norm,,Bogotá FC,character,,,bogota fc,,c2040e5f2334
-norm,,Bolívar,character,,,bolivar,,c2040e5f2334
-norm,,Borussia Mönchengladbach,character,,,borussia monchengladbach,,c2040e5f2334
-norm,,Borås HC,character,,,boras hc,,c2040e5f2334
-norm,,Boyacá Chicó FC,character,,,boyaca chico fc,,c2040e5f2334
-norm,,Brown de Adrogué,character,,,brown de adrogue,,c2040e5f2334
-norm,,Brynäs IF,character,,,brynas if,,c2040e5f2334
-norm,,Brøndby IF,character,,,brondby if,,c2040e5f2334
-norm,,Brûleurs de Loups de Grenoble,character,,,bruleurs de loups de grenoble,,c2040e5f2334
-norm,,Budućnost VOLI,character,,,buducnost voli,,c2040e5f2334
-norm,,BÀSQUET MENORCA,character,,,basquet menorca,,c2040e5f2334
-norm,,Bílí Tygři Liberec,character,,,bili tygri liberec,,c2040e5f2334
-norm,,C.B. L´HOSPITALET,character,,,c.b. l hospitalet,,c2040e5f2334
-norm,,C.B. NATURAVIA MORÓN,character,,,c.b. naturavia moron,,c2040e5f2334
-norm,,C.B. STARLABS MORÓN,character,,,c.b. starlabs moron,,c2040e5f2334
-norm,,CAJASOL COTO CÓRDOBA,character,,,cajasol coto cordoba,,c2040e5f2334
-norm,,CB Liège,character,,,cb liege,,c2040e5f2334
-norm,,CB L´HORTA GODELLA,character,,,cb l horta godella,,c2040e5f2334
-norm,,CB. CORNELLÀ,character,,,cb. cornella,,c2040e5f2334
-norm,,CD Municipal Limeño,character,,,cd municipal limeno,,c2040e5f2334
-norm,,CF Montréal,character,,,cf montreal,,c2040e5f2334
-norm,,CLUB BÀSQUET PARDINYES LLEIDA,character,,,club basquet pardinyes lleida,,c2040e5f2334
-norm,,CLUB ESPORTIU BÀSQUET LLÍRIA,character,,,club esportiu basquet lliria,,c2040e5f2334
-norm,,CLÍNICA PONFERRADA SDP,character,,,clinica ponferrada sdp,,c2040e5f2334
-norm,,Cartaginés,character,,,cartagines,,c2040e5f2334
-norm,,Castellón,character,,,castellon,,c2040e5f2334
-norm,,Ceará,character,,,ceara,,c2040e5f2334
-norm,,Ceilândia,character,,,ceilandia,,c2040e5f2334
-norm,,Central Córdoba (Santiago del Estero),character,,,central cordoba (santiago del estero),,c2040e5f2334
-norm,,Central Español Fútbol Club,character,,,central espanol futbol club,,c2040e5f2334
-norm,,Cerro Porteño,character,,,cerro porteno,,c2040e5f2334
-norm,,Chicoutimi Saguenéens,character,,,chicoutimi sagueneens,,c2040e5f2334
-norm,,"Chicoutimi, Saguenéens",character,,,"chicoutimi, sagueneens",,c2040e5f2334
-norm,,Ciudad de Bolívar,character,,,ciudad de bolivar,,c2040e5f2334
-norm,,Club Atlético La Paz,character,,,club atletico la paz,,c2040e5f2334
-norm,,Club Atlético Morelia,character,,,club atletico morelia,,c2040e5f2334
-norm,,Club Deportivo Marathón,character,,,club deportivo marathon,,c2040e5f2334
-norm,,Cobán Imperial,character,,,coban imperial,,c2040e5f2334
-norm,,Colón (Santa Fe),character,,,colon (santa fe),,c2040e5f2334
-norm,,Confiança,character,,,confianca,,c2040e5f2334
-norm,,Copiapó,character,,,copiapo,,c2040e5f2334
-norm,,Criciúma,character,,,criciuma,,c2040e5f2334
-norm,,Cuiabá,character,,,cuiaba,,c2040e5f2334
-norm,,Curaçao,character,,,curacao,,c2040e5f2334
-norm,,Curicó Unido,character,,,curico unido,,c2040e5f2334
-norm,,Cádiz,character,,,cadiz,,c2040e5f2334
-norm,,Córdoba,character,,,cordoba,,c2040e5f2334
-norm,,Cúcuta Deportivo,character,,,cucuta deportivo,,c2040e5f2334
-norm,,DURÁN MAQUINARIA ENSINO,character,,,duran maquinaria ensino,,c2040e5f2334
-norm,,Delfín,character,,,delfin,,c2040e5f2334
-norm,,Deportes Quindío,character,,,deportes quindio,,c2040e5f2334
-norm,,Deportivo Maipú,character,,,deportivo maipu,,c2040e5f2334
-norm,,Deportivo Morón,character,,,deportivo moron,,c2040e5f2334
-norm,,Deportivo Táchira,character,,,deportivo tachira,,c2040e5f2334
-norm,,Diables Rouges de Briançon,character,,,diables rouges de briancon,,c2040e5f2334
-norm,,Djurgården,character,,,djurgarden,,c2040e5f2334
-norm,,Djurgården Hockey,character,,,djurgarden hockey,,c2040e5f2334
-norm,,Djurgårdens IF,character,,,djurgardens if,,c2040e5f2334
-norm,,Dux Logroño,character,,,dux logrono,,c2040e5f2334
-norm,,EC iDM Wärmepumpen VSV,character,,,ec idm warmepumpen vsv,,c2040e5f2334
-norm,,EHC Red Bull München,character,,,ehc red bull munchen,,c2040e5f2334
-norm,,ENEOSサンフラワーズ,character,,,eneosサンフラワース,,c2040e5f2334
-norm,,Eigner Angels Nördlingen ,character,,,eigner angels nordlingen,,c2040e5f2334
-norm,,Eisbären Berlin,character,,,eisbaren berlin,,c2040e5f2334
-norm,,Eisbären Bremerhaven,character,,,eisbaren bremerhaven,,c2040e5f2334
-norm,,Eisvögel USC Freiburg,character,,,eisvogel usc freiburg,,c2040e5f2334
-norm,,Escorpiones Belén,character,,,escorpiones belen,,c2040e5f2334
-norm,,Estudiantes de Mérida,character,,,estudiantes de merida,,c2040e5f2334
-norm,,Estudiantes de Río Cuarto,character,,,estudiantes de rio cuarto,,c2040e5f2334
-norm,,F.C. København,character,,,f.c. kobenhavn,,c2040e5f2334
-norm,,FC Bayern München Basketball,character,,,fc bayern munchen basketball,,c2040e5f2334
-norm,,FC Blau-Weiß Linz,character,,,fc blau-weiss linz,,c2040e5f2334
-norm,,FC Juárez,character,,,fc juarez,,c2040e5f2334
-norm,,FC Nordsjælland,character,,,fc nordsjaelland,,c2040e5f2334
-norm,,FC Zlín,character,,,fc zlin,,c2040e5f2334
-norm,,FC Zürich,character,,,fc zurich,,c2040e5f2334
-norm,,FE名古屋,character,,,fe名古屋,,c2040e5f2334
-norm,,Fatih Karagümrük,character,,,fatih karagumruk,,c2040e5f2334
-norm,,Fehérvár,character,,,fehervar,,c2040e5f2334
-norm,,Fitness First Würzburg Baskets,character,,,fitness first wurzburg baskets,,c2040e5f2334
-norm,,Fortuna Düsseldorf,character,,,fortuna dusseldorf,,c2040e5f2334
-norm,,Fribourg-Gottéron,character,,,fribourg-gotteron,,c2040e5f2334
-norm,,Frölunda HC,character,,,frolunda hc,,c2040e5f2334
-norm,,Färjestad BK,character,,,farjestad bk,,c2040e5f2334
-norm,,GGD Šenčur,character,,,ggd sencur,,c2040e5f2334
-norm,,GV San José,character,,,gv san jose,,c2040e5f2334
-norm,,Gargždai,character,,,gargzdai,,c2040e5f2334
-norm,,Genève-Servette HC,character,,,geneve-servette hc,,c2040e5f2334
-norm,,Giants Nördlingen,character,,,giants nordlingen,,c2040e5f2334
-norm,,Gimnàstic de Tarragona,character,,,gimnastic de tarragona,,c2040e5f2334
-norm,,GiroLive Panthers Osnabrück ,character,,,girolive panthers osnabruck,,c2040e5f2334
-norm,,Gloria GIANTS Düsseldorf,character,,,gloria giants dusseldorf,,c2040e5f2334
-norm,,Goiás,character,,,goias,,c2040e5f2334
-norm,,Grêmio,character,,,gremio,,c2040e5f2334
-norm,,Guabirá,character,,,guabira,,c2040e5f2334
-norm,,Guaraní,character,,,guarani,,c2040e5f2334
-norm,,Génesis PN,character,,,genesis pn,,c2040e5f2334
-norm,,Güemes,character,,,guemes,,c2040e5f2334
-norm,,HB Køge,character,,,hb koge,,c2040e5f2334
-norm,,HC Litvínov,character,,,hc litvinov,,c2040e5f2334
-norm,,HC Oceláři Třinec,character,,,hc ocelari trinec,,c2040e5f2334
-norm,,HC Vita Hästen,character,,,hc vita hasten,,c2040e5f2334
-norm,,HC VÍTKOVICE RIDERA,character,,,hc vitkovice ridera,,c2040e5f2334
-norm,,HC ŠKODA PLZEŇ,character,,,hc skoda plzen,,c2040e5f2334
-norm,,HCB Südtirol Alperia,character,,,hcb sudtirol alperia,,c2040e5f2334
-norm,,HKK Široki TT Kabeli,character,,,hkk siroki tt kabeli,,c2040e5f2334
-norm,,HOMS  U.E.MATARÓ,character,,,homs  u.e.mataro,,c2040e5f2334
-norm,,HOMS U.E.MATARÓ,character,,,homs u.e.mataro,,c2040e5f2334
-norm,,Hawaiʻi Hilo,character,,,hawaiʻi hilo,,c2040e5f2334
-norm,,Hawaiʻi Hilo Vulcans,character,,,hawaiʻi hilo vulcans,,c2040e5f2334
-norm,,Hawaiʻi Pacific,character,,,hawaiʻi pacific,,c2040e5f2334
-norm,,Hawaiʻi Pacific Sea Warriors,character,,,hawaiʻi pacific sea warriors,,c2040e5f2334
-norm,,Helios Domžale,character,,,helios domzale,,c2040e5f2334
-norm,,Holbæk-Stenhus,character,,,holbaek-stenhus,,c2040e5f2334
-norm,,Huracán,character,,,huracan,,c2040e5f2334
-norm,,ICG FORÇA LLEIDA,character,,,icg forca lleida,,c2040e5f2334
-norm,,IF Björklöven,character,,,if bjorkloven,,c2040e5f2334
-norm,,IF Malmö Redhawks,character,,,if malmo redhawks,,c2040e5f2334
-norm,,IFK Göteborg,character,,,ifk goteborg,,c2040e5f2334
-norm,,IFK Norrköping,character,,,ifk norrkoping,,c2040e5f2334
-norm,,INGENIERÍA AMBIENTAL CAB ESTEPONA,character,,,ingenieria ambiental cab estepona,,c2040e5f2334
-norm,,INNOVA-TSN LEGANÉS,character,,,innova-tsn leganes,,c2040e5f2334
-norm,,Independiente Medellín,character,,,independiente medellin,,c2040e5f2334
-norm,,Instituto (Córdoba),character,,,instituto (cordoba),,c2040e5f2334
-norm,,Internacional de Bogotá,character,,,internacional de bogota,,c2040e5f2334
-norm,,Isidro Metapán,character,,,isidro metapan,,c2040e5f2334
-norm,,Itagüí Leones,character,,,itagui leones,,c2040e5f2334
-norm,,Ituzaingó,character,,,ituzaingo,,c2040e5f2334
-norm,,Jaguares de Córdoba,character,,,jaguares de cordoba,,c2040e5f2334
-norm,,KF Shkëndija,character,,,kf shkendija,,c2040e5f2334
-norm,,Kansai Helios Domžale,character,,,kansai helios domzale,,c2040e5f2334
-norm,,Karpoš Sokoli,character,,,karpos sokoli,,c2040e5f2334
-norm,,Kärpät,character,,,karpat,,c2040e5f2334
-norm,,Köln 99ers,character,,,koln 99ers,,c2040e5f2334
-norm,,Kölner Haie,character,,,kolner haie,,c2040e5f2334
-norm,,LEYMA CORUÑA,character,,,leyma coruna,,c2040e5f2334
-norm,,Lanús,character,,,lanus,,c2040e5f2334
-norm,,Leganés,character,,,leganes,,c2040e5f2334
-norm,,Leyma Coruña,character,,,leyma coruna,,c2040e5f2334
-norm,,León,character,,,leon,,c2040e5f2334
-norm,,Linköping HC,character,,,linkoping hc,,c2040e5f2334
-norm,,Luis Ángel Firpo,character,,,luis angel firpo,,c2040e5f2334
-norm,,Luleå Hockey,character,,,lulea hockey,,c2040e5f2334
-norm,,Löwen Frankfurt,character,,,lowen frankfurt,,c2040e5f2334
-norm,,MTV Wolfenbüttel,character,,,mtv wolfenbuttel,,c2040e5f2334
-norm,,Macará,character,,,macara,,c2040e5f2334
-norm,,Malmö FF,character,,,malmo ff,,c2040e5f2334
-norm,,Malmö Redhawks,character,,,malmo redhawks,,c2040e5f2334
-norm,,Mirandés,character,,,mirandes,,c2040e5f2334
-norm,,Mjällby AIF,character,,,mjallby aif,,c2040e5f2334
-norm,,Montréal Victoire,character,,,montreal victoire,,c2040e5f2334
-norm,,Málaga,character,,,malaga,,c2040e5f2334
-norm,,NADUNET REFITEL BÀSQUET LLÍRIA,character,,,nadunet refitel basquet lliria,,c2040e5f2334
-norm,,Nacional Asunción,character,,,nacional asuncion,,c2040e5f2334
-norm,,Nacional Potosí,character,,,nacional potosi,,c2040e5f2334
-norm,,Neptūnas,character,,,neptunas,,c2040e5f2334
-norm,,Nevėžis-Paskolų klubas,character,,,nevezis-paskolu klubas,,c2040e5f2334
-norm,,Nova Iguaçu,character,,,nova iguacu,,c2040e5f2334
-norm,,Nyköpings HK,character,,,nykopings hk,,c2040e5f2334
-norm,,Náutico,character,,,nautico,,c2040e5f2334
-norm,,Nürnberg Ice Tigers,character,,,nurnberg ice tigers,,c2040e5f2334
-norm,,Operário PR,character,,,operario pr,,c2040e5f2334
-norm,,Orléans,character,,,orleans,,c2040e5f2334
-norm,,PALMER ALMA MEDITERRÀNEA PALMA,character,,,palmer alma mediterranea palma,,c2040e5f2334
-norm,,PARTIZÁN DE FUENLABRADA,character,,,partizan de fuenlabrada,,c2040e5f2334
-norm,,Paços de Ferreira,character,,,pacos de ferreira,,c2040e5f2334
-norm,,Peñarol,character,,,penarol,,c2040e5f2334
-norm,,Preußen Münster,character,,,preussen munster,,c2040e5f2334
-norm,,Pérez Zeledón,character,,,perez zeledon,,c2040e5f2334
-norm,,Querétaro,character,,,queretaro,,c2040e5f2334
-norm,,Québec Remparts,character,,,quebec remparts,,c2040e5f2334
-norm,,"Québec, Remparts",character,,,"quebec, remparts",,c2040e5f2334
-norm,,RAAL La Louvière,character,,,raal la louviere,,c2040e5f2334
-norm,,RECAMBIOS GAUDÍ CB MOLLET,character,,,recambios gaudi cb mollet,,c2040e5f2334
-norm,,Racing (Córdoba),character,,,racing (cordoba),,c2040e5f2334
-norm,,Raków Czestochowa,character,,,rakow czestochowa,,c2040e5f2334
-norm,,Real España,character,,,real espana,,c2040e5f2334
-norm,,Real Potosí,character,,,real potosi,,c2040e5f2334
-norm,,"Rimouski, Océanic",character,,,"rimouski, oceanic",,c2040e5f2334
-norm,,Rogaška,character,,,rogaska,,c2040e5f2334
-norm,,Rubio Ñú,character,,,rubio nu,,c2040e5f2334
-norm,,Rytíři Kladno,character,,,rytiri kladno,,c2040e5f2334
-norm,,RÍO BREOGÁN,character,,,rio breogan,,c2040e5f2334
-norm,,Río Breogán,character,,,rio breogan,,c2040e5f2334
-norm,,Rögle BK,character,,,rogle bk,,c2040e5f2334
-norm,,Rødovre Mighty Bulls,character,,,rodovre mighty bulls,,c2040e5f2334
-norm,,SAN JOSÉ ST,character,,,san jose st,,c2040e5f2334
-norm,,SAN JOSÉ STATE,character,,,san jose state,,c2040e5f2334
-norm,,SAN JOSÉ STATE SPARTANS,character,,,san jose state spartans,,c2040e5f2334
-norm,,SANDÁ ELECTROCLIMA C.B. L´HOSPITALET,character,,,sanda electroclima c.b. l hospitalet,,c2040e5f2334
-norm,,SILBÖ SAN PABLO BURGOS,character,,,silbo san pablo burgos,,c2040e5f2334
-norm,,SOL GIRONÈS BISBAL BÀSQUET,character,,,sol girones bisbal basquet,,c2040e5f2334
-norm,,Saarbrücken,character,,,saarbrucken,,c2040e5f2334
-norm,,Saint-Étienne,character,,,saint-etienne,,c2040e5f2334
-norm,,San José St,character,,,san jose st,,c2040e5f2334
-norm,,San José State,character,,,san jose state,,c2040e5f2334
-norm,,San José State Spartans,character,,,san jose state spartans,,c2040e5f2334
-norm,,San Martín (Burzaco),character,,,san martin (burzaco),,c2040e5f2334
-norm,,San Martín (San Juan),character,,,san martin (san juan),,c2040e5f2334
-norm,,San Martín (Tucumán),character,,,san martin (tucuman),,c2040e5f2334
-norm,,Sarmiento (Junín),character,,,sarmiento (junin),,c2040e5f2334
-norm,,"Sherbrooke, Phœnix",character,,,"sherbrooke, phoenix",,c2040e5f2334
-norm,,Skellefteå AIK,character,,,skelleftea aik,,c2040e5f2334
-norm,,SpVgg Greuther Fürth,character,,,spvgg greuther furth,,c2040e5f2334
-norm,,Sporting Gijón,character,,,sporting gijon,,c2040e5f2334
-norm,,Sporting San José,character,,,sporting san jose,,c2040e5f2334
-norm,,Sportivo Luqueño,character,,,sportivo luqueno,,c2040e5f2334
-norm,,"St-Jérôme, Alouettes",character,,,"st-jerome, alouettes",,c2040e5f2334
-norm,,St. Pölten,character,,,st. polten,,c2040e5f2334
-norm,,SÚPER AGROPAL PALENCIA,character,,,super agropal palencia,,c2040e5f2334
-norm,,São Bernardo,character,,,sao bernardo,,c2040e5f2334
-norm,,São José-RS,character,,,sao jose-rs,,c2040e5f2334
-norm,,São Luiz-RS,character,,,sao luiz-rs,,c2040e5f2334
-norm,,São Paulo,character,,,sao paulo,,c2040e5f2334
-norm,,Södertälje SK,character,,,sodertalje sk,,c2040e5f2334
-norm,,Sønderjyske Fodbold,character,,,sonderjyske fodbold,,c2040e5f2334
-norm,,Sønderjyske Ishockey,character,,,sonderjyske ishockey,,c2040e5f2334
-norm,,TAU CASTELLÓ,character,,,tau castello,,c2040e5f2334
-norm,,TORRONS VICENS - C.B. L´HOSPITALET,character,,,torrons vicens - c.b. l hospitalet,,c2040e5f2334
-norm,,TSK Würzburg,character,,,tsk wurzburg,,c2040e5f2334
-norm,,TV TATAMI Rhöndorf,character,,,tv tatami rhondorf,,c2040e5f2334
-norm,,Talleres (Córdoba),character,,,talleres (cordoba),,c2040e5f2334
-norm,,Tauragė,character,,,taurage,,c2040e5f2334
-norm,,Team FOG Næstved,character,,,team fog naestved,,c2040e5f2334
-norm,,Tepatitlán FC,character,,,tepatitlan fc,,c2040e5f2334
-norm,,Thermana Laško,character,,,thermana lasko,,c2040e5f2334
-norm,,Tigers Tübingen,character,,,tigers tubingen,,c2040e5f2334
-norm,,Timrå IK,character,,,timra ik,,c2040e5f2334
-norm,,Tristán Suárez,character,,,tristan suarez,,c2040e5f2334
-norm,,Trois-Rivières Lions,character,,,trois-rivieres lions,,c2040e5f2334
-norm,,Técnico Universitario,character,,,tecnico universitario,,c2040e5f2334
-norm,,Türkiye,character,,,turkiye,,c2040e5f2334
-norm,,Türkiye U21,character,,,turkiye u21,,c2040e5f2334
-norm,,UD Logroñés,character,,,ud logrones,,c2040e5f2334
-norm,,Uberlândia,character,,,uberlandia,,c2040e5f2334
-norm,,Universidad Católica,character,,,universidad catolica,,c2040e5f2334
-norm,,Universidad Católica (Quito),character,,,universidad catolica (quito),,c2040e5f2334
-norm,,Universidad de Concepción,character,,,universidad de concepcion,,c2040e5f2334
-norm,,Unión (Santa Fe),character,,,union (santa fe),,c2040e5f2334
-norm,,Unión Española,character,,,union espanola,,c2040e5f2334
-norm,,Unión La Calera,character,,,union la calera,,c2040e5f2334
-norm,,Unión Magdalena,character,,,union magdalena,,c2040e5f2334
-norm,,Unión San Felipe,character,,,union san felipe,,c2040e5f2334
-norm,,"Verdun, Collège Français",character,,,"verdun, college francais",,c2040e5f2334
-norm,,Villa Dálmine,character,,,villa dalmine,,c2040e5f2334
-norm,,Vitória,character,,,vitoria,,c2040e5f2334
-norm,,Vitória de Guimaraes,character,,,vitoria de guimaraes,,c2040e5f2334
-norm,,Väsby Hockey,character,,,vasby hockey,,c2040e5f2334
-norm,,Väsby IK HK,character,,,vasby ik hk,,c2040e5f2334
-norm,,Västerviks IK,character,,,vasterviks ik,,c2040e5f2334
-norm,,Västerås IK,character,,,vasteras ik,,c2040e5f2334
-norm,,Västerås SK,character,,,vasteras sk,,c2040e5f2334
-norm,,Växjö Lakers,character,,,vaxjo lakers,,c2040e5f2334
-norm,,Vålerenga,character,,,valerenga,,c2040e5f2334
-norm,,Værløse Blue Hawks,character,,,vaerlose blue hawks,,c2040e5f2334
-norm,,Vélez Sarsfield,character,,,velez sarsfield,,c2040e5f2334
-norm,,Víkingur,character,,,vikingur,,c2040e5f2334
-norm,,Würzburger Kickers,character,,,wurzburger kickers,,c2040e5f2334
-norm,,Xelajú MC,character,,,xelaju mc,,c2040e5f2334
-norm,,sellbytel Baskets Nürnberg,character,,,sellbytel baskets nurnberg,,c2040e5f2334
-norm,,shl:ÖRE,character,,,shl:ore,,c2040e5f2334
-norm,,Águila,character,,,aguila,,c2040e5f2334
-norm,,Águilas Doradas,character,,,aguilas doradas,,c2040e5f2334
-norm,,Ässät,character,,,assat,,c2040e5f2334
-norm,,Çorum FK,character,,,corum fk,,c2040e5f2334
-norm,,Ñublense,character,,,nublense,,c2040e5f2334
-norm,,ÖRE,character,,,ore,,c2040e5f2334
-norm,,Örebro Hockey,character,,,orebro hockey,,c2040e5f2334
-norm,,Örebro IK,character,,,orebro ik,,c2040e5f2334
-norm,,Örgryte IS,character,,,orgryte is,,c2040e5f2334
-norm,,Östers IF,character,,,osters if,,c2040e5f2334
-norm,,Östersund IK,character,,,ostersund ik,,c2040e5f2334
-norm,,Östersunds FK,character,,,ostersunds fk,,c2040e5f2334
-norm,,Šentjur,character,,,sentjur,,c2040e5f2334
-norm,,Šiauliai,character,,,siauliai,,c2040e5f2334
-norm,,Žalgiris,character,,,zalgiris,,c2040e5f2334
-norm,,アイシン,character,,,アイシン,,c2040e5f2334
-norm,,アイシン ウィングス,character,,,アイシン ウィンクス,,c2040e5f2334
-norm,,シャンソン化粧品 シャンソンVマジック,character,,,シャンソン化粧品 シャンソンvマシック,,c2040e5f2334
-norm,,デンソー アイリス,character,,,テンソー アイリス,,c2040e5f2334
-norm,,トヨタ紡織 サンシャインラビッツ,character,,,トヨタ紡織 サンシャインラヒッツ,,c2040e5f2334
-norm,,トヨタ自動車 アンテロープス,character,,,トヨタ自動車 アンテローフス,,c2040e5f2334
-norm,,プレステージインターナショナル アランマーレ,character,,,フレステーシインターナショナル アランマーレ,,c2040e5f2334
-norm,,三河,character,,,三河,,c2040e5f2334
-norm,,三菱電機 コアラーズ,character,,,三菱電機 コアラース,,c2040e5f2334
-norm,,三遠,character,,,三遠,,c2040e5f2334
-norm,,三重,character,,,三重,,c2040e5f2334
-norm,,上海久事,character,,,上海久事,,c2040e5f2334
-norm,,京都,character,,,京都,,c2040e5f2334
-norm,,仙台,character,,,仙台,,c2040e5f2334
-norm,,佐賀,character,,,佐賀,,c2040e5f2334
-norm,,信州,character,,,信州,,c2040e5f2334
-norm,,八王子,character,,,八王子,,c2040e5f2334
-norm,,勇士,character,,,勇士,,c2040e5f2334
-norm,,北京控股,character,,,北京控股,,c2040e5f2334
-norm,,北京首钢,character,,,北京首钢,,c2040e5f2334
-norm,,北海道,character,,,北海道,,c2040e5f2334
-norm,,千葉J,character,,,千葉j,,c2040e5f2334
-norm,,南京同曦宙光,character,,,南京同曦宙光,,c2040e5f2334
-norm,,名古屋D,character,,,名古屋d,,c2040e5f2334
-norm,,品川,character,,,品川,,c2040e5f2334
-norm,,四川锦城,character,,,四川锦城,,c2040e5f2334
-norm,,國王,character,,,國王,,c2040e5f2334
-norm,,埼玉,character,,,埼玉,,c2040e5f2334
-norm,,夢想家,character,,,夢想家,,c2040e5f2334
-norm,,大阪,character,,,大阪,,c2040e5f2334
-norm,,天津先行者,character,,,天津先行者,,c2040e5f2334
-norm,,奈良,character,,,奈良,,c2040e5f2334
-norm,,宁波町渥,character,,,宁波町渥,,c2040e5f2334
-norm,,宇都宮,character,,,宇都宮,,c2040e5f2334
-norm,,富士通 レッドウェーブ,character,,,富士通 レットウェーフ,,c2040e5f2334
-norm,,富山,character,,,富山,,c2040e5f2334
-norm,,山东高速,character,,,山东高速,,c2040e5f2334
-norm,,山口,character,,,山口,,c2040e5f2334
-norm,,山形,character,,,山形,,c2040e5f2334
-norm,,山梨クィーンビーズ,character,,,山梨クィーンヒース,,c2040e5f2334
-norm,,山西汾酒,character,,,山西汾酒,,c2040e5f2334
-norm,,岐阜,character,,,岐阜,,c2040e5f2334
-norm,,岡山,character,,,岡山,,c2040e5f2334
-norm,,岩手,character,,,岩手,,c2040e5f2334
-norm,,島根,character,,,島根,,c2040e5f2334
-norm,,川崎,character,,,川崎,,c2040e5f2334
-norm,,广东东阳光,character,,,广东东阳光,,c2040e5f2334
-norm,,广州智都集团,character,,,广州智都集团,,c2040e5f2334
-norm,,広島,character,,,広島,,c2040e5f2334
-norm,,広島イーグレッツ,character,,,広島イークレッツ,,c2040e5f2334
-norm,,徳島,character,,,徳島,,c2040e5f2334
-norm,,愛媛,character,,,愛媛,,c2040e5f2334
-norm,,攻城獅,character,,,攻城獅,,c2040e5f2334
-norm,,新北中信特攻,character,,,新北中信特攻,,c2040e5f2334
-norm,,新北國王,character,,,新北國王,,c2040e5f2334
-norm,,新潟,character,,,新潟,,c2040e5f2334
-norm,,新潟アルビレックスBBラビッツ,character,,,新潟アルヒレックスbbラヒッツ,,c2040e5f2334
-norm,,新疆广汇能源,character,,,新疆广汇能源,,c2040e5f2334
-norm,,新竹御嵿攻城獅,character,,,新竹御嵿攻城獅,,c2040e5f2334
-norm,,方舟,character,,,方舟,,c2040e5f2334
-norm,,日立ハイテク クーガーズ,character,,,日立ハイテク クーカース,,c2040e5f2334
-norm,,東京SR,character,,,東京sr,,c2040e5f2334
-norm,,東京U,character,,,東京u,,c2040e5f2334
-norm,,東京Z,character,,,東京z,,c2040e5f2334
-norm,,東京海上日動,character,,,東京海上日動,,c2040e5f2334
-norm,,東京羽田ヴィッキーズ,character,,,東京羽田ウィッキース,,c2040e5f2334
-norm,,桃園台啤永豐雲豹,character,,,桃園台啤永豐雲豹,,c2040e5f2334
-norm,,横浜BC,character,,,横浜bc,,c2040e5f2334
-norm,,横浜EX,character,,,横浜ex,,c2040e5f2334
-norm,,江苏肯帝亚,character,,,江苏肯帝亚,,c2040e5f2334
-norm,,浙江浙商证券,character,,,浙江浙商证券,,c2040e5f2334
-norm,,浙江稠州金租,character,,,浙江稠州金租,,c2040e5f2334
-norm,,深圳马可波罗,character,,,深圳马可波罗,,c2040e5f2334
-norm,,湘南,character,,,湘南,,c2040e5f2334
-norm,,滋賀,character,,,滋賀,,c2040e5f2334
-norm,,熊本,character,,,熊本,,c2040e5f2334
-norm,,獵鷹,character,,,獵鷹,,c2040e5f2334
-norm,,琉球,character,,,琉球,,c2040e5f2334
-norm,,神戸,character,,,神戸,,c2040e5f2334
-norm,,福井,character,,,福井,,c2040e5f2334
-norm,,福岡,character,,,福岡,,c2040e5f2334
-norm,,福島,character,,,福島,,c2040e5f2334
-norm,,福建晋江文旅,character,,,福建晋江文旅,,c2040e5f2334
-norm,,福爾摩沙夢想家,character,,,福爾摩沙夢想家,,c2040e5f2334
-norm,,秋田,character,,,秋田,,c2040e5f2334
-norm,,立川,character,,,立川,,c2040e5f2334
-norm,,群馬,character,,,群馬,,c2040e5f2334
-norm,,臺北台新戰神,character,,,臺北台新戰神,,c2040e5f2334
-norm,,茨城,character,,,茨城,,c2040e5f2334
-norm,,豊田合成,character,,,豊田合成,,c2040e5f2334
-norm,,越谷,character,,,越谷,,c2040e5f2334
-norm,,辽宁本钢,character,,,辽宁本钢,,c2040e5f2334
-norm,,金沢,character,,,金沢,,c2040e5f2334
-norm,,鋼鐵人,character,,,鋼鐵人,,c2040e5f2334
-norm,,長崎,character,,,長崎,,c2040e5f2334
-norm,,长白山恩都里,character,,,长白山恩都里,,c2040e5f2334
-norm,,青岛崂山啤酒,character,,,青岛崂山啤酒,,c2040e5f2334
-norm,,青森,character,,,青森,,c2040e5f2334
-norm,,静岡,character,,,静岡,,c2040e5f2334
-norm,,領航猿,character,,,領航猿,,c2040e5f2334
-norm,,香川,character,,,香川,,c2040e5f2334
-norm,,高雄全家海神,character,,,高雄全家海神,,c2040e5f2334
-norm,,鹿児島,character,,,鹿児島,,c2040e5f2334
-norm,,K¨ª¯²³´µ¸¹ºÀÁÂÃÄÅÇÈÉÊge,character,,,k a 23 μ 1oaaaaaaceeege,,c2040e5f2334
-norm,,KËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáge,character,,,keiiiidnoooooouuuuyaage,,c2040e5f2334
-norm,,Kâãäåçèéêëìíîïðñòóôõöge,character,,,kaaaaceeeeiiiidnoooooge,,c2040e5f2334
-norm,,KøùúûüýÿĀāĂăĄąĆćĈĉĊċČge,character,,,kouuuuyyaaaaaacccccccge,,c2040e5f2334
-norm,,KčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠge,character,,,kcddddeeeeeeeeeegggggge,,c2040e5f2334
-norm,,KġĢģĤĥĦĨĩĪīĬĭĮįİıĴĵĶķge,character,,,kggghhħiiiiiiiiiijjkkge,,c2040e5f2334
-norm,,KĹĺĻļĽľŁłŃńŅņŇňŊŌōŎŏŐge,character,,,kllllllllnnnnnnŋoooooge,,c2040e5f2334
-norm,,KőŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦge,character,,,korrrrrrssssssssttttŧge,,c2040e5f2334
-norm,,KŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻge,character,,,kuuuuuuuuuuuuwwyyyzzzge,,c2040e5f2334
-norm,,KżŽžſƁƂƄƆƇƉƊƋƎƏƐƑƓƔƖƗge,character,,,kzzzsɓƃƅɔƈɖɗƌǝəɛƒɠɣɩɨge,,c2040e5f2334
-norm,,KƘƜƝƟƠơƢƤƦƧƩƬƮƯưƱƲƳƵƷge,character,,,kƙɯɲɵooƣƥʀƨʃƭʈuuʊʋƴƶʒge,,c2040e5f2334
-norm,,KƸƼǍǎǏǐǑǒǓǔǕǖǗǘǙǚǛǜǞǟge,character,,,kƹƽaaiioouuuuuuuuuuaage,,c2040e5f2334
-norm,,KǠǡǤǦǧǨǩǪǫǬǭǮǯǰǴǵǶǷǸǹge,character,,,kaaǥggkkooooʒʒjggƕƿnnge,,c2040e5f2334
-norm,,KǺǻǾǿȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏge,character,,,kaaooaaaaeeeeiiiiooooge,,c2040e5f2334
-norm,,KȐȑȒȓȔȕȖȗȘșȚțȜȞȟȠȢȤȦȧge,character,,,krrrruuuussttȝhhƞȣȥaage,,c2040e5f2334
-norm,,KȨȩȪȫȬȭȮȯȰȱȲȳȺȻȽȾɁɃɄɅge,character,,,keeooooooooyyⱥȼƚⱦɂƀʉʌge,,c2040e5f2334
-norm,,KɆɈɊɌɎᴬᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴽge,character,,,kɇɉɋɍɏabdeǝghijklmnoȣge,,c2040e5f2334
-norm,,Kᴾᴿᵀᵁᵂᵃᵄᵅᵆᵇᵈᵉᵊᵋᵌᵍᵏᵐᵑᵒge,character,,,kprtuwaɐɑᴂbdeəɛɜgkmŋoge,,c2040e5f2334
-norm,,Kᵓᵔᵕᵖᵗᵘᵙᵚᵛᵜᵝᵞᵟᵠᵡᵢᵣᵤᵥᵦge,character,,,kɔᴖᴗptuᴝɯvᴥβγδφχiruvβge,,c2040e5f2334
-norm,,Kᵧᵨᵩᵪᵸᶛᶜᶝᶞᶟᶠᶡᶢᶣᶤᶥᶦᶧᶨᶩge,character,,,kγρφχнɒcɕdɜfɟɡɥɨɩɪᵻʝɭge,,c2040e5f2334
-norm,,Kᶪᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶵᶶᶷᶸᶹᶺᶻᶼᶽge,character,,,kᶅʟɱɰɲɳɴɵɸʂʃƫʉʊᴜʋʌzʐʑge,,c2040e5f2334
-norm,,KᶾᶿḀḁḂḃḄḅḆḇḈḉḊḋḌḍḎḏḐḑge,character,,,kʒθaabbbbbbccddddddddge,,c2040e5f2334
-norm,,KḒḓḔḕḖḗḘḙḚḛḜḝḞḟḠḡḢḣḤḥge,character,,,kddeeeeeeeeeeffgghhhhge,,c2040e5f2334
-norm,,KḦḧḨḩḪḫḬḭḮḯḰḱḲḳḴḵḶḷḸḹge,character,,,khhhhhhiiiikkkkkkllllge,,c2040e5f2334
-norm,,KḺḻḼḽḾḿṀṁṂṃṄṅṆṇṈṉṊṋṌṍge,character,,,kllllmmmmmmnnnnnnnnooge,,c2040e5f2334
-norm,,KṎṏṐṑṒṓṔṕṖṗṘṙṚṛṜṝṞṟṠṡge,character,,,koooooopppprrrrrrrrssge,,c2040e5f2334
-norm,,KṢṣṤṥṦṧṨṩṪṫṬṭṮṯṰṱṲṳṴṵge,character,,,kssssssssttttttttuuuuge,,c2040e5f2334
-norm,,KṶṷṸṹṺṻṼṽṾṿẀẁẂẃẄẅẆẇẈẉge,character,,,kuuuuuuvvvvwwwwwwwwwwge,,c2040e5f2334
-norm,,KẊẋẌẍẎẏẐẑẒẓẔẕẖẗẘẙẛẠạẢge,character,,,kxxxxyyzzzzzzhtwysaaage,,c2040e5f2334
-norm,,KảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶge,character,,,kaaaaaaaaaaaaaaaaaaaage,,c2040e5f2334
-norm,,KặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊge,character,,,kaeeeeeeeeeeeeeeeeiiige,,c2040e5f2334
-norm,,KịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞge,character,,,kioooooooooooooooooooge,,c2040e5f2334
-norm,,KởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲge,character,,,kooooouuuuuuuuuuuuuuyge,,c2040e5f2334
-norm,,KỳỴỵỶỷỸỹỺỼỾℂℇℊℋℌℍℎℏℐℑge,character,,,kyyyyyyyỻỽỿcɛghhhhħiige,,c2040e5f2334
-norm,,KℒℓℕℙℚℛℜℝℤΩℨKÅℬℭℯℰℱℲℳge,character,,,kllnpqrrrzωzkabceefⅎmge,,c2040e5f2334
-norm,,Kℴℵℶℷℸℹℼℽℾℿ⅀ⅅⅆⅇⅈⅉがぎぐげge,character,,,koאבגדiπγγπ∑ddeijかきくけge,,c2040e5f2334
-norm,,Kござじずぜぞだぢづでどばぱびぴぶぷべぺぼge,character,,,kこさしすせそたちつてとははひひふふへへほge,,c2040e5f2334
-norm,,Kぽゔ゛゜ゞガギグゲゴザジズゼゾダヂヅデドge,character,,,kほう  ゝカキクケコサシスセソタチツテトge,,c2040e5f2334
-norm,,KバパビピブプベペボポヴヷヸヹヺヾꜢꜤꜦꜨge,character,,,kハハヒヒフフヘヘホホウワヰヱヲヽꜣꜥꜧꜩge,,c2040e5f2334
-norm,,KꜪꜬꜮꜲꜴꜶꜸꜺꜼꜾꝀꝂꝄꝆꝈꝊꝌꝎꝐꝒge,character,,,kꜫꜭꜯꜳꜵꜷꜹꜻꜽꜿꝁꝃꝅꝇꝉꝋꝍꝏꝑꝓge,,c2040e5f2334
-norm,,KꝔꝖꝘꝚꝜꝞꝠꝢꝤꝦꝨꝪꝬꝮꝰꝹꝻꝽꝾꞀge,character,,,kꝕꝗꝙꝛꝝꝟꝡꝣꝥꝧꝩꝫꝭꝯꝯꝺꝼᵹꝿꞁge,,c2040e5f2334
-norm,,KꞂꞄꞆꞋꞍꞐꞒꞖꞘꞚꞜꞞꞠꞢꞤꞦꞨꞪꞫꞬge,character,,,kꞃꞅꞇꞌɥꞑꞓꞗꞙꞛꞝꞟꞡꞣꞥꞧꞩɦɜɡge,,c2040e5f2334
-norm,,KꞭꞮꞰꞱꞲꞳꞴꞶꞸꞺꞼꞾꟀꟂꟄꟅꟆꟇꟉꟐge,character,,,kɬɪʞʇʝꭓꞵꞷꞹꞻꞽꞿꟁꟃꞔʂᶎꟈꟊꟑge,,c2040e5f2334
-norm,,KꟖꟘꟲꟳꟴꟵꟸ︳︴︵︶︷︸︹︺︻︼︽︾︿ge,character,,,kꟗꟙcfqꟶħ__(){}〔〕【】《》〈ge,,c2040e5f2334
-norm,,K﹀﹁﹂﹃﹄﹇﹈﹉﹊﹋﹌﹍﹎﹏﹐﹑﹒﹔﹕﹖ge,character,,,"k〉「」『』[]    ___,、.;:?ge",,c2040e5f2334
-norm,,K﹗﹙﹚﹛﹜﹝﹞﹟﹠﹡﹢﹤﹥﹦﹨﹩﹪﹫！＂ge,character,,,"k!(){}〔〕#&*+<>=\$%@!""ge",,c2040e5f2334
-norm,,K＃＄％＆＇（）＊＋，．／０１２３４５６７ge,character,,,"k#$%&'()*+,./01234567ge",,c2040e5f2334
-norm,,K８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫge,character,,,k89:;<=>?@abcdefghijkge,,c2040e5f2334
-norm,,KＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿ge,character,,,klmnopqrstuvwxyz[\]^_ge,,c2040e5f2334
-norm,,K｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓge,character,,,k`abcdefghijklmnopqrsge,,c2040e5f2334
-norm,,Kｔｕｖｗｘｙｚ｛｜｝～｡｢｣､･ｦｧｨｩge,character,,,ktuvwxyz{|}~。「」、・ヲァィゥge,,c2040e5f2334
-norm,,Kｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽge,character,,,kェォャュョッーアイウエオカキクケコサシスge,,c2040e5f2334
-norm,,Kｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑge,character,,,kセソタチツテトナニヌネノハヒフヘホマミムge,,c2040e5f2334
-norm,,Kﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ¼½¾ÆÞßæþge,character,,,kメモヤユヨラリルレロワン1⁄41⁄23⁄4aethssaethge,,c2040e5f2334
-norm,,KĲĳĿŀŉŒœǄǅǆǇǈǉǊǋǌǢǣǱǲge,character,,,kijijl·l·ʼnoeoedzdzdzljljljnjnjnjaeaedzdzge,,c2040e5f2334
-norm,,KǳǼǽᴭẚẞ℀℁℃℅℆℉№℠℡™℻ゟヿꟹge,character,,,kdzaeaeaeaʾssa/ca/s°cc/oc/u°fnosmteltmfaxよりコトoege,,c2040e5f2334
-norm,,Kﬀﬁﬂﬃﬄﬅﬆ︰︱︲﹘﹣－ge,character,,,kfffiflffifflstst..-----ge,,c2040e5f2334
-norm,,Montré᷄al,character,,,montreal,,c2040e5f2334
-norm,,Ko⃗ge︠,character,,,koge,,c2040e5f2334
-norm,,Malmo𝅧҃,character,,,malmo,,c2040e5f2334
-norm,,Koﾞge,character,,,koge,,c2040e5f2334
+resolve,mlb,MIA,character,,auto,28,ok,f49a40aaaac6
+resolve,nba,NYK,character,,auto,18,ok,f49a40aaaac6
+resolve,mlb,ANA,character,,bref,3,ok,f49a40aaaac6
+resolve,mlb,SLB,character,,auto,1,ok,f49a40aaaac6
+resolve,nfl,dal,character,,bref,6,ok,f49a40aaaac6
+resolve,mlb,PHI,character,,bref,22,ok,f49a40aaaac6
+resolve,mlb,ATL,character,,auto,15,ok,f49a40aaaac6
+resolve,nba,DNN,character,,auto,7,ok,f49a40aaaac6
+resolve,nba,OKC,character,,bref,25,ok,f49a40aaaac6
+resolve,mlb,HOU,character,,auto,18,ok,f49a40aaaac6
+resolve,cfb,646,character,,cbs,2309,ok,f49a40aaaac6
+resolve,cfb,466,character,,cbs,2026,ok,f49a40aaaac6
+resolve,cfb,747,character,,cbs,2459,ok,f49a40aaaac6
+resolve,cfb,571,character,,cbs,331,ok,f49a40aaaac6
+resolve,cfb,488,character,,cbs,2065,ok,f49a40aaaac6
+resolve,cfb,670,character,,cbs,311,ok,f49a40aaaac6
+resolve,cfb,891,character,,cbs,154,ok,f49a40aaaac6
+resolve,nhl,384,character,,cbs,10,ok,f49a40aaaac6
+resolve,cfb,648,character,,cbs,2310,ok,f49a40aaaac6
+resolve,cfb,809,character,,cbs,2569,ok,f49a40aaaac6
+resolve,cfb,Elizabeth City State,character,,cfbd,2207,ok,f49a40aaaac6
+resolve,cfb,South Florida,character,,auto,58,ok,f49a40aaaac6
+resolve,cfb,Delaware State,character,,cfbd,2169,ok,f49a40aaaac6
+resolve,cfb,Willamette,character,,auto,2930,ok,f49a40aaaac6
+resolve,cfb,Nevada,character,,auto,2440,ok,f49a40aaaac6
+resolve,cfb,Savannah State,character,,cfbd,2542,ok,f49a40aaaac6
+resolve,cfb,Randolph Macon,character,,auto,2516,ok,f49a40aaaac6
+resolve,cfb,Southwestern U,character,,auto,2588,ok,f49a40aaaac6
+resolve,cfb,Worcester State,character,,auto,402,ok,f49a40aaaac6
+resolve,cfb,UT Martin,character,,cfbd,2630,ok,f49a40aaaac6
+resolve,cricket,335970,character,,cricinfo,335970,ok,f49a40aaaac6
+resolve,cricket,30,character,,auto,30,ok,f49a40aaaac6
+resolve,cricket,975,character,,auto,975,ok,f49a40aaaac6
+resolve,cricket,15,character,,auto,15,ok,f49a40aaaac6
+resolve,cricket,1346027,character,,cricinfo,1346027,ok,f49a40aaaac6
+resolve,cricket,509668,character,,auto,509668,ok,f49a40aaaac6
+resolve,cricket,335974,character,,auto,335974,ok,f49a40aaaac6
+resolve,cricket,1346030,character,,auto,1346030,ok,f49a40aaaac6
+resolve,cricket,1060323,character,,auto,1060323,ok,f49a40aaaac6
+resolve,cricket,335975,character,,cricinfo,335975,ok,f49a40aaaac6
+resolve,ncaa_baseball,59,character,,auto,59,ok,f49a40aaaac6
+resolve,cfb,331,character,,auto,331,ok,f49a40aaaac6
+resolve,ncaa_softball,549,character,,espn,549,ok,f49a40aaaac6
+resolve,mbb,2181,character,,auto,2181,ok,f49a40aaaac6
+resolve,cfb,112,character,,espn,112,ok,f49a40aaaac6
+resolve,ncaa_baseball,357,character,,auto,357,ok,f49a40aaaac6
+resolve,cfb,249,character,,espn,249,ok,f49a40aaaac6
+resolve,mbb,179,character,,auto,179,ok,f49a40aaaac6
+resolve,ncaa_fieldhockey,225,character,,espn,225,ok,f49a40aaaac6
+resolve,cfb,2194,character,,auto,2194,ok,f49a40aaaac6
+resolve,cfb,UOO,character,,auto,354,ok,f49a40aaaac6
+resolve,wbb,SJU,character,,espn_abbr,2599,ok,f49a40aaaac6
+resolve,cfb,IDST,character,,auto,304,ok,f49a40aaaac6
+resolve,cfb,CSU,character,,espn_abbr,36,ok,f49a40aaaac6
+resolve,ncaa_wlacrosse,CLT,character,,espn_abbr,2429,ok,f49a40aaaac6
+resolve,fiba,BRA,character,,auto,15095,ok,f49a40aaaac6
+resolve,ncaa_softball,WVU,character,,auto,548,ok,f49a40aaaac6
+resolve,ncaa_softball,UNH,character,,espn_abbr,751,ok,f49a40aaaac6
+resolve,ncaa_baseball,STBK,character,,auto,196,ok,f49a40aaaac6
+resolve,ncaa_softball,BHN,character,,auto,864,ok,f49a40aaaac6
+resolve,mlb,CHC,character,,auto,16,ok,f49a40aaaac6
+resolve,mlb,MIL,character,,fangraphs,8,ok,f49a40aaaac6
+resolve,mlb,ATH,character,,fangraphs,11,ok,f49a40aaaac6
+resolve,mlb,ARI,character,,auto,29,ok,f49a40aaaac6
+resolve,mlb,PIT,character,,fangraphs,23,ok,f49a40aaaac6
+resolve,mlb,MIA,character,,auto,28,ok,f49a40aaaac6
+resolve,mlb,TBR,character,,auto,30,ok,f49a40aaaac6
+resolve,mlb,CLE,character,,fangraphs,5,ok,f49a40aaaac6
+resolve,mlb,LAD,character,,auto,19,ok,f49a40aaaac6
+resolve,mlb,CIN,character,,auto,17,ok,f49a40aaaac6
+resolve,cfb,45,character,,fox,249,ok,f49a40aaaac6
+resolve,cfb,239,character,,fox,2839,ok,f49a40aaaac6
+resolve,cfb,179,character,,fox,2450,ok,f49a40aaaac6
+resolve,mlb,13,character,,fox,12,ok,f49a40aaaac6
+resolve,cfb,421,character,,fox,2226,ok,f49a40aaaac6
+resolve,mbb,38,character,,fox,2535,ok,f49a40aaaac6
+resolve,mbb,84,character,,fox,356,ok,f49a40aaaac6
+resolve,cfb,50,character,,fox,248,ok,f49a40aaaac6
+resolve,cfb,255,character,,fox,2453,ok,f49a40aaaac6
+resolve,cfb,225,character,,fox,2617,ok,f49a40aaaac6
+resolve,sjhl,15,character,,auto,15,ok,f49a40aaaac6
+resolve,gojhl,16,character,,auto,16,ok,f49a40aaaac6
+resolve,gojhl,8,character,,hockeytech,8,ok,f49a40aaaac6
+resolve,cchl,2,character,,auto,2,ok,f49a40aaaac6
+resolve,sphl,13,character,,auto,13,ok,f49a40aaaac6
+resolve,echl,61,character,,auto,61,ok,f49a40aaaac6
+resolve,ushl,9,character,,auto,9,ok,f49a40aaaac6
+resolve,mhl,2,character,,auto,2,ok,f49a40aaaac6
+resolve,echl,7,character,,auto,7,ok,f49a40aaaac6
+resolve,sjhl,13,character,,hockeytech,13,ok,f49a40aaaac6
+resolve,mbb,North Carolina,character,,auto,153,ok,f49a40aaaac6
+resolve,mbb,Nevada,character,,kenpom,2440,ok,f49a40aaaac6
+resolve,mbb,Longwood,character,,auto,2344,ok,f49a40aaaac6
+resolve,mbb,Gardner Webb,character,,kenpom,2241,ok,f49a40aaaac6
+resolve,mbb,Alabama St.,character,,auto,2011,ok,f49a40aaaac6
+resolve,mbb,St. Thomas,character,,auto,2900,ok,f49a40aaaac6
+resolve,mbb,UT Rio Grande Valley,character,,auto,292,ok,f49a40aaaac6
+resolve,mbb,The Citadel,character,,auto,2643,ok,f49a40aaaac6
+resolve,mbb,North Dakota,character,,auto,155,ok,f49a40aaaac6
+resolve,mbb,Delaware,character,,auto,48,ok,f49a40aaaac6
+resolve,milb,461,character,,mlbstats,461,ok,f49a40aaaac6
+resolve,milb,3705,character,,auto,3705,ok,f49a40aaaac6
+resolve,milb,t1370,character,,mlbstats,1370,ok,f49a40aaaac6
+resolve,milb,495,character,,auto,495,ok,f49a40aaaac6
+resolve,milb,akc,character,,mlbstats,412,ok,f49a40aaaac6
+resolve,mlb,PIT,character,,auto,23,ok,f49a40aaaac6
+resolve,milb,486,character,,auto,486,ok,f49a40aaaac6
+resolve,milb,1960,character,,auto,1960,ok,f49a40aaaac6
+resolve,milb,FBG,character,,auto,436,ok,f49a40aaaac6
+resolve,milb,t630,character,,auto,630,ok,f49a40aaaac6
+resolve,cfb,Rice Owls,character,,name,242,ok,f49a40aaaac6
+resolve,ncaa_wlacrosse,Binghamton Bearcats,character,,auto,2066,ok,f49a40aaaac6
+resolve,ncaa_baseball,Boston U,character,,auto,323,ok,f49a40aaaac6
+resolve,ncaa_softball,Pennsylvania Quakers,character,,auto,769,ok,f49a40aaaac6
+resolve,ncaa_softball,Case Western Reserve,character,,name,870,ok,f49a40aaaac6
+resolve,bbl,Brandt Hagen,character,,auto,417,ok,f49a40aaaac6
+resolve,nrl,Warriors,character,,auto,289201,ok,f49a40aaaac6
+resolve,soccer,Medeama,character,,name,18601,ok,f49a40aaaac6
+resolve,nhl,Wild,character,,auto,30,ok,f49a40aaaac6
+resolve,soccer,FC Eindhoven,character,,auto,3732,ok,f49a40aaaac6
+resolve,nba,IND,character,,auto,11,ok,f49a40aaaac6
+resolve,nba,CHA,character,,nba_api,30,ok,f49a40aaaac6
+resolve,wnba,ATL,character,,auto,20,ok,f49a40aaaac6
+resolve,wnba,1611661330,character,,auto,20,ok,f49a40aaaac6
+resolve,nba,1610612764,character,,auto,27,ok,f49a40aaaac6
+resolve,wnba,1611661323,character,,auto,18,ok,f49a40aaaac6
+resolve,nba,1610612750,character,,auto,16,ok,f49a40aaaac6
+resolve,nba,PHI,character,,nba_api,20,ok,f49a40aaaac6
+resolve,nba,BOS,character,,auto,2,ok,f49a40aaaac6
+resolve,wnba,1611661324,character,,auto,8,ok,f49a40aaaac6
+resolve,mbb,486773,character,,ncaa,68,ok,f49a40aaaac6
+resolve,wbb,560760,character,,ncaa,231,ok,f49a40aaaac6
+resolve,wbb,591833,character,,ncaa,2885,ok,f49a40aaaac6
+resolve,mbb,590527,character,,ncaa,2065,ok,f49a40aaaac6
+resolve,mbb,542181,character,,ncaa,2344,ok,f49a40aaaac6
+resolve,mbb,486934,character,,ncaa,2885,ok,f49a40aaaac6
+resolve,wbb,22904,character,,ncaa,339,ok,f49a40aaaac6
+resolve,mbb,450733,character,,ncaa,309,ok,f49a40aaaac6
+resolve,cfb,62683,character,,ncaa,5,ok,f49a40aaaac6
+resolve,ncaa_baseball,494471,character,,ncaa,64,ok,f49a40aaaac6
+resolve,nfl,ATL,character,,auto,1,ok,f49a40aaaac6
+resolve,nfl,BAL,character,,auto,33,ok,f49a40aaaac6
+resolve,nfl,HOU,character,,auto,34,ok,f49a40aaaac6
+resolve,nfl,SD,character,,auto,24,ok,f49a40aaaac6
+resolve,nfl,DEN,character,,auto,7,ok,f49a40aaaac6
+resolve,nfl,OAK,character,,auto,13,ok,f49a40aaaac6
+resolve,nfl,STL,character,,auto,14,ok,f49a40aaaac6
+resolve,nfl,BUF,character,,auto,2,ok,f49a40aaaac6
+resolve,nfl,NO,character,,auto,18,ok,f49a40aaaac6
+resolve,nfl,SF,character,,auto,25,ok,f49a40aaaac6
+resolve,nhl,VAN,character,,auto,22,ok,f49a40aaaac6
+resolve,nhl,TAN,character,,auto,21,ok,f49a40aaaac6
+resolve,nhl,STL,character,,auto,19,ok,f49a40aaaac6
+resolve,nhl,WIN,character,,auto,28,ok,f49a40aaaac6
+resolve,nhl,PHI,character,,auto,15,ok,f49a40aaaac6
+resolve,nhl,MNS,character,,auto,9,ok,f49a40aaaac6
+resolve,nhl,TOR,character,,auto,21,ok,f49a40aaaac6
+resolve,nhl,NSH,character,,auto,27,ok,f49a40aaaac6
+resolve,nhl,DAL,character,,auto,9,ok,f49a40aaaac6
+resolve,nhl,EDM,character,,auto,6,ok,f49a40aaaac6
+resolve,nhl,24,character,,nhl_id,25,ok,f49a40aaaac6
+resolve,nhl,17,character,,nhl_id,5,ok,f49a40aaaac6
+resolve,nhl,10,character,,nhl_id,21,ok,f49a40aaaac6
+resolve,nhl,22,character,,nhl_id,6,ok,f49a40aaaac6
+resolve,nhl,30,character,,nhl_id,30,ok,f49a40aaaac6
+resolve,nhl,16,character,,nhl_id,4,ok,f49a40aaaac6
+resolve,nhl,26,character,,nhl_id,8,ok,f49a40aaaac6
+resolve,nhl,58,character,,nhl_id,21,ok,f49a40aaaac6
+resolve,nhl,55,character,,nhl_id,124292,ok,f49a40aaaac6
+resolve,nhl,34,character,,nhl_id,7,ok,f49a40aaaac6
+resolve,mbb,9586,character,,on3,195,ok,f49a40aaaac6
+resolve,mbb,6591,character,,on3,2711,ok,f49a40aaaac6
+resolve,wbb,9658,character,,on3,2459,ok,f49a40aaaac6
+resolve,mbb,14051,character,,on3,2172,ok,f49a40aaaac6
+resolve,wbb,27499,character,,on3,2330,ok,f49a40aaaac6
+resolve,cfb,7615,character,,on3,304,ok,f49a40aaaac6
+resolve,wbb,13152,character,,on3,331,ok,f49a40aaaac6
+resolve,wbb,7115,character,,on3,43,ok,f49a40aaaac6
+resolve,cfb,16253,character,,on3,344,ok,f49a40aaaac6
+resolve,wbb,21359,character,,on3,254,ok,f49a40aaaac6
+resolve,aaf,719,character,,auto,719,ok,f49a40aaaac6
+resolve,aaf,720,character,,auto,720,ok,f49a40aaaac6
+resolve,aaf,721,character,,auto,721,ok,f49a40aaaac6
+resolve,aaf,722,character,,pff,722,ok,f49a40aaaac6
+resolve,aaf,723,character,,auto,723,ok,f49a40aaaac6
+resolve,aaf,724,character,,pff,724,ok,f49a40aaaac6
+resolve,aaf,725,character,,auto,725,ok,f49a40aaaac6
+resolve,aaf,726,character,,auto,726,ok,f49a40aaaac6
+resolve,wbb,BU,character,,auto,104,ok,f49a40aaaac6
+resolve,mbb,NIU,character,,auto,2459,ok,f49a40aaaac6
+resolve,wbb,JKST,character,,sdvplotr,2296,ok,f49a40aaaac6
+resolve,cfb,ARKANSAS ST,character,,auto,2032,ok,f49a40aaaac6
+resolve,wnba,FIRE,character,,auto,132052,ok,f49a40aaaac6
+resolve,wbb,TEXAS TECH,character,,auto,2641,ok,f49a40aaaac6
+resolve,nfl,CHIEFS,character,,auto,12,ok,f49a40aaaac6
+resolve,mbb,KANSAS STATE WILDCATS,character,,sdvplotr,2306,ok,f49a40aaaac6
+resolve,mbb,EASTERN WASHINGTON,character,,auto,331,ok,f49a40aaaac6
+resolve,cfb,ALST,character,,sdvplotr,2011,ok,f49a40aaaac6
+resolve,mbb,24145,character,,sports247,311,ok,f49a40aaaac6
+resolve,cfb,24195,character,,sports247,2529,ok,f49a40aaaac6
+resolve,mbb,548,character,,sports247,2612,ok,f49a40aaaac6
+resolve,wbb,24205,character,,sports247,2635,ok,f49a40aaaac6
+resolve,mbb,24039,character,,sports247,356,ok,f49a40aaaac6
+resolve,wbb,24227,character,,sports247,2210,ok,f49a40aaaac6
+resolve,mbb,24115,character,,sports247,2653,ok,f49a40aaaac6
+resolve,mbb,199,character,,sports247,2653,ok,f49a40aaaac6
+resolve,mbb,183,character,,sports247,2579,ok,f49a40aaaac6
+resolve,mbb,24340,character,,sports247,82,ok,f49a40aaaac6
+resolve,nba,CHI,character,,auto,4,ok,f49a40aaaac6
+resolve,nfl,pit,character,,auto,23,ok,f49a40aaaac6
+resolve,nba,DNA,character,,sportsipy,7,ok,f49a40aaaac6
+resolve,nba,DNN,character,,auto,7,ok,f49a40aaaac6
+resolve,mlb,TEX,character,,sportsipy,13,ok,f49a40aaaac6
+resolve,wnba,LAS,character,,sportsipy,6,ok,f49a40aaaac6
+resolve,wnba,LVA,character,,auto,17,ok,f49a40aaaac6
+resolve,nba,MIL,character,,auto,15,ok,f49a40aaaac6
+resolve,nba,LAL,character,,auto,13,ok,f49a40aaaac6
+resolve,nfl,clt,character,,auto,11,ok,f49a40aaaac6
+resolve,soccer,18959,character,,auto,18959,ok,f49a40aaaac6
+resolve,ncaa_mhockey,107,character,,auto,107,ok,f49a40aaaac6
+resolve,ha,VHC,character,,team_id,VHC,ok,f49a40aaaac6
+resolve,cfb,2396,character,,team_id,2396,ok,f49a40aaaac6
+resolve,soccer,6037,character,,team_id,6037,ok,f49a40aaaac6
+resolve,soccer,22266,character,,auto,22266,ok,f49a40aaaac6
+resolve,wbb,2344,character,,auto,2344,ok,f49a40aaaac6
+resolve,soccer,20983,character,,auto,20983,ok,f49a40aaaac6
+resolve,ncaa_wlacrosse,119,character,,team_id,119,ok,f49a40aaaac6
+resolve,metal,4,character,,auto,4,ok,f49a40aaaac6
+resolve,wbb,Delaware St.,character,,auto,2169,ok,f49a40aaaac6
+resolve,wbb,Loyola Marymount,character,,auto,2351,ok,f49a40aaaac6
+resolve,mbb,California,character,,auto,25,ok,f49a40aaaac6
+resolve,wbb,Northern Kentucky,character,,auto,94,ok,f49a40aaaac6
+resolve,mbb,North Dakota St.,character,,auto,2449,ok,f49a40aaaac6
+resolve,wbb,Duquesne,character,,auto,2184,ok,f49a40aaaac6
+resolve,wbb,Pittsburgh,character,,auto,221,ok,f49a40aaaac6
+resolve,wbb,Florida,character,,torvik,57,ok,f49a40aaaac6
+resolve,wbb,Hawaii,character,,auto,62,ok,f49a40aaaac6
+resolve,mbb,Grand Canyon,character,,auto,2253,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.75,character,,auto,2,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.292,character,,auto,96,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.275,character,,auto,314,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.311,character,,auto,299,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.555,character,,auto,2108,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.345,character,,auto,2424,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.234,character,,auto,2755,ok,f49a40aaaac6
+resolve,nfl,nfl.t.1,character,,auto,1,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.356,character,,auto,193,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.9,character,,auto,154,ok,f49a40aaaac6
+resolve,cfb,17,character,2004,auto,17,ok,f49a40aaaac6
+resolve,cfb,6,character,2012,auto,6,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.346,character,2002,auto,2378,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.279,character,2004,auto,2837,ok,f49a40aaaac6
+resolve,nfl,LAR,character,2016,auto,14,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.338,character,2018,auto,223,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.359,character,2014,auto,2393,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.22,character,2012,auto,142,ok,f49a40aaaac6
+resolve,wbb,125,character,2026,auto,,unknown,f49a40aaaac6
+resolve,cfb,191,character,2012,auto,191,ok,f49a40aaaac6
+resolve,cfb,237,character,2004,auto,237,ok,f49a40aaaac6
+resolve,cfb,6,character,2004,auto,6,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.392,character,2004,auto,2426,ok,f49a40aaaac6
+resolve,cfb,236,character,2012,auto,236,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.39,character,2012,auto,2440,ok,f49a40aaaac6
+resolve,cfb,219,character,2006,auto,219,ok,f49a40aaaac6
+resolve,cfb,524,character,2004,auto,,unknown,f49a40aaaac6
+resolve,cfb,72,character,2004,auto,72,ok,f49a40aaaac6
+resolve,cfb,232,character,2004,auto,,unknown,f49a40aaaac6
+resolve,mbb,ncaab.t.517,character,2004,auto,2569,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.246,character,2002,auto,62,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.27,character,2004,auto,84,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.524,character,2004,auto,6,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.59,character,2004,auto,25,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.639,character,2004,auto,98,ok,f49a40aaaac6
+resolve,cfb,105,character,2006,auto,,unknown,f49a40aaaac6
+resolve,cfb,104,character,2004,auto,,unknown,f49a40aaaac6
+resolve,cfb,261,character,2006,auto,,unknown,f49a40aaaac6
+resolve,cfb,ncaaf.t.2525,character,2015,auto,375,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.176,character,2004,auto,276,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.552,character,2014,auto,326,ok,f49a40aaaac6
+resolve,cfb,202,character,2006,auto,202,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.498,character,2018,auto,2746,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.62,character,2014,auto,71,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.230,character,2026,auto,2304,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.122,character,2004,auto,324,ok,f49a40aaaac6
+resolve,cfb,ncaaf.t.139,character,2004,auto,2368,ok,f49a40aaaac6
+resolve,mbb,2,character,2024,auto,2,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.633,character,2004,auto,2692,ok,f49a40aaaac6
+resolve,mbb,ncaab.t.409,character,2002,auto,2447,ok,f49a40aaaac6
+resolve,soccer,Senegal,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Pumas UNAM,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Uzbekistan,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Japan,character,,auto,,ambiguous,f49a40aaaac6
+resolve,rugby,BRA,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Netherlands,character,,auto,,ambiguous,f49a40aaaac6
+resolve,fiba,USA,character,,auto,,ambiguous,f49a40aaaac6
+resolve,feb,CADI LA SEU,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Presbyterian Blue Hose,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,California Baptist Lancers,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Memphis Tigers,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Boston University Terriers,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Algeria,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,Benfica,character,,auto,,ambiguous,f49a40aaaac6
+resolve,feb,SPANISH BASKETBALL ACADEMY,character,,auto,,ambiguous,f49a40aaaac6
+resolve,ahl,371,integer,,auto,371,ok,f49a40aaaac6
+resolve,cfb,2695,integer,,auto,2695,ok,f49a40aaaac6
+resolve,ohl,18,integer,,auto,18,ok,f49a40aaaac6
+resolve,wbb,120,integer,,auto,120,ok,f49a40aaaac6
+resolve,mhl,3,integer,,auto,3,ok,f49a40aaaac6
+resolve,mbb,2174,integer,,auto,2174,ok,f49a40aaaac6
+resolve,cba,100074683,integer,,auto,100074683,ok,f49a40aaaac6
+resolve,cfb,2271,integer,,auto,2271,ok,f49a40aaaac6
+resolve,soccer,274,integer,,auto,274,ok,f49a40aaaac6
+resolve,cricket,1381360,integer,,auto,1381360,ok,f49a40aaaac6
+resolve,nfl,zzz not a team,character,,auto,,unknown,f49a40aaaac6
+resolve,cfb,,character,,auto,,none,f49a40aaaac6
+resolve,soccer,Atlético Madrid,character,,auto,,ambiguous,f49a40aaaac6
+resolve,soccer,VästerÅs SK,character,,auto,22163,ok,f49a40aaaac6
+resolve,mlb,Montréal Expos,character,,auto,,unknown,f49a40aaaac6
+resolve,mbb,513,character,,auto,,unknown,f49a40aaaac6
+resolve,wbb,513,character,,auto,,unknown,f49a40aaaac6
+suggest,soccer,Spor Boys,character,,,5570,,f49a40aaaac6
+suggest,soccer,Old ominion Monarchs,character,,,20383,,f49a40aaaac6
+suggest,bnxt,QSTAUnited,character,,,17,,f49a40aaaac6
+suggest,ohl,Flin Firebirds,character,,,13,,f49a40aaaac6
+suggest,ncaa_softball,Lindnwood Lions,character,,,1240,,f49a40aaaac6
+suggest,soccer,Bosna-Herzegovina U21,character,,,20945,,f49a40aaaac6
+suggest,ncaa_mhockey,Bostn College Eagles,character,,,103,,f49a40aaaac6
+suggest,feb,MOVITAR ESTUDIANTES,character,,,1008993,,f49a40aaaac6
+suggest,ncaa_baseball,Illiois State Redbirds,character,,,288,,f49a40aaaac6
+suggest,soccer,Liectenstein,character,,,21706,,f49a40aaaac6
+suggest,ncaa_softball,Radfrd Highlanders,character,,,775,,f49a40aaaac6
+suggest,mbb,Nort Dakota Fighting Hawks,character,,,155,,f49a40aaaac6
+suggest,echl,Coloado Eagles,character,,,56,,f49a40aaaac6
+suggest,soccer,Merchurst Lakers,character,,,111140,,f49a40aaaac6
+suggest,feb,MOVITAR ESTUDIANTES,character,,,1008993,,f49a40aaaac6
+mark,wbb,PAC-12 CONFERENCE,character,,auto,Pac-12,,f49a40aaaac6
+mark,mbb,BIG WEST CONFERENCE,character,,auto,Big West,,f49a40aaaac6
+mark,wbb,HORIZON LEAGUE,character,,auto,Horizon,,f49a40aaaac6
+mark,wbb,PACIFIC-10 CONFERENCE,character,,auto,Pac-12,,f49a40aaaac6
+mark,ncaa_softball,Big West Conference,character,,auto,Big West,,f49a40aaaac6
+mark,mbb,HOR,character,,auto,Horizon,,f49a40aaaac6
+mark,cfb,DIVISION I-AA INDEPENDENTS,character,,auto,FCS Indep.,,f49a40aaaac6
+mark,wbb,B10,character,,auto,Big Ten,,f49a40aaaac6
+mark,mbb,BSKY,character,,auto,Big Sky,,f49a40aaaac6
+mark,ncaa_baseball,Ivy League,character,,auto,Ivy,,f49a40aaaac6
+mark,cfb,Centennial Conference,character,,auto,Centennial,,f49a40aaaac6
+mark,mlb,American League,character,,auto,AL,,f49a40aaaac6
+mark,wbb,WEST COAST CONFERENCE,character,,auto,WCC,,f49a40aaaac6
+mark,mbb,P10,character,,auto,Pac-12,,f49a40aaaac6
+mark,cfb,GATEWAY,character,,auto,MVFC,,f49a40aaaac6
+mark,wbb,ASUN,character,,auto,Atlantic Sun,,f49a40aaaac6
+mark,mbb,B10,character,,auto,Big Ten,,f49a40aaaac6
+mark,ncaa_softball,Southern Collegiate Athletic Conference,character,,auto,SCAC,,f49a40aaaac6
+mark,cfb,COASTAL ATHLETIC ASSOCIATION FOOTBALL CONFERENCE,character,,auto,CAA,,f49a40aaaac6
+mark,mbb,MCC,character,,auto,Horizon,,f49a40aaaac6
+mark,wbb,MCC,character,,auto,Horizon,,f49a40aaaac6
+mark,nfl,AMERICAN FOOTBALL CONFERENCE,character,,auto,AFC,,f49a40aaaac6
+mark,cfb,Massachusetts State Collegiate Athletic Conference,character,,auto,MASCAC,,f49a40aaaac6
+mark,mbb,MISSOURI VALLEY,character,,auto,MVC,,f49a40aaaac6
+mark,cfb,Northern Athletics Collegiate Conference,character,,auto,NACC,,f49a40aaaac6
+mark,mbb,METRO,character,,auto,MAAC,,f49a40aaaac6
+mark,cfb,LAND,character,,auto,Southland,,f49a40aaaac6
+mark,cfb,B1G,character,,auto,Big Ten,,f49a40aaaac6
+mark,mbb,THE SUMMIT LEAGUE,character,,auto,Summit,,f49a40aaaac6
+mark,cfb,MID-AMERICAN CONFERENCE,character,,auto,MAC,,f49a40aaaac6
+mark,cfb,SEC,character,,auto,SEC,,f49a40aaaac6
+mark,cfb,MAC,character,,auto,2359,,f49a40aaaac6
+mark,nfl,AFC,character,,auto,AFC,,f49a40aaaac6
+mark,nfl,KC,character,,auto,12,,f49a40aaaac6
+mark,cfb,zzz not a conference,character,,auto,,,f49a40aaaac6
+norm,,1. FC Nürnberg,character,,,1. fc nurnberg,,f49a40aaaac6
+norm,,AD Alcorcón,character,,,ad alcorcon,,f49a40aaaac6
+norm,,ALTER ENERSUN AL-QÁZERES EXTREMADURA,character,,,alter enersun al-qazeres extremadura,,f49a40aaaac6
+norm,,AMICS CASTELLÓ,character,,,amics castello,,f49a40aaaac6
+norm,,ASC 46 Göttingen,character,,,asc 46 gottingen,,f49a40aaaac6
+norm,,Académica de Coimbra,character,,,academica de coimbra,,f49a40aaaac6
+norm,,Académico de Viseu,character,,,academico de viseu,,f49a40aaaac6
+norm,,Acqua S.Bernardo Cantù,character,,,acqua s.bernardo cantu,,f49a40aaaac6
+norm,,Alavés,character,,,alaves,,f49a40aaaac6
+norm,,Alianza Atlético,character,,,alianza atletico,,f49a40aaaac6
+norm,,Almería,character,,,almeria,,f49a40aaaac6
+norm,,América,character,,,america,,f49a40aaaac6
+norm,,América Mineiro,character,,,america mineiro,,f49a40aaaac6
+norm,,América de Cali,character,,,america de cali,,f49a40aaaac6
+norm,,América-RN,character,,,america-rn,,f49a40aaaac6
+norm,,Anzoátegui FC,character,,,anzoategui fc,,f49a40aaaac6
+norm,,Anápolis,character,,,anapolis,,f49a40aaaac6
+norm,,Asplöven HC,character,,,asploven hc,,f49a40aaaac6
+norm,,Atlético Bucaramanga,character,,,atletico bucaramanga,,f49a40aaaac6
+norm,,Atlético FC,character,,,atletico fc,,f49a40aaaac6
+norm,,Atlético Goianiense,character,,,atletico goianiense,,f49a40aaaac6
+norm,,Atlético Grau,character,,,atletico grau,,f49a40aaaac6
+norm,,Atlético Junior,character,,,atletico junior,,f49a40aaaac6
+norm,,Atlético Madrid,character,,,atletico madrid,,f49a40aaaac6
+norm,,Atlético Nacional,character,,,atletico nacional,,f49a40aaaac6
+norm,,Atlético Tucumán,character,,,atletico tucuman,,f49a40aaaac6
+norm,,Atlético de San Luis,character,,,atletico de san luis,,f49a40aaaac6
+norm,,Atlético-MG,character,,,atletico-mg,,f49a40aaaac6
+norm,,Avaí,character,,,avai,,f49a40aaaac6
+norm,,A千葉,character,,,a千葉,,f49a40aaaac6
+norm,,A東京,character,,,a東京,,f49a40aaaac6
+norm,,BANES Motor České Budějovice,character,,,banes motor ceske budejovice,,f49a40aaaac6
+norm,,BARÇA,character,,,barca,,f49a40aaaac6
+norm,,BARÇA CBS,character,,,barca cbs,,f49a40aaaac6
+norm,,BG Göttingen,character,,,bg gottingen,,f49a40aaaac6
+norm,,BG74 Veilchen Ladies Göttingen,character,,,bg74 veilchen ladies gottingen,,f49a40aaaac6
+norm,,BK Häcken,character,,,bk hacken,,f49a40aaaac6
+norm,,BK Mladá Boleslav,character,,,bk mlada boleslav,,f49a40aaaac6
+norm,,BSC Saturn Köln,character,,,bsc saturn koln,,f49a40aaaac6
+norm,,Barça,character,,,barca,,f49a40aaaac6
+norm,,Basketball Löwen Braunschweig,character,,,basketball lowen braunschweig,,f49a40aaaac6
+norm,,Belgrano (Córdoba),character,,,belgrano (cordoba),,f49a40aaaac6
+norm,,Björklöven,character,,,bjorkloven,,f49a40aaaac6
+norm,,Bogotá FC,character,,,bogota fc,,f49a40aaaac6
+norm,,Bolívar,character,,,bolivar,,f49a40aaaac6
+norm,,Borussia Mönchengladbach,character,,,borussia monchengladbach,,f49a40aaaac6
+norm,,Borås HC,character,,,boras hc,,f49a40aaaac6
+norm,,Boyacá Chicó FC,character,,,boyaca chico fc,,f49a40aaaac6
+norm,,Brown de Adrogué,character,,,brown de adrogue,,f49a40aaaac6
+norm,,Brynäs IF,character,,,brynas if,,f49a40aaaac6
+norm,,Brøndby IF,character,,,brondby if,,f49a40aaaac6
+norm,,Brûleurs de Loups de Grenoble,character,,,bruleurs de loups de grenoble,,f49a40aaaac6
+norm,,Budućnost VOLI,character,,,buducnost voli,,f49a40aaaac6
+norm,,BÀSQUET MENORCA,character,,,basquet menorca,,f49a40aaaac6
+norm,,Bílí Tygři Liberec,character,,,bili tygri liberec,,f49a40aaaac6
+norm,,C.B. L´HOSPITALET,character,,,c.b. l hospitalet,,f49a40aaaac6
+norm,,C.B. NATURAVIA MORÓN,character,,,c.b. naturavia moron,,f49a40aaaac6
+norm,,C.B. STARLABS MORÓN,character,,,c.b. starlabs moron,,f49a40aaaac6
+norm,,CAJASOL COTO CÓRDOBA,character,,,cajasol coto cordoba,,f49a40aaaac6
+norm,,CB Liège,character,,,cb liege,,f49a40aaaac6
+norm,,CB L´HORTA GODELLA,character,,,cb l horta godella,,f49a40aaaac6
+norm,,CB. CORNELLÀ,character,,,cb. cornella,,f49a40aaaac6
+norm,,CD Municipal Limeño,character,,,cd municipal limeno,,f49a40aaaac6
+norm,,CF Montréal,character,,,cf montreal,,f49a40aaaac6
+norm,,CLUB BÀSQUET PARDINYES LLEIDA,character,,,club basquet pardinyes lleida,,f49a40aaaac6
+norm,,CLUB ESPORTIU BÀSQUET LLÍRIA,character,,,club esportiu basquet lliria,,f49a40aaaac6
+norm,,CLÍNICA PONFERRADA SDP,character,,,clinica ponferrada sdp,,f49a40aaaac6
+norm,,Cartaginés,character,,,cartagines,,f49a40aaaac6
+norm,,Castellón,character,,,castellon,,f49a40aaaac6
+norm,,Ceará,character,,,ceara,,f49a40aaaac6
+norm,,Ceilândia,character,,,ceilandia,,f49a40aaaac6
+norm,,Central Córdoba (Santiago del Estero),character,,,central cordoba (santiago del estero),,f49a40aaaac6
+norm,,Central Español Fútbol Club,character,,,central espanol futbol club,,f49a40aaaac6
+norm,,Cerro Porteño,character,,,cerro porteno,,f49a40aaaac6
+norm,,Chicoutimi Saguenéens,character,,,chicoutimi sagueneens,,f49a40aaaac6
+norm,,"Chicoutimi, Saguenéens",character,,,"chicoutimi, sagueneens",,f49a40aaaac6
+norm,,Ciudad de Bolívar,character,,,ciudad de bolivar,,f49a40aaaac6
+norm,,Club Atlético La Paz,character,,,club atletico la paz,,f49a40aaaac6
+norm,,Club Atlético Morelia,character,,,club atletico morelia,,f49a40aaaac6
+norm,,Club Deportivo Marathón,character,,,club deportivo marathon,,f49a40aaaac6
+norm,,Cobán Imperial,character,,,coban imperial,,f49a40aaaac6
+norm,,Colón (Santa Fe),character,,,colon (santa fe),,f49a40aaaac6
+norm,,Confiança,character,,,confianca,,f49a40aaaac6
+norm,,Copiapó,character,,,copiapo,,f49a40aaaac6
+norm,,Criciúma,character,,,criciuma,,f49a40aaaac6
+norm,,Cuiabá,character,,,cuiaba,,f49a40aaaac6
+norm,,Curaçao,character,,,curacao,,f49a40aaaac6
+norm,,Curicó Unido,character,,,curico unido,,f49a40aaaac6
+norm,,Cádiz,character,,,cadiz,,f49a40aaaac6
+norm,,Córdoba,character,,,cordoba,,f49a40aaaac6
+norm,,Cúcuta Deportivo,character,,,cucuta deportivo,,f49a40aaaac6
+norm,,DURÁN MAQUINARIA ENSINO,character,,,duran maquinaria ensino,,f49a40aaaac6
+norm,,Delfín,character,,,delfin,,f49a40aaaac6
+norm,,Deportes Quindío,character,,,deportes quindio,,f49a40aaaac6
+norm,,Deportivo Maipú,character,,,deportivo maipu,,f49a40aaaac6
+norm,,Deportivo Morón,character,,,deportivo moron,,f49a40aaaac6
+norm,,Deportivo Táchira,character,,,deportivo tachira,,f49a40aaaac6
+norm,,Diables Rouges de Briançon,character,,,diables rouges de briancon,,f49a40aaaac6
+norm,,Djurgården,character,,,djurgarden,,f49a40aaaac6
+norm,,Djurgården Hockey,character,,,djurgarden hockey,,f49a40aaaac6
+norm,,Djurgårdens IF,character,,,djurgardens if,,f49a40aaaac6
+norm,,Dux Logroño,character,,,dux logrono,,f49a40aaaac6
+norm,,EC iDM Wärmepumpen VSV,character,,,ec idm warmepumpen vsv,,f49a40aaaac6
+norm,,EHC Red Bull München,character,,,ehc red bull munchen,,f49a40aaaac6
+norm,,ENEOSサンフラワーズ,character,,,eneosサンフラワース,,f49a40aaaac6
+norm,,Eigner Angels Nördlingen ,character,,,eigner angels nordlingen,,f49a40aaaac6
+norm,,Eisbären Berlin,character,,,eisbaren berlin,,f49a40aaaac6
+norm,,Eisbären Bremerhaven,character,,,eisbaren bremerhaven,,f49a40aaaac6
+norm,,Eisvögel USC Freiburg,character,,,eisvogel usc freiburg,,f49a40aaaac6
+norm,,Escorpiones Belén,character,,,escorpiones belen,,f49a40aaaac6
+norm,,Estudiantes de Mérida,character,,,estudiantes de merida,,f49a40aaaac6
+norm,,Estudiantes de Río Cuarto,character,,,estudiantes de rio cuarto,,f49a40aaaac6
+norm,,F.C. København,character,,,f.c. kobenhavn,,f49a40aaaac6
+norm,,FC Bayern München Basketball,character,,,fc bayern munchen basketball,,f49a40aaaac6
+norm,,FC Blau-Weiß Linz,character,,,fc blau-weiss linz,,f49a40aaaac6
+norm,,FC Juárez,character,,,fc juarez,,f49a40aaaac6
+norm,,FC Nordsjælland,character,,,fc nordsjaelland,,f49a40aaaac6
+norm,,FC Zlín,character,,,fc zlin,,f49a40aaaac6
+norm,,FC Zürich,character,,,fc zurich,,f49a40aaaac6
+norm,,FE名古屋,character,,,fe名古屋,,f49a40aaaac6
+norm,,Fatih Karagümrük,character,,,fatih karagumruk,,f49a40aaaac6
+norm,,Fehérvár,character,,,fehervar,,f49a40aaaac6
+norm,,Fitness First Würzburg Baskets,character,,,fitness first wurzburg baskets,,f49a40aaaac6
+norm,,Fortuna Düsseldorf,character,,,fortuna dusseldorf,,f49a40aaaac6
+norm,,Fribourg-Gottéron,character,,,fribourg-gotteron,,f49a40aaaac6
+norm,,Frölunda HC,character,,,frolunda hc,,f49a40aaaac6
+norm,,Färjestad BK,character,,,farjestad bk,,f49a40aaaac6
+norm,,GGD Šenčur,character,,,ggd sencur,,f49a40aaaac6
+norm,,GV San José,character,,,gv san jose,,f49a40aaaac6
+norm,,Gargždai,character,,,gargzdai,,f49a40aaaac6
+norm,,Genève-Servette HC,character,,,geneve-servette hc,,f49a40aaaac6
+norm,,Giants Nördlingen,character,,,giants nordlingen,,f49a40aaaac6
+norm,,Gimnàstic de Tarragona,character,,,gimnastic de tarragona,,f49a40aaaac6
+norm,,GiroLive Panthers Osnabrück ,character,,,girolive panthers osnabruck,,f49a40aaaac6
+norm,,Gloria GIANTS Düsseldorf,character,,,gloria giants dusseldorf,,f49a40aaaac6
+norm,,Goiás,character,,,goias,,f49a40aaaac6
+norm,,Grêmio,character,,,gremio,,f49a40aaaac6
+norm,,Guabirá,character,,,guabira,,f49a40aaaac6
+norm,,Guaraní,character,,,guarani,,f49a40aaaac6
+norm,,Génesis PN,character,,,genesis pn,,f49a40aaaac6
+norm,,Güemes,character,,,guemes,,f49a40aaaac6
+norm,,HB Køge,character,,,hb koge,,f49a40aaaac6
+norm,,HC Litvínov,character,,,hc litvinov,,f49a40aaaac6
+norm,,HC Oceláři Třinec,character,,,hc ocelari trinec,,f49a40aaaac6
+norm,,HC Vita Hästen,character,,,hc vita hasten,,f49a40aaaac6
+norm,,HC VÍTKOVICE RIDERA,character,,,hc vitkovice ridera,,f49a40aaaac6
+norm,,HC ŠKODA PLZEŇ,character,,,hc skoda plzen,,f49a40aaaac6
+norm,,HCB Südtirol Alperia,character,,,hcb sudtirol alperia,,f49a40aaaac6
+norm,,HKK Široki TT Kabeli,character,,,hkk siroki tt kabeli,,f49a40aaaac6
+norm,,HOMS  U.E.MATARÓ,character,,,homs  u.e.mataro,,f49a40aaaac6
+norm,,HOMS U.E.MATARÓ,character,,,homs u.e.mataro,,f49a40aaaac6
+norm,,Hawaiʻi Hilo,character,,,hawaiʻi hilo,,f49a40aaaac6
+norm,,Hawaiʻi Hilo Vulcans,character,,,hawaiʻi hilo vulcans,,f49a40aaaac6
+norm,,Hawaiʻi Pacific,character,,,hawaiʻi pacific,,f49a40aaaac6
+norm,,Hawaiʻi Pacific Sea Warriors,character,,,hawaiʻi pacific sea warriors,,f49a40aaaac6
+norm,,Helios Domžale,character,,,helios domzale,,f49a40aaaac6
+norm,,Hindú,character,,,hindu,,f49a40aaaac6
+norm,,Holbæk-Stenhus,character,,,holbaek-stenhus,,f49a40aaaac6
+norm,,Huracán,character,,,huracan,,f49a40aaaac6
+norm,,ICG FORÇA LLEIDA,character,,,icg forca lleida,,f49a40aaaac6
+norm,,IF Björklöven,character,,,if bjorkloven,,f49a40aaaac6
+norm,,IF Malmö Redhawks,character,,,if malmo redhawks,,f49a40aaaac6
+norm,,IFK Göteborg,character,,,ifk goteborg,,f49a40aaaac6
+norm,,IFK Norrköping,character,,,ifk norrkoping,,f49a40aaaac6
+norm,,INGENIERÍA AMBIENTAL CAB ESTEPONA,character,,,ingenieria ambiental cab estepona,,f49a40aaaac6
+norm,,INNOVA-TSN LEGANÉS,character,,,innova-tsn leganes,,f49a40aaaac6
+norm,,Independiente Medellín,character,,,independiente medellin,,f49a40aaaac6
+norm,,Instituto (Córdoba),character,,,instituto (cordoba),,f49a40aaaac6
+norm,,Internacional de Bogotá,character,,,internacional de bogota,,f49a40aaaac6
+norm,,Isidro Metapán,character,,,isidro metapan,,f49a40aaaac6
+norm,,Itagüí Leones,character,,,itagui leones,,f49a40aaaac6
+norm,,Ituzaingó,character,,,ituzaingo,,f49a40aaaac6
+norm,,Jaguares de Córdoba,character,,,jaguares de cordoba,,f49a40aaaac6
+norm,,KF Shkëndija,character,,,kf shkendija,,f49a40aaaac6
+norm,,Kansai Helios Domžale,character,,,kansai helios domzale,,f49a40aaaac6
+norm,,Karpoš Sokoli,character,,,karpos sokoli,,f49a40aaaac6
+norm,,Kärpät,character,,,karpat,,f49a40aaaac6
+norm,,Köln 99ers,character,,,koln 99ers,,f49a40aaaac6
+norm,,Kölner Haie,character,,,kolner haie,,f49a40aaaac6
+norm,,LEYMA CORUÑA,character,,,leyma coruna,,f49a40aaaac6
+norm,,Lanús,character,,,lanus,,f49a40aaaac6
+norm,,Leganés,character,,,leganes,,f49a40aaaac6
+norm,,Leyma Coruña,character,,,leyma coruna,,f49a40aaaac6
+norm,,León,character,,,leon,,f49a40aaaac6
+norm,,Linköping HC,character,,,linkoping hc,,f49a40aaaac6
+norm,,Luis Ángel Firpo,character,,,luis angel firpo,,f49a40aaaac6
+norm,,Luleå Hockey,character,,,lulea hockey,,f49a40aaaac6
+norm,,Löwen Frankfurt,character,,,lowen frankfurt,,f49a40aaaac6
+norm,,MTV Wolfenbüttel,character,,,mtv wolfenbuttel,,f49a40aaaac6
+norm,,Macará,character,,,macara,,f49a40aaaac6
+norm,,Malmö FF,character,,,malmo ff,,f49a40aaaac6
+norm,,Malmö Redhawks,character,,,malmo redhawks,,f49a40aaaac6
+norm,,Mirandés,character,,,mirandes,,f49a40aaaac6
+norm,,Mjällby AIF,character,,,mjallby aif,,f49a40aaaac6
+norm,,Montréal Victoire,character,,,montreal victoire,,f49a40aaaac6
+norm,,Málaga,character,,,malaga,,f49a40aaaac6
+norm,,NADUNET REFITEL BÀSQUET LLÍRIA,character,,,nadunet refitel basquet lliria,,f49a40aaaac6
+norm,,Nacional Asunción,character,,,nacional asuncion,,f49a40aaaac6
+norm,,Nacional Potosí,character,,,nacional potosi,,f49a40aaaac6
+norm,,Neptūnas,character,,,neptunas,,f49a40aaaac6
+norm,,Nevėžis-Paskolų klubas,character,,,nevezis-paskolu klubas,,f49a40aaaac6
+norm,,Nova Iguaçu,character,,,nova iguacu,,f49a40aaaac6
+norm,,Nyköpings HK,character,,,nykopings hk,,f49a40aaaac6
+norm,,Náutico,character,,,nautico,,f49a40aaaac6
+norm,,Nürnberg Ice Tigers,character,,,nurnberg ice tigers,,f49a40aaaac6
+norm,,Operário PR,character,,,operario pr,,f49a40aaaac6
+norm,,Orléans,character,,,orleans,,f49a40aaaac6
+norm,,PALMER ALMA MEDITERRÀNEA PALMA,character,,,palmer alma mediterranea palma,,f49a40aaaac6
+norm,,PARTIZÁN DE FUENLABRADA,character,,,partizan de fuenlabrada,,f49a40aaaac6
+norm,,Paços de Ferreira,character,,,pacos de ferreira,,f49a40aaaac6
+norm,,Peñarol,character,,,penarol,,f49a40aaaac6
+norm,,Preußen Münster,character,,,preussen munster,,f49a40aaaac6
+norm,,Pérez Zeledón,character,,,perez zeledon,,f49a40aaaac6
+norm,,Querétaro,character,,,queretaro,,f49a40aaaac6
+norm,,Québec Remparts,character,,,quebec remparts,,f49a40aaaac6
+norm,,"Québec, Remparts",character,,,"quebec, remparts",,f49a40aaaac6
+norm,,RAAL La Louvière,character,,,raal la louviere,,f49a40aaaac6
+norm,,RECAMBIOS GAUDÍ CB MOLLET,character,,,recambios gaudi cb mollet,,f49a40aaaac6
+norm,,Racing (Córdoba),character,,,racing (cordoba),,f49a40aaaac6
+norm,,Raków Czestochowa,character,,,rakow czestochowa,,f49a40aaaac6
+norm,,Real España,character,,,real espana,,f49a40aaaac6
+norm,,Real Potosí,character,,,real potosi,,f49a40aaaac6
+norm,,"Rimouski, Océanic",character,,,"rimouski, oceanic",,f49a40aaaac6
+norm,,Rogaška,character,,,rogaska,,f49a40aaaac6
+norm,,Rubio Ñú,character,,,rubio nu,,f49a40aaaac6
+norm,,Rytíři Kladno,character,,,rytiri kladno,,f49a40aaaac6
+norm,,RÍO BREOGÁN,character,,,rio breogan,,f49a40aaaac6
+norm,,Río Breogán,character,,,rio breogan,,f49a40aaaac6
+norm,,Rögle BK,character,,,rogle bk,,f49a40aaaac6
+norm,,Rødovre Mighty Bulls,character,,,rodovre mighty bulls,,f49a40aaaac6
+norm,,SAN JOSÉ ST,character,,,san jose st,,f49a40aaaac6
+norm,,SAN JOSÉ STATE,character,,,san jose state,,f49a40aaaac6
+norm,,SAN JOSÉ STATE SPARTANS,character,,,san jose state spartans,,f49a40aaaac6
+norm,,SANDÁ ELECTROCLIMA C.B. L´HOSPITALET,character,,,sanda electroclima c.b. l hospitalet,,f49a40aaaac6
+norm,,SILBÖ SAN PABLO BURGOS,character,,,silbo san pablo burgos,,f49a40aaaac6
+norm,,SOL GIRONÈS BISBAL BÀSQUET,character,,,sol girones bisbal basquet,,f49a40aaaac6
+norm,,Saarbrücken,character,,,saarbrucken,,f49a40aaaac6
+norm,,Saint-Étienne,character,,,saint-etienne,,f49a40aaaac6
+norm,,San José St,character,,,san jose st,,f49a40aaaac6
+norm,,San José State,character,,,san jose state,,f49a40aaaac6
+norm,,San José State Spartans,character,,,san jose state spartans,,f49a40aaaac6
+norm,,San Martín (Burzaco),character,,,san martin (burzaco),,f49a40aaaac6
+norm,,San Martín (San Juan),character,,,san martin (san juan),,f49a40aaaac6
+norm,,San Martín (Tucumán),character,,,san martin (tucuman),,f49a40aaaac6
+norm,,Sarmiento (Junín),character,,,sarmiento (junin),,f49a40aaaac6
+norm,,"Sherbrooke, Phœnix",character,,,"sherbrooke, phoenix",,f49a40aaaac6
+norm,,Skellefteå AIK,character,,,skelleftea aik,,f49a40aaaac6
+norm,,SpVgg Greuther Fürth,character,,,spvgg greuther furth,,f49a40aaaac6
+norm,,Sporting Gijón,character,,,sporting gijon,,f49a40aaaac6
+norm,,Sporting San José,character,,,sporting san jose,,f49a40aaaac6
+norm,,Sportivo Luqueño,character,,,sportivo luqueno,,f49a40aaaac6
+norm,,"St-Jérôme, Alouettes",character,,,"st-jerome, alouettes",,f49a40aaaac6
+norm,,St. Pölten,character,,,st. polten,,f49a40aaaac6
+norm,,SÚPER AGROPAL PALENCIA,character,,,super agropal palencia,,f49a40aaaac6
+norm,,São Bernardo,character,,,sao bernardo,,f49a40aaaac6
+norm,,São José-RS,character,,,sao jose-rs,,f49a40aaaac6
+norm,,São Luiz-RS,character,,,sao luiz-rs,,f49a40aaaac6
+norm,,São Paulo,character,,,sao paulo,,f49a40aaaac6
+norm,,Södertälje SK,character,,,sodertalje sk,,f49a40aaaac6
+norm,,Sønderjyske Fodbold,character,,,sonderjyske fodbold,,f49a40aaaac6
+norm,,Sønderjyske Ishockey,character,,,sonderjyske ishockey,,f49a40aaaac6
+norm,,TAU CASTELLÓ,character,,,tau castello,,f49a40aaaac6
+norm,,TORRONS VICENS - C.B. L´HOSPITALET,character,,,torrons vicens - c.b. l hospitalet,,f49a40aaaac6
+norm,,TSK Würzburg,character,,,tsk wurzburg,,f49a40aaaac6
+norm,,TV TATAMI Rhöndorf,character,,,tv tatami rhondorf,,f49a40aaaac6
+norm,,Talleres (Córdoba),character,,,talleres (cordoba),,f49a40aaaac6
+norm,,Tauragė,character,,,taurage,,f49a40aaaac6
+norm,,Team FOG Næstved,character,,,team fog naestved,,f49a40aaaac6
+norm,,Tepatitlán FC,character,,,tepatitlan fc,,f49a40aaaac6
+norm,,Thermana Laško,character,,,thermana lasko,,f49a40aaaac6
+norm,,Tigers Tübingen,character,,,tigers tubingen,,f49a40aaaac6
+norm,,Timrå IK,character,,,timra ik,,f49a40aaaac6
+norm,,Tristán Suárez,character,,,tristan suarez,,f49a40aaaac6
+norm,,Trois-Rivières Lions,character,,,trois-rivieres lions,,f49a40aaaac6
+norm,,Técnico Universitario,character,,,tecnico universitario,,f49a40aaaac6
+norm,,Türkiye,character,,,turkiye,,f49a40aaaac6
+norm,,Türkiye U21,character,,,turkiye u21,,f49a40aaaac6
+norm,,UD Logroñés,character,,,ud logrones,,f49a40aaaac6
+norm,,Uberlândia,character,,,uberlandia,,f49a40aaaac6
+norm,,Universidad Católica,character,,,universidad catolica,,f49a40aaaac6
+norm,,Universidad Católica (Quito),character,,,universidad catolica (quito),,f49a40aaaac6
+norm,,Universidad de Concepción,character,,,universidad de concepcion,,f49a40aaaac6
+norm,,Unión (Santa Fe),character,,,union (santa fe),,f49a40aaaac6
+norm,,Unión Española,character,,,union espanola,,f49a40aaaac6
+norm,,Unión La Calera,character,,,union la calera,,f49a40aaaac6
+norm,,Unión Magdalena,character,,,union magdalena,,f49a40aaaac6
+norm,,Unión San Felipe,character,,,union san felipe,,f49a40aaaac6
+norm,,"Verdun, Collège Français",character,,,"verdun, college francais",,f49a40aaaac6
+norm,,Villa Dálmine,character,,,villa dalmine,,f49a40aaaac6
+norm,,Vitória,character,,,vitoria,,f49a40aaaac6
+norm,,Vitória de Guimaraes,character,,,vitoria de guimaraes,,f49a40aaaac6
+norm,,Väsby Hockey,character,,,vasby hockey,,f49a40aaaac6
+norm,,Väsby IK HK,character,,,vasby ik hk,,f49a40aaaac6
+norm,,Västerviks IK,character,,,vasterviks ik,,f49a40aaaac6
+norm,,Västerås IK,character,,,vasteras ik,,f49a40aaaac6
+norm,,Västerås SK,character,,,vasteras sk,,f49a40aaaac6
+norm,,Växjö Lakers,character,,,vaxjo lakers,,f49a40aaaac6
+norm,,Vålerenga,character,,,valerenga,,f49a40aaaac6
+norm,,Værløse Blue Hawks,character,,,vaerlose blue hawks,,f49a40aaaac6
+norm,,Vélez Sarsfield,character,,,velez sarsfield,,f49a40aaaac6
+norm,,Víkingur,character,,,vikingur,,f49a40aaaac6
+norm,,Würzburger Kickers,character,,,wurzburger kickers,,f49a40aaaac6
+norm,,Xelajú MC,character,,,xelaju mc,,f49a40aaaac6
+norm,,sellbytel Baskets Nürnberg,character,,,sellbytel baskets nurnberg,,f49a40aaaac6
+norm,,shl:ÖRE,character,,,shl:ore,,f49a40aaaac6
+norm,,Águila,character,,,aguila,,f49a40aaaac6
+norm,,Águilas Doradas,character,,,aguilas doradas,,f49a40aaaac6
+norm,,Ässät,character,,,assat,,f49a40aaaac6
+norm,,Çorum FK,character,,,corum fk,,f49a40aaaac6
+norm,,Ñublense,character,,,nublense,,f49a40aaaac6
+norm,,ÖRE,character,,,ore,,f49a40aaaac6
+norm,,Örebro Hockey,character,,,orebro hockey,,f49a40aaaac6
+norm,,Örebro IK,character,,,orebro ik,,f49a40aaaac6
+norm,,Örgryte IS,character,,,orgryte is,,f49a40aaaac6
+norm,,Östers IF,character,,,osters if,,f49a40aaaac6
+norm,,Östersund IK,character,,,ostersund ik,,f49a40aaaac6
+norm,,Östersunds FK,character,,,ostersunds fk,,f49a40aaaac6
+norm,,Šentjur,character,,,sentjur,,f49a40aaaac6
+norm,,Šiauliai,character,,,siauliai,,f49a40aaaac6
+norm,,Žalgiris,character,,,zalgiris,,f49a40aaaac6
+norm,,アイシン,character,,,アイシン,,f49a40aaaac6
+norm,,アイシン ウィングス,character,,,アイシン ウィンクス,,f49a40aaaac6
+norm,,シャンソン化粧品 シャンソンVマジック,character,,,シャンソン化粧品 シャンソンvマシック,,f49a40aaaac6
+norm,,デンソー アイリス,character,,,テンソー アイリス,,f49a40aaaac6
+norm,,トヨタ紡織 サンシャインラビッツ,character,,,トヨタ紡織 サンシャインラヒッツ,,f49a40aaaac6
+norm,,トヨタ自動車 アンテロープス,character,,,トヨタ自動車 アンテローフス,,f49a40aaaac6
+norm,,プレステージインターナショナル アランマーレ,character,,,フレステーシインターナショナル アランマーレ,,f49a40aaaac6
+norm,,三河,character,,,三河,,f49a40aaaac6
+norm,,三菱電機 コアラーズ,character,,,三菱電機 コアラース,,f49a40aaaac6
+norm,,三遠,character,,,三遠,,f49a40aaaac6
+norm,,三重,character,,,三重,,f49a40aaaac6
+norm,,上海久事,character,,,上海久事,,f49a40aaaac6
+norm,,京都,character,,,京都,,f49a40aaaac6
+norm,,仙台,character,,,仙台,,f49a40aaaac6
+norm,,佐賀,character,,,佐賀,,f49a40aaaac6
+norm,,信州,character,,,信州,,f49a40aaaac6
+norm,,八王子,character,,,八王子,,f49a40aaaac6
+norm,,勇士,character,,,勇士,,f49a40aaaac6
+norm,,北京控股,character,,,北京控股,,f49a40aaaac6
+norm,,北京首钢,character,,,北京首钢,,f49a40aaaac6
+norm,,北海道,character,,,北海道,,f49a40aaaac6
+norm,,千葉J,character,,,千葉j,,f49a40aaaac6
+norm,,南京同曦宙光,character,,,南京同曦宙光,,f49a40aaaac6
+norm,,名古屋D,character,,,名古屋d,,f49a40aaaac6
+norm,,品川,character,,,品川,,f49a40aaaac6
+norm,,四川锦城,character,,,四川锦城,,f49a40aaaac6
+norm,,國王,character,,,國王,,f49a40aaaac6
+norm,,埼玉,character,,,埼玉,,f49a40aaaac6
+norm,,夢想家,character,,,夢想家,,f49a40aaaac6
+norm,,大阪,character,,,大阪,,f49a40aaaac6
+norm,,天津先行者,character,,,天津先行者,,f49a40aaaac6
+norm,,奈良,character,,,奈良,,f49a40aaaac6
+norm,,宁波町渥,character,,,宁波町渥,,f49a40aaaac6
+norm,,宇都宮,character,,,宇都宮,,f49a40aaaac6
+norm,,富士通 レッドウェーブ,character,,,富士通 レットウェーフ,,f49a40aaaac6
+norm,,富山,character,,,富山,,f49a40aaaac6
+norm,,山东高速,character,,,山东高速,,f49a40aaaac6
+norm,,山口,character,,,山口,,f49a40aaaac6
+norm,,山形,character,,,山形,,f49a40aaaac6
+norm,,山梨クィーンビーズ,character,,,山梨クィーンヒース,,f49a40aaaac6
+norm,,山西汾酒,character,,,山西汾酒,,f49a40aaaac6
+norm,,岐阜,character,,,岐阜,,f49a40aaaac6
+norm,,岡山,character,,,岡山,,f49a40aaaac6
+norm,,岩手,character,,,岩手,,f49a40aaaac6
+norm,,島根,character,,,島根,,f49a40aaaac6
+norm,,川崎,character,,,川崎,,f49a40aaaac6
+norm,,广东东阳光,character,,,广东东阳光,,f49a40aaaac6
+norm,,广州智都集团,character,,,广州智都集团,,f49a40aaaac6
+norm,,広島,character,,,広島,,f49a40aaaac6
+norm,,広島イーグレッツ,character,,,広島イークレッツ,,f49a40aaaac6
+norm,,徳島,character,,,徳島,,f49a40aaaac6
+norm,,愛媛,character,,,愛媛,,f49a40aaaac6
+norm,,攻城獅,character,,,攻城獅,,f49a40aaaac6
+norm,,新北中信特攻,character,,,新北中信特攻,,f49a40aaaac6
+norm,,新北國王,character,,,新北國王,,f49a40aaaac6
+norm,,新潟,character,,,新潟,,f49a40aaaac6
+norm,,新潟アルビレックスBBラビッツ,character,,,新潟アルヒレックスbbラヒッツ,,f49a40aaaac6
+norm,,新疆广汇能源,character,,,新疆广汇能源,,f49a40aaaac6
+norm,,新竹御嵿攻城獅,character,,,新竹御嵿攻城獅,,f49a40aaaac6
+norm,,方舟,character,,,方舟,,f49a40aaaac6
+norm,,日立ハイテク クーガーズ,character,,,日立ハイテク クーカース,,f49a40aaaac6
+norm,,東京SR,character,,,東京sr,,f49a40aaaac6
+norm,,東京U,character,,,東京u,,f49a40aaaac6
+norm,,東京Z,character,,,東京z,,f49a40aaaac6
+norm,,東京海上日動,character,,,東京海上日動,,f49a40aaaac6
+norm,,東京羽田ヴィッキーズ,character,,,東京羽田ウィッキース,,f49a40aaaac6
+norm,,桃園台啤永豐雲豹,character,,,桃園台啤永豐雲豹,,f49a40aaaac6
+norm,,横浜BC,character,,,横浜bc,,f49a40aaaac6
+norm,,横浜EX,character,,,横浜ex,,f49a40aaaac6
+norm,,江苏肯帝亚,character,,,江苏肯帝亚,,f49a40aaaac6
+norm,,浙江浙商证券,character,,,浙江浙商证券,,f49a40aaaac6
+norm,,浙江稠州金租,character,,,浙江稠州金租,,f49a40aaaac6
+norm,,深圳马可波罗,character,,,深圳马可波罗,,f49a40aaaac6
+norm,,湘南,character,,,湘南,,f49a40aaaac6
+norm,,滋賀,character,,,滋賀,,f49a40aaaac6
+norm,,熊本,character,,,熊本,,f49a40aaaac6
+norm,,獵鷹,character,,,獵鷹,,f49a40aaaac6
+norm,,琉球,character,,,琉球,,f49a40aaaac6
+norm,,神戸,character,,,神戸,,f49a40aaaac6
+norm,,福井,character,,,福井,,f49a40aaaac6
+norm,,福岡,character,,,福岡,,f49a40aaaac6
+norm,,福島,character,,,福島,,f49a40aaaac6
+norm,,福建晋江文旅,character,,,福建晋江文旅,,f49a40aaaac6
+norm,,福爾摩沙夢想家,character,,,福爾摩沙夢想家,,f49a40aaaac6
+norm,,秋田,character,,,秋田,,f49a40aaaac6
+norm,,立川,character,,,立川,,f49a40aaaac6
+norm,,群馬,character,,,群馬,,f49a40aaaac6
+norm,,臺北台新戰神,character,,,臺北台新戰神,,f49a40aaaac6
+norm,,茨城,character,,,茨城,,f49a40aaaac6
+norm,,豊田合成,character,,,豊田合成,,f49a40aaaac6
+norm,,越谷,character,,,越谷,,f49a40aaaac6
+norm,,辽宁本钢,character,,,辽宁本钢,,f49a40aaaac6
+norm,,金沢,character,,,金沢,,f49a40aaaac6
+norm,,鋼鐵人,character,,,鋼鐵人,,f49a40aaaac6
+norm,,長崎,character,,,長崎,,f49a40aaaac6
+norm,,长白山恩都里,character,,,长白山恩都里,,f49a40aaaac6
+norm,,青岛崂山啤酒,character,,,青岛崂山啤酒,,f49a40aaaac6
+norm,,青森,character,,,青森,,f49a40aaaac6
+norm,,静岡,character,,,静岡,,f49a40aaaac6
+norm,,領航猿,character,,,領航猿,,f49a40aaaac6
+norm,,香川,character,,,香川,,f49a40aaaac6
+norm,,高雄全家海神,character,,,高雄全家海神,,f49a40aaaac6
+norm,,鹿児島,character,,,鹿児島,,f49a40aaaac6
+norm,,K¨ª¯²³´µ¸¹ºÀÁÂÃÄÅÇÈÉÊge,character,,,k a 23 μ 1oaaaaaaceeege,,f49a40aaaac6
+norm,,KËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝàáge,character,,,keiiiidnoooooouuuuyaage,,f49a40aaaac6
+norm,,Kâãäåçèéêëìíîïðñòóôõöge,character,,,kaaaaceeeeiiiidnoooooge,,f49a40aaaac6
+norm,,KøùúûüýÿĀāĂăĄąĆćĈĉĊċČge,character,,,kouuuuyyaaaaaacccccccge,,f49a40aaaac6
+norm,,KčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠge,character,,,kcddddeeeeeeeeeegggggge,,f49a40aaaac6
+norm,,KġĢģĤĥĦĨĩĪīĬĭĮįİıĴĵĶķge,character,,,kggghhħiiiiiiiiiijjkkge,,f49a40aaaac6
+norm,,KĹĺĻļĽľŁłŃńŅņŇňŊŌōŎŏŐge,character,,,kllllllllnnnnnnŋoooooge,,f49a40aaaac6
+norm,,KőŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦge,character,,,korrrrrrssssssssttttŧge,,f49a40aaaac6
+norm,,KŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻge,character,,,kuuuuuuuuuuuuwwyyyzzzge,,f49a40aaaac6
+norm,,KżŽžſƁƂƄƆƇƉƊƋƎƏƐƑƓƔƖƗge,character,,,kzzzsɓƃƅɔƈɖɗƌǝəɛƒɠɣɩɨge,,f49a40aaaac6
+norm,,KƘƜƝƟƠơƢƤƦƧƩƬƮƯưƱƲƳƵƷge,character,,,kƙɯɲɵooƣƥʀƨʃƭʈuuʊʋƴƶʒge,,f49a40aaaac6
+norm,,KƸƼǍǎǏǐǑǒǓǔǕǖǗǘǙǚǛǜǞǟge,character,,,kƹƽaaiioouuuuuuuuuuaage,,f49a40aaaac6
+norm,,KǠǡǤǦǧǨǩǪǫǬǭǮǯǰǴǵǶǷǸǹge,character,,,kaaǥggkkooooʒʒjggƕƿnnge,,f49a40aaaac6
+norm,,KǺǻǾǿȀȁȂȃȄȅȆȇȈȉȊȋȌȍȎȏge,character,,,kaaooaaaaeeeeiiiiooooge,,f49a40aaaac6
+norm,,KȐȑȒȓȔȕȖȗȘșȚțȜȞȟȠȢȤȦȧge,character,,,krrrruuuussttȝhhƞȣȥaage,,f49a40aaaac6
+norm,,KȨȩȪȫȬȭȮȯȰȱȲȳȺȻȽȾɁɃɄɅge,character,,,keeooooooooyyⱥȼƚⱦɂƀʉʌge,,f49a40aaaac6
+norm,,KɆɈɊɌɎᴬᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴽge,character,,,kɇɉɋɍɏabdeǝghijklmnoȣge,,f49a40aaaac6
+norm,,Kᴾᴿᵀᵁᵂᵃᵄᵅᵆᵇᵈᵉᵊᵋᵌᵍᵏᵐᵑᵒge,character,,,kprtuwaɐɑᴂbdeəɛɜgkmŋoge,,f49a40aaaac6
+norm,,Kᵓᵔᵕᵖᵗᵘᵙᵚᵛᵜᵝᵞᵟᵠᵡᵢᵣᵤᵥᵦge,character,,,kɔᴖᴗptuᴝɯvᴥβγδφχiruvβge,,f49a40aaaac6
+norm,,Kᵧᵨᵩᵪᵸᶛᶜᶝᶞᶟᶠᶡᶢᶣᶤᶥᶦᶧᶨᶩge,character,,,kγρφχнɒcɕdɜfɟɡɥɨɩɪᵻʝɭge,,f49a40aaaac6
+norm,,Kᶪᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶵᶶᶷᶸᶹᶺᶻᶼᶽge,character,,,kᶅʟɱɰɲɳɴɵɸʂʃƫʉʊᴜʋʌzʐʑge,,f49a40aaaac6
+norm,,KᶾᶿḀḁḂḃḄḅḆḇḈḉḊḋḌḍḎḏḐḑge,character,,,kʒθaabbbbbbccddddddddge,,f49a40aaaac6
+norm,,KḒḓḔḕḖḗḘḙḚḛḜḝḞḟḠḡḢḣḤḥge,character,,,kddeeeeeeeeeeffgghhhhge,,f49a40aaaac6
+norm,,KḦḧḨḩḪḫḬḭḮḯḰḱḲḳḴḵḶḷḸḹge,character,,,khhhhhhiiiikkkkkkllllge,,f49a40aaaac6
+norm,,KḺḻḼḽḾḿṀṁṂṃṄṅṆṇṈṉṊṋṌṍge,character,,,kllllmmmmmmnnnnnnnnooge,,f49a40aaaac6
+norm,,KṎṏṐṑṒṓṔṕṖṗṘṙṚṛṜṝṞṟṠṡge,character,,,koooooopppprrrrrrrrssge,,f49a40aaaac6
+norm,,KṢṣṤṥṦṧṨṩṪṫṬṭṮṯṰṱṲṳṴṵge,character,,,kssssssssttttttttuuuuge,,f49a40aaaac6
+norm,,KṶṷṸṹṺṻṼṽṾṿẀẁẂẃẄẅẆẇẈẉge,character,,,kuuuuuuvvvvwwwwwwwwwwge,,f49a40aaaac6
+norm,,KẊẋẌẍẎẏẐẑẒẓẔẕẖẗẘẙẛẠạẢge,character,,,kxxxxyyzzzzzzhtwysaaage,,f49a40aaaac6
+norm,,KảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶge,character,,,kaaaaaaaaaaaaaaaaaaaage,,f49a40aaaac6
+norm,,KặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊge,character,,,kaeeeeeeeeeeeeeeeeiiige,,f49a40aaaac6
+norm,,KịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞge,character,,,kioooooooooooooooooooge,,f49a40aaaac6
+norm,,KởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲge,character,,,kooooouuuuuuuuuuuuuuyge,,f49a40aaaac6
+norm,,KỳỴỵỶỷỸỹỺỼỾℂℇℊℋℌℍℎℏℐℑge,character,,,kyyyyyyyỻỽỿcɛghhhhħiige,,f49a40aaaac6
+norm,,KℒℓℕℙℚℛℜℝℤΩℨKÅℬℭℯℰℱℲℳge,character,,,kllnpqrrrzωzkabceefⅎmge,,f49a40aaaac6
+norm,,Kℴℵℶℷℸℹℼℽℾℿ⅀ⅅⅆⅇⅈⅉがぎぐげge,character,,,koאבגדiπγγπ∑ddeijかきくけge,,f49a40aaaac6
+norm,,Kござじずぜぞだぢづでどばぱびぴぶぷべぺぼge,character,,,kこさしすせそたちつてとははひひふふへへほge,,f49a40aaaac6
+norm,,Kぽゔ゛゜ゞガギグゲゴザジズゼゾダヂヅデドge,character,,,kほう  ゝカキクケコサシスセソタチツテトge,,f49a40aaaac6
+norm,,KバパビピブプベペボポヴヷヸヹヺヾꜢꜤꜦꜨge,character,,,kハハヒヒフフヘヘホホウワヰヱヲヽꜣꜥꜧꜩge,,f49a40aaaac6
+norm,,KꜪꜬꜮꜲꜴꜶꜸꜺꜼꜾꝀꝂꝄꝆꝈꝊꝌꝎꝐꝒge,character,,,kꜫꜭꜯꜳꜵꜷꜹꜻꜽꜿꝁꝃꝅꝇꝉꝋꝍꝏꝑꝓge,,f49a40aaaac6
+norm,,KꝔꝖꝘꝚꝜꝞꝠꝢꝤꝦꝨꝪꝬꝮꝰꝹꝻꝽꝾꞀge,character,,,kꝕꝗꝙꝛꝝꝟꝡꝣꝥꝧꝩꝫꝭꝯꝯꝺꝼᵹꝿꞁge,,f49a40aaaac6
+norm,,KꞂꞄꞆꞋꞍꞐꞒꞖꞘꞚꞜꞞꞠꞢꞤꞦꞨꞪꞫꞬge,character,,,kꞃꞅꞇꞌɥꞑꞓꞗꞙꞛꞝꞟꞡꞣꞥꞧꞩɦɜɡge,,f49a40aaaac6
+norm,,KꞭꞮꞰꞱꞲꞳꞴꞶꞸꞺꞼꞾꟀꟂꟄꟅꟆꟇꟉꟐge,character,,,kɬɪʞʇʝꭓꞵꞷꞹꞻꞽꞿꟁꟃꞔʂᶎꟈꟊꟑge,,f49a40aaaac6
+norm,,KꟖꟘꟲꟳꟴꟵꟸ︳︴︵︶︷︸︹︺︻︼︽︾︿ge,character,,,kꟗꟙcfqꟶħ__(){}〔〕【】《》〈ge,,f49a40aaaac6
+norm,,K﹀﹁﹂﹃﹄﹇﹈﹉﹊﹋﹌﹍﹎﹏﹐﹑﹒﹔﹕﹖ge,character,,,"k〉「」『』[]    ___,、.;:?ge",,f49a40aaaac6
+norm,,K﹗﹙﹚﹛﹜﹝﹞﹟﹠﹡﹢﹤﹥﹦﹨﹩﹪﹫！＂ge,character,,,"k!(){}〔〕#&*+<>=\$%@!""ge",,f49a40aaaac6
+norm,,K＃＄％＆＇（）＊＋，．／０１２３４５６７ge,character,,,"k#$%&'()*+,./01234567ge",,f49a40aaaac6
+norm,,K８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫge,character,,,k89:;<=>?@abcdefghijkge,,f49a40aaaac6
+norm,,KＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿ge,character,,,klmnopqrstuvwxyz[\]^_ge,,f49a40aaaac6
+norm,,K｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓge,character,,,k`abcdefghijklmnopqrsge,,f49a40aaaac6
+norm,,Kｔｕｖｗｘｙｚ｛｜｝～｡｢｣､･ｦｧｨｩge,character,,,ktuvwxyz{|}~。「」、・ヲァィゥge,,f49a40aaaac6
+norm,,Kｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽge,character,,,kェォャュョッーアイウエオカキクケコサシスge,,f49a40aaaac6
+norm,,Kｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑge,character,,,kセソタチツテトナニヌネノハヒフヘホマミムge,,f49a40aaaac6
+norm,,Kﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ¼½¾ÆÞßæþge,character,,,kメモヤユヨラリルレロワン1⁄41⁄23⁄4aethssaethge,,f49a40aaaac6
+norm,,KĲĳĿŀŉŒœǄǅǆǇǈǉǊǋǌǢǣǱǲge,character,,,kijijl·l·ʼnoeoedzdzdzljljljnjnjnjaeaedzdzge,,f49a40aaaac6
+norm,,KǳǼǽᴭẚẞ℀℁℃℅℆℉№℠℡™℻ゟヿꟹge,character,,,kdzaeaeaeaʾssa/ca/s°cc/oc/u°fnosmteltmfaxよりコトoege,,f49a40aaaac6
+norm,,Kﬀﬁﬂﬃﬄﬅﬆ︰︱︲﹘﹣－ge,character,,,kfffiflffifflstst..-----ge,,f49a40aaaac6
+norm,,Montré᷄al,character,,,montreal,,f49a40aaaac6
+norm,,Ko⃗ge︠,character,,,koge,,f49a40aaaac6
+norm,,Malmo𝅧҃,character,,,malmo,,f49a40aaaac6
+norm,,Koﾞge,character,,,koge,,f49a40aaaac6

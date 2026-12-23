@@ -151,6 +151,39 @@ test_that("center_logo places the team logo at the surface's center", {
   expect_s3_class(l$geom, "GeomSDVsurfaceLogo")
 })
 
+test_that("a lacrosse team's logo sits at midfield, in the field's own unit", {
+  skip_if_not_installed("sportyR", "2.4.5")
+  logo_layer <- function(p) p$layers[[length(p$layers)]]
+  first <- function(lg) sdv_teams(lg)$team_id[1]
+  size <- function(lg, ...) logo_layer(sdv_surface(lg, first(lg), center_logo = TRUE, ...))$geom_params$logo_size
+
+  l <- logo_layer(sdv_surface("pll", "Archers", center_logo = TRUE))
+  expect_equal(c(l$data$x, l$data$y), c(0, 0))
+  # dark grass takes the dark-background logo
+  expect_identical(l$data$path, logo_from_team("Archers", "pll", variant = "dark"))
+  expect_equal(l$geom_params$logo_size, 10) # yards
+  # the NLL floor is in feet (its center circle is 22 across), the NCAA women's field in meters
+  expect_equal(size("nll"), 22)
+  expect_equal(size("ncaa_mlacrosse"), 10)
+  expect_equal(size("ncaa_wlacrosse"), 9.144)
+  expect_equal(size("ncaa_wlacrosse", field_units = "yd"), 10)
+  expect_equal(size("nll", field_units = "yd"), 22 / 3)
+
+  # the field keeps its regulation colors
+  expect_identical(surface_data(sdv_surface("nll", first("nll"))), surface_data(sdv_surface("nll")))
+})
+
+test_that("every sport with teams has a ground color and a center logo", {
+  skip_if_not_installed("sportyR", "2.4.5")
+  keys <- intersect(names(surface_map), sdv_leagues())
+  geoms <- unique(vapply(surface_map[keys], `[[`, "", 1L))
+  expect_true(all(geoms %in% names(surface_base)))
+  for (lg in keys[!duplicated(vapply(surface_map[keys], `[[`, "", 1L))]) {
+    p <- sdv_surface(lg, sdv_teams(lg)$team_id[1], center_logo = TRUE)
+    expect_s3_class(p$layers[[length(p$layers)]]$geom, "GeomSDVsurfaceLogo")
+  }
+})
+
 test_that("the center logo is sized in surface units when drawn", {
   skip_if_not_installed("sportyR", "2.4.5")
   img <- withr::local_tempfile(fileext = ".png")
@@ -185,9 +218,9 @@ test_that("surfaces without team identities refuse a team", {
   expect_error(sdv_surface("fifa", "ESP"), "No team identities")
   # every key that is not an sdv team league, as in sdvplot-js
   teamless <- setdiff(names(surface_map), sdv_leagues())
-  expect_true(all(c("fifa", "atp", "nll", "wcf", "epl", "nfhs_football") %in% teamless))
+  expect_true(all(c("fifa", "atp", "world_lacrosse", "wcf", "epl", "nfhs_football") %in% teamless))
   # cfl, fiba (national teams) and iihf are team leagues of the index
-  expect_false(any(c("cfl", "fiba", "iihf") %in% teamless))
+  expect_false(any(c("cfl", "fiba", "iihf", "pll", "nll", "ncaa_mlacrosse", "ncaa_wlacrosse") %in% teamless))
   for (lg in teamless) {
     expect_error(sdv_surface(lg, "BOS"), paste0("No team identities for \"", lg, "\""), info = lg)
   }
