@@ -31,6 +31,9 @@ Hockey](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.md)
 [![Figure](../articles/individual-sports-viz_files/figure-html/lead-chart-1.png)Golf,
 Tennis, UFC and
 NASCAR](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md)
+[![Figure](../articles/new-team-sports-viz_files/figure-html/worth-chart-1.png)Lacrosse,
+Footy, Rugby and
+Volleyball](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md)
 [![Figure](../articles/social-posting_files/figure-html/logo-scatter-1.png)Social
 Posting](https://sdvplotR.sportsdataverse.org/articles/social-posting.md)
 [![Table theme preview](../reference/figures/gt_theme_pl.png)Leaderboard

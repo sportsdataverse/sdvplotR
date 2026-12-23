@@ -116,6 +116,13 @@ visualization, for each sport.
   top ten, a UFC card and the NASCAR Cup Series, and how safe a 54-hole
   golf lead is, drawn with sdvplotR headshots.
 
+- [Lacrosse, Footy, Rugby and Volleyball
+  Visualizations](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md):
+
+  Team logos and colors for 14 leagues new to sdvplotR: the NLL table,
+  the AFL ladder, the best volleyball records and a lacrosse field, and
+  what home ground is worth in the AFL and NRL.
+
 ### Cookbooks
 
 Task-oriented, cross-league recipes: logos and headshots in ggplot2,

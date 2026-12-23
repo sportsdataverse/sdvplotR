@@ -44,6 +44,9 @@
 - New article for sports that have players and no teams: *Golf, Tennis,
   UFC and NASCAR Visualizations*, with player photos for each and a
   recipe on how safe a 54-hole golf lead is.
+- New article for the 14 newest leagues: *Lacrosse, Footy, Rugby and
+  Volleyball Visualizations*, with a recipe on what home ground is worth
+  in the AFL and NRL, and when it is worth nothing.
 
 ## sdvplotR 0.3.0
 

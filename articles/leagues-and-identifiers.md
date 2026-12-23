@@ -400,6 +400,9 @@ Golf, tennis, MMA and racing have players and no teams, so
 does not list them. The headshot helpers take them by ESPN athlete id:
 see [Golf, Tennis, UFC and
 NASCAR](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md).
+Lacrosse, Australian football, rugby and college volleyball charts are
+in [Lacrosse, Footy, Rugby and
+Volleyball](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md).
 
 ## **Our Authors**
 

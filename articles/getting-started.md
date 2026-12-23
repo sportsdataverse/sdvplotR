@@ -305,6 +305,7 @@ relevant SportsDataverse data package:
 | **International basketball** | [International Basketball Visualizations](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.html) (EuroLeague, Liga ACB, ABA League, KBL, B.League) | `hoopR` |
 | **European hockey** | [European Hockey Visualizations](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.html) (SHL, Ligue Magnus) | `fastRhockey` |
 | **Golf, tennis, UFC, NASCAR** | [Golf, Tennis, UFC and NASCAR Visualizations](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.html) (player photos) | ESPN’s public JSON |
+| **Lacrosse, footy, rugby, volleyball** | [Lacrosse, Footy, Rugby and Volleyball Visualizations](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.html) (NLL, AFL, NRL, women’s college volleyball) | ESPN’s public JSON |
 
 [Leagues and
 Identifiers](https://sdvplotR.sportsdataverse.org/articles/leagues-and-identifiers.html)

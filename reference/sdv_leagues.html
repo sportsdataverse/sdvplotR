@@ -128,6 +128,7 @@ names each league and lists the id systems it carries."><meta property="og:image
     <li><a class="dropdown-item" href="../articles/intl-basketball-viz.html">International Basketball</a></li>
     <li><a class="dropdown-item" href="../articles/euro-hockey-viz.html">European Hockey</a></li>
     <li><a class="dropdown-item" href="../articles/individual-sports-viz.html">Golf, Tennis, UFC and NASCAR</a></li>
+    <li><a class="dropdown-item" href="../articles/new-team-sports-viz.html">Lacrosse, Footy, Rugby and Volleyball</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Cookbooks</h6></li>
     <li><a class="dropdown-item" href="../articles/cookbook-ggplot-logos.html">Logos in ggplot2</a></li>
@@ -292,26 +293,30 @@ identifiers each league carries.</p></div>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">sdv_leagues</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "aaf"           "aba"           "acb"           "ahl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "ajhl"          "bbl"           "bchl"          "bleague"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "bnxt"          "cba"           "cchl"          "cebl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "cfb"           "cfl"           "chl"           "cricket"      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "dbbl"          "dbl"           "del"           "easl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "echl"          "eihl"          "elh"           "euroleague"   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "f1"            "feb"           "fiba"          "gojhl"        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "ha"            "ibba"          "icehl"         "iihf"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "kbl"           "kijhl"         "kzs"           "lba"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "liiga"         "lkl"           "magnus"        "mbb"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "metal"         "mhl"           "milb"          "mjhl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "mlb"           "nba"           "nbagl"         "nbl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "nbl_au"        "ncaa_baseball" "ncaa_mhockey"  "ncaa_softball"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "ncaa_whockey"  "nfl"           "nhl"           "nl"           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "nojhl"         "ohl"           "ojhl"          "phf"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "plg"           "pwhl"          "qmjhl"         "shl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "sihf"          "sjhl"          "soccer"        "sphl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "tpbl"          "ufl"           "usfl"          "ushl"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [73] "vijhl"         "vtb"           "wbb"           "whl"          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [77] "wjbl"          "wnba"          "wnbl"          "xfl"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "aaf"              "aba"              "acb"              "afl"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "ahl"              "ajhl"             "bbl"              "bchl"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "bleague"          "bnxt"             "cba"              "cchl"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "cebl"             "cfb"              "cfl"              "chl"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "cricket"          "dbbl"             "dbl"              "del"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "easl"             "echl"             "eihl"             "elh"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "euroleague"       "f1"               "feb"              "fiba"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "gojhl"            "ha"               "ibba"             "icehl"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "iihf"             "kbl"              "kijhl"            "kzs"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "lba"              "liiga"            "lkl"              "magnus"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "mbb"              "metal"            "mhl"              "milb"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "mjhl"             "mlb"              "nba"              "nbagl"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "nbl"              "nbl_au"           "ncaa_baseball"    "ncaa_fieldhockey"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "ncaa_mhockey"     "ncaa_mlacrosse"   "ncaa_mvolleyball" "ncaa_mwaterpolo" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "ncaa_softball"    "ncaa_whockey"     "ncaa_wlacrosse"   "ncaa_wvolleyball"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "ncaa_wwaterpolo"  "nfl"              "nhl"              "nl"              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "nll"              "nojhl"            "nrl"              "ohl"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "ojhl"             "phf"              "plg"              "pll"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [73] "pwhl"             "qmjhl"            "rugby"            "shl"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [77] "sihf"             "sjhl"             "soccer"           "sphl"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [81] "tgl"              "tpbl"             "ufl"              "usfl"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [85] "ushl"             "vijhl"            "vtb"              "wbb"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [89] "whl"              "wjbl"             "wnba"             "wnbl"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [93] "wtgl"             "xfl"             </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

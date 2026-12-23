@@ -141,7 +141,7 @@ head(power)
 #>    rank team  name     record  diff off_epa def_epa    net    last3
 #>   <int> <chr> <chr>    <chr>  <int>   <dbl>   <dbl>  <dbl>    <dbl>
 #> 1     1 SF    49ers    13-1     148  0.182  -0.0282 0.211   0.255  
-#> 2     2 KC    Chiefs   9-5       99  0.0897 -0.0616 0.151   0.00297
+#> 2     2 KC    Chiefs   9-5       99  0.0894 -0.0616 0.151   0.00102
 #> 3     3 JAX   Jaguars  10-4     143  0.0453 -0.102  0.147   0.0671 
 #> 4     4 LA    Rams     8-6       59  0.0664 -0.0333 0.0996 -0.0969 
 #> 5     5 BUF   Bills    12-2     115  0.125   0.0347 0.0905  0.0112 
