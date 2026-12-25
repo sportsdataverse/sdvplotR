@@ -341,7 +341,7 @@ with packages the site already uses. The <code>.parquet</code> and
 <span><span class="va">windows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu">nflreadr</span><span class="fu">::</span><span class="fu"><a href="https://nflreadr.nflverse.com/reference/load_from_url.html" class="external-link">load_from_url</a></span><span class="op">(</span><span class="va">url</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">windows</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">windows</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 30142    20</span></span>
+<span><span class="co">#&gt; [1] 30184    20</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">windows</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "season"          "entity_type"     "entity_id"       "entity_name"    </span></span>
 <span><span class="co">#&gt;  [5] "team_id"         "metric"          "window_unit"     "window_n"       </span></span>
@@ -367,20 +367,20 @@ events before those.</li>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">windows</span>, <span class="va">entity_type</span>, <span class="va">metric</span>, <span class="va">window_unit</span>, <span class="va">window_n</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    entity_type       metric window_unit window_n    n</span></span>
-<span><span class="co">#&gt; 1       player          epa       carry       50 2469</span></span>
-<span><span class="co">#&gt; 2       player          epa       carry      100 2469</span></span>
-<span><span class="co">#&gt; 3       player          epa    dropback       50  821</span></span>
-<span><span class="co">#&gt; 4       player          epa    dropback      100  821</span></span>
-<span><span class="co">#&gt; 5       player          epa    dropback      300  821</span></span>
-<span><span class="co">#&gt; 6       player          epa      target       30 3592</span></span>
-<span><span class="co">#&gt; 7       player          epa      target       60 3592</span></span>
-<span><span class="co">#&gt; 8       player success_rate       carry       50 2469</span></span>
-<span><span class="co">#&gt; 9       player success_rate       carry      100 2469</span></span>
-<span><span class="co">#&gt; 10      player success_rate    dropback       50  821</span></span>
-<span><span class="co">#&gt; 11      player success_rate    dropback      100  821</span></span>
-<span><span class="co">#&gt; 12      player success_rate    dropback      300  821</span></span>
-<span><span class="co">#&gt; 13      player success_rate      target       30 3592</span></span>
-<span><span class="co">#&gt; 14      player success_rate      target       60 3592</span></span>
+<span><span class="co">#&gt; 1       player          epa       carry       50 2473</span></span>
+<span><span class="co">#&gt; 2       player          epa       carry      100 2473</span></span>
+<span><span class="co">#&gt; 3       player          epa    dropback       50  822</span></span>
+<span><span class="co">#&gt; 4       player          epa    dropback      100  822</span></span>
+<span><span class="co">#&gt; 5       player          epa    dropback      300  822</span></span>
+<span><span class="co">#&gt; 6       player          epa      target       30 3597</span></span>
+<span><span class="co">#&gt; 7       player          epa      target       60 3597</span></span>
+<span><span class="co">#&gt; 8       player success_rate       carry       50 2473</span></span>
+<span><span class="co">#&gt; 9       player success_rate       carry      100 2473</span></span>
+<span><span class="co">#&gt; 10      player success_rate    dropback       50  822</span></span>
+<span><span class="co">#&gt; 11      player success_rate    dropback      100  822</span></span>
+<span><span class="co">#&gt; 12      player success_rate    dropback      300  822</span></span>
+<span><span class="co">#&gt; 13      player success_rate      target       30 3597</span></span>
+<span><span class="co">#&gt; 14      player success_rate      target       60 3597</span></span>
 <span><span class="co">#&gt; 15        team          epa        play      150  243</span></span>
 <span><span class="co">#&gt; 16        team          epa        play      300  243</span></span>
 <span><span class="co">#&gt; 17        team success_rate        play      150  243</span></span>
@@ -391,7 +391,7 @@ is:</p>
 <code class="sourceCode R"><span><span class="va">as_of</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">windows</span><span class="op">$</span><span class="va">as_of_date</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">as_of</span><span class="op">)</span> <span class="op">==</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">as_of</span></span>
-<span><span class="co">#&gt; [1] "2026-12-22"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "2026-12-23"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="risers-and-fallers">Risers and fallers<a class="anchor" aria-label="anchor" href="#risers-and-fallers"></a>
@@ -420,10 +420,10 @@ average.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">group</span>, <span class="va">entity_name</span>, <span class="va">prev</span>, <span class="va">cur</span>, <span class="va">n</span>, <span class="va">pct</span>, <span class="va">delta_prev_rank</span><span class="op">)</span></span>
 <span><span class="va">movers</span></span>
 <span><span class="co">#&gt;      group                   entity_name        prev         cur   n        pct</span></span>
-<span><span class="co">#&gt; 1   Risers Stephen F. Austin Lumberjacks -0.41628297  0.18113515 150 87.0689655</span></span>
+<span><span class="co">#&gt; 1   Risers Stephen F. Austin Lumberjacks -0.41628297  0.18113515 150 88.7931034</span></span>
 <span><span class="co">#&gt; 2   Risers         Austin Peay Governors -0.23209485  0.27530237 150 97.4137931</span></span>
-<span><span class="co">#&gt; 3   Risers  Northern Arizona Lumberjacks -0.24608819  0.20172941 150 90.0862069</span></span>
-<span><span class="co">#&gt; 4   Risers                   BYU Cougars -0.13334299  0.25283643 150 95.6896552</span></span>
+<span><span class="co">#&gt; 3   Risers  Northern Arizona Lumberjacks -0.24608819  0.20172941 150 91.8103448</span></span>
+<span><span class="co">#&gt; 4   Risers                   BYU Cougars -0.13334299  0.25283643 150 96.5517241</span></span>
 <span><span class="co">#&gt; 5   Risers       California Golden Bears -0.36290097  0.00229719 150 56.8965517</span></span>
 <span><span class="co">#&gt; 6  Fallers        Northern Iowa Panthers  0.27409423 -0.29833244 150  6.4655172</span></span>
 <span><span class="co">#&gt; 7  Fallers          Holy Cross Crusaders  0.28546806 -0.20419013 150 18.1034483</span></span>
@@ -991,7 +991,7 @@ vision.</p>
 <td colspan="6" class="gt_heading gt_title gt_font_normal" style="color: #0B1A33; font-family: Chivo; font-size: 18.6px; font-weight: 800;">Offensive form: last 150 plays vs the 150 before</td>
     </tr>
 <tr class="gt_heading">
-<td colspan="6" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #4A5A75; font-family: Lato; font-size: 12.1px;">EPA per play, 2026 season, as of 2026-12-22</td>
+<td colspan="6" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #4A5A75; font-family: Lato; font-size: 12.1px;">EPA per play, 2026 season, as of 2026-12-23</td>
     </tr>
 <tr class="gt_col_headings">
 <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 11.7px; font-weight: 500;" scope="col" id="entity_name">Team</th>
@@ -1014,8 +1014,8 @@ vision.</p>
 <td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.597</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.8707 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D76068;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.8707 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D76068; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">87</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.8879 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D65A64;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.8879 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D65A64; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">89</div>
 </div></td>
 <td headers="Risers  delta_prev_rank" class="gt_row gt_right">1</td>
 </tr>
@@ -1040,8 +1040,8 @@ vision.</p>
 <td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.448</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9009 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D65660;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.9009 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D65660; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">90</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9181 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D5505C;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.9181 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D5505C; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">92</div>
 </div></td>
 <td headers="Risers  delta_prev_rank" class="gt_row gt_right">3</td>
 </tr>
@@ -1053,8 +1053,8 @@ vision.</p>
 <td headers="Risers  Change" class="gt_row gt_right" style="color: #1B7837;">+0.386</td>
 <td headers="Risers  pct" class="gt_row gt_right"><div style="position:relative; width:100%; height:26px;">
 <div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; right:11.00px; height:6.00px; border-radius:3.00px; background:#E9E9E9;"></div>
-<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9569 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D44153;"></div>
-<div style="position:absolute; top:50%; left:calc(11.00px + 0.9569 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D44153; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">96</div>
+<div style="position:absolute; top:50%; transform:translateY(-50%); left:11.00px; width:calc(calc(11.00px + 0.9655 * (100% - 22.00px)) - 11.00px); height:6.00px; border-radius:3.00px; background:#D43D51;"></div>
+<div style="position:absolute; top:50%; left:calc(11.00px + 0.9655 * (100% - 22.00px)); transform:translate(-50%,-50%); width:22.00px; height:22.00px; border-radius:50%; background:#D43D51; color:#FFFFFF; font-size:11.0px; font-weight:700; line-height:22.00px; text-align:center;">97</div>
 </div></td>
 <td headers="Risers  delta_prev_rank" class="gt_row gt_right">4</td>
 </tr>

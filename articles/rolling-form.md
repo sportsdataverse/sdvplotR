@@ -35,7 +35,7 @@ url <- paste0(
 windows <- as.data.frame(nflreadr::load_from_url(url))
 stopifnot(nrow(windows) > 0)
 dim(windows)
-#> [1] 30142    20
+#> [1] 30184    20
 names(windows)
 #>  [1] "season"          "entity_type"     "entity_id"       "entity_name"    
 #>  [5] "team_id"         "metric"          "window_unit"     "window_n"       
@@ -58,20 +58,20 @@ Each row is one player or team, one metric and one window size.
 
 count(windows, entity_type, metric, window_unit, window_n)
 #>    entity_type       metric window_unit window_n    n
-#> 1       player          epa       carry       50 2469
-#> 2       player          epa       carry      100 2469
-#> 3       player          epa    dropback       50  821
-#> 4       player          epa    dropback      100  821
-#> 5       player          epa    dropback      300  821
-#> 6       player          epa      target       30 3592
-#> 7       player          epa      target       60 3592
-#> 8       player success_rate       carry       50 2469
-#> 9       player success_rate       carry      100 2469
-#> 10      player success_rate    dropback       50  821
-#> 11      player success_rate    dropback      100  821
-#> 12      player success_rate    dropback      300  821
-#> 13      player success_rate      target       30 3592
-#> 14      player success_rate      target       60 3592
+#> 1       player          epa       carry       50 2473
+#> 2       player          epa       carry      100 2473
+#> 3       player          epa    dropback       50  822
+#> 4       player          epa    dropback      100  822
+#> 5       player          epa    dropback      300  822
+#> 6       player          epa      target       30 3597
+#> 7       player          epa      target       60 3597
+#> 8       player success_rate       carry       50 2473
+#> 9       player success_rate       carry      100 2473
+#> 10      player success_rate    dropback       50  822
+#> 11      player success_rate    dropback      100  822
+#> 12      player success_rate    dropback      300  822
+#> 13      player success_rate      target       30 3597
+#> 14      player success_rate      target       60 3597
 #> 15        team          epa        play      150  243
 #> 16        team          epa        play      300  243
 #> 17        team success_rate        play      150  243
@@ -85,7 +85,7 @@ This file is the season in progress. The date shows how current it is:
 as_of <- unique(windows$as_of_date)
 stopifnot(length(as_of) == 1)
 as_of
-#> [1] "2026-12-22"
+#> [1] "2026-12-23"
 ```
 
 ## Risers and fallers
@@ -116,10 +116,10 @@ movers <- bind_rows(
   select(group, entity_name, prev, cur, n, pct, delta_prev_rank)
 movers
 #>      group                   entity_name        prev         cur   n        pct
-#> 1   Risers Stephen F. Austin Lumberjacks -0.41628297  0.18113515 150 87.0689655
+#> 1   Risers Stephen F. Austin Lumberjacks -0.41628297  0.18113515 150 88.7931034
 #> 2   Risers         Austin Peay Governors -0.23209485  0.27530237 150 97.4137931
-#> 3   Risers  Northern Arizona Lumberjacks -0.24608819  0.20172941 150 90.0862069
-#> 4   Risers                   BYU Cougars -0.13334299  0.25283643 150 95.6896552
+#> 3   Risers  Northern Arizona Lumberjacks -0.24608819  0.20172941 150 91.8103448
+#> 4   Risers                   BYU Cougars -0.13334299  0.25283643 150 96.5517241
 #> 5   Risers       California Golden Bears -0.36290097  0.00229719 150 56.8965517
 #> 6  Fallers        Northern Iowa Panthers  0.27409423 -0.29833244 150  6.4655172
 #> 7  Fallers          Holy Cross Crusaders  0.28546806 -0.20419013 150 18.1034483

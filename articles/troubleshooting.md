@@ -157,7 +157,7 @@ sdv_versions()
 #> [1] "0.3.0.9000"
 #> 
 #> $index_version
-#> [1] "634fffa93de4"
+#> [1] "39584485cb03"
 #> 
 #> $index_source
 #> [1] "snapshot"

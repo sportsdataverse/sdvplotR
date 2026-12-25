@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-23:** the 2026-27 season, 34-40 games in per team.
+**Updated 2026-12-25:** the 2026-27 season, 34-40 games in per team.
 Early-season tables move a lot from week to week.
 
 This page is rebuilt every week with the site. It builds the standings,
