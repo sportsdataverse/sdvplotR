@@ -1,6 +1,6 @@
 # sdvplotR (development version)
 
-* The bundled team index (`634fffa93de4`, team data as of 2026-12-23) covers
+* The bundled team index (`39584485cb03`, team data as of 2026-12-23) covers
   94 leagues. Fourteen are new from ESPN, with 932 teams, their logos and
   colors: `"pll"` and `"nll"` (lacrosse), `"afl"` (Australian football),
   `"nrl"` (rugby league), `"rugby"` (rugby union, clubs and countries), `"tgl"`
@@ -11,6 +11,9 @@
   `"sihf"`, `"liiga"`, `"del"`, `"icehl"`, `"eihl"`, `"metal"`) add 127 teams
   with their logos and colors. Existing leagues gain new teams, names and
   colors; the former names and codes still resolve.
+  Ten college names that ESPN misspells are corrected ("Massachusetts
+  Minutewomen", "Xavier Musketeers", "Franklin Pierce"); the old spellings
+  still resolve.
 * `sdv_surface()` takes a team for `"pll"`, `"nll"`, `"ncaa_mlacrosse"` and
   `"ncaa_wlacrosse"`, and `center_logo = TRUE` draws its logo at midfield. They
   drew only the plain field before.
