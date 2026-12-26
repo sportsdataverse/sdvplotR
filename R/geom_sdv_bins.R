@@ -8,7 +8,7 @@ StatSdvBins <- ggplot2::ggproto("StatSdvBins", ggplot2::Stat,
   dropped_aes = "weight", # summed into each cell's weight
   # shape and size are the lattice bins_layer() resolved from the user's radius / side / equal_area; cell_fill
   # scales the drawn cell (not the lattice), and cells under min_count are not drawn
-  compute_group = function(data, scales, shape = "hex", size = 1, origin = c(0, 0), cell_fill = 1, min_count = 1) {
+  compute_group = function(data, scales, shape = "square", size = 1, origin = c(0, 0), cell_fill = 1, min_count = 1) {
     b <- bin_cells(bin_points(data$x, data$y, list(shape = shape, size = size), origin), data$weight)
     # the cell's extent, so the position scales train on whole cells, not centres
     v <- cell_vertices(shape, size)
@@ -49,19 +49,19 @@ GeomSdvBins <- ggplot2::ggproto("GeomSdvBins", ggplot2::Geom,
   }
 )
 
-#' Hexagonal or square bins
+#' Square or hexagonal bins
 #'
-#' @description Bins x/y points into hexagons (`shape = "hex"`, the default)
-#'   or squares (`shape = "square"`) and draws each cell filled by its count.
+#' @description Bins x/y points into squares (`shape = "square"`, the default)
+#'   or hexagons (`shape = "hex"`) and draws each cell filled by its count.
 #'   The cells are [sdv_bins()]'s, so they match sdvplot (Python) and
 #'   sdvplot-js. Sizes are in data units, so on a court from [sdv_surface()]
-#'   with [sdv_court_coords()]'s `court_x` / `court_y` (feet), `radius = 1`
-#'   is a 1-foot hexagon and `side = 1.5` a 1.5-foot square. Map `weight`
+#'   with [sdv_court_coords()]'s `court_x` / `court_y` (feet), `side = 1.5`
+#'   is a 1.5-foot square and `radius = 1` a 1-foot hexagon. Map `weight`
 #'   (as in [ggplot2::geom_hex()]) to sum a value per cell, and fill by it
 #'   with `aes(fill = after_stat(weight))`.
 #' @details Unlike [ggplot2::geom_hex()], whose cells stretch with the axes,
-#'   these are true hexagons and squares in data space, sized by `radius` or
-#'   `side` rather than a bin count: under [ggplot2::coord_fixed()] (as
+#'   these are true squares and hexagons in data space, sized by `side` or
+#'   `radius` rather than a bin count: under [ggplot2::coord_fixed()] (as
 #'   [sdv_surface()] draws) they look regular. The lattice has a cell centered
 #'   on `origin`, by default the data origin (center court on an
 #'   [sdv_surface()] court); for a hoop-centered lattice, set `origin` to the
@@ -104,9 +104,9 @@ GeomSdvBins <- ggplot2::ggproto("GeomSdvBins", ggplot2::Geom,
 #'   whole.
 #'
 #'   ```r
-#'   d$cell_id <- sdv_bin_ids(d$x, d$y, radius = 0.3)
+#'   d$cell_id <- sdv_bin_ids(d$x, d$y, side = 0.5)
 #'   p <- ggplot(plotly::highlight_key(d, ~cell_id), aes(x, y)) +
-#'     geom_sdv_bins(radius = 0.3, alpha = 0.7) +
+#'     geom_sdv_bins(side = 0.5, alpha = 0.7) +
 #'     geom_point(size = 0.5) +
 #'     coord_fixed()
 #'   plotly::highlight(plotly::ggplotly(p), on = "plotly_click", off = "plotly_doubleclick")
@@ -130,31 +130,30 @@ GeomSdvBins <- ggplot2::ggproto("GeomSdvBins", ggplot2::Geom,
 #' set.seed(1)
 #' d <- data.frame(x = rnorm(500), y = rnorm(500))
 #' ggplot(d, aes(x, y)) +
-#'   geom_sdv_bins(radius = 0.3) +
+#'   geom_sdv_bins(side = 0.5) +
 #'   coord_fixed()
 #' ggplot(d, aes(x, y)) +
-#'   geom_sdv_bins(aes(fill = after_stat(density)),
-#'     shape = "square", radius = 0.3, equal_area = TRUE
-#'   ) +
+#'   geom_sdv_bins(aes(fill = after_stat(density)), shape = "hex", radius = 0.3) +
 #'   coord_fixed()
 #' # touching squares, and no single-point cells
 #' ggplot(d, aes(x, y)) +
-#'   geom_sdv_bins(shape = "square", side = 0.4, cell_fill = 1, min_count = 2) +
+#'   geom_sdv_bins(side = 0.4, cell_fill = 1, min_count = 2) +
 #'   coord_fixed()
-geom_sdv_bins <- function(mapping = NULL, data = NULL, position = "identity", ..., shape = "hex", radius = NULL,
+geom_sdv_bins <- function(mapping = NULL, data = NULL, position = "identity", ..., shape = "square", radius = NULL,
                           side = NULL, equal_area = FALSE, origin = c(0, 0), cell_fill = NULL, min_count = 1,
                           na.rm = FALSE, show.legend = NA, inherit.aes = TRUE) {
   bins_layer(GeomSdvBins, mapping, data, position, ...,
     shape = shape, radius = radius, side = side, equal_area = equal_area, origin = origin, cell_fill = cell_fill,
-    min_count = min_count, na.rm = na.rm,
+    min_count = min_count, na.rm = na.rm, unset = missing(shape),
     show.legend = show.legend, inherit.aes = inherit.aes
   )
 }
 
 bins_layer <- function(geom, mapping, data, position, ..., shape, radius, side, equal_area, origin, cell_fill,
-                       min_count, na.rm, show.legend, inherit.aes, stat = StatSdvBins, call = rlang::caller_env()) {
+                       min_count, na.rm, show.legend, inherit.aes, unset = FALSE,
+                       stat = StatSdvBins, call = rlang::caller_env()) {
   # fail at the call, not at print
-  lattice <- bin_lattice(shape, radius, side, equal_area, call = call)
+  lattice <- bin_lattice(shape, radius, side, equal_area, unset, call = call)
   bin_points(numeric(), numeric(), lattice, origin, call = call)
   cell_fill <- cell_fill %||% if (lattice$shape == "square") 0.88 else 1
   if (!(is.numeric(cell_fill) && length(cell_fill) == 1 && isTRUE(cell_fill > 0 && cell_fill <= 1))) {
@@ -182,7 +181,7 @@ StatSdvBinsInteractive <- ggplot2::ggproto("StatSdvBinsInteractive", StatSdvBins
 # A mapping as a plain named list (ggplot2 4's S7 mapping has no as.list()), NULL entries kept.
 aes_list <- function(m) stats::setNames(lapply(names(m), function(n) m[[n]]), names(m))
 
-#' Interactive hexagonal or square bins (ggiraph)
+#' Interactive square or hexagonal bins (ggiraph)
 #'
 #' @description [geom_sdv_bins()] with ggiraph's interactivity: each cell's
 #'   `data_id` is its cell id (`after_stat(cell_id)`) unless you map one, so a
@@ -213,10 +212,10 @@ aes_list <- function(m) stats::setNames(lapply(names(m), function(n) m[[n]]), na
 #'   set.seed(1)
 #'   d <- data.frame(x = rnorm(300), y = rnorm(300))
 #'   # the points carry their cell's id, so a cell and its points link
-#'   d$cell_id <- sdv_bin_ids(d$x, d$y, shape = "square", side = 0.5)
+#'   d$cell_id <- sdv_bin_ids(d$x, d$y, side = 0.5)
 #'   p <- ggplot(d, aes(x, y)) +
 #'     geom_sdv_bins_interactive(aes(tooltip = after_stat(count)),
-#'       shape = "square", side = 0.5, alpha = 0.6
+#'       side = 0.5, alpha = 0.6
 #'     ) +
 #'     ggiraph::geom_point_interactive(aes(data_id = cell_id), size = 0.8) +
 #'     coord_fixed()
@@ -229,7 +228,7 @@ aes_list <- function(m) stats::setNames(lapply(names(m), function(n) m[[n]]), na
 #'   )
 #' }
 #' }
-geom_sdv_bins_interactive <- function(mapping = NULL, data = NULL, position = "identity", ..., shape = "hex",
+geom_sdv_bins_interactive <- function(mapping = NULL, data = NULL, position = "identity", ..., shape = "square",
                                       radius = NULL, side = NULL, equal_area = FALSE, origin = c(0, 0),
                                       cell_fill = NULL, min_count = 1, na.rm = FALSE, show.legend = NA,
                                       inherit.aes = TRUE) {
@@ -243,7 +242,7 @@ geom_sdv_bins_interactive <- function(mapping = NULL, data = NULL, position = "i
   )
   bins_layer(geom, mapping, data, position, ...,
     shape = shape, radius = radius, side = side, equal_area = equal_area, origin = origin, cell_fill = cell_fill,
-    min_count = min_count, na.rm = na.rm,
+    min_count = min_count, na.rm = na.rm, unset = missing(shape),
     show.legend = show.legend, inherit.aes = inherit.aes, stat = StatSdvBinsInteractive
   )
 }

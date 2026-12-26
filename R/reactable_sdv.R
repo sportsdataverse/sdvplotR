@@ -16,6 +16,8 @@
 #'   A team without it gets its closest mark, and in the browser the image
 #'   falls back to the default mark when the variant's file fails to load.
 #' @param height Numeric. Image height in pixels.
+#' @param clip For headshots: `"none"` (the default) shows the whole photo,
+#'   `"circle"` crops it to a circle `height` across.
 #' @param default_img Character. Fallback image URL used when the value cannot
 #'   be resolved. If `NULL` (the default) the raw value is shown instead.
 #' @return A function with signature `function(value, index)` suitable for the
@@ -84,12 +86,15 @@ reactable_sdv_headshots <- function(
     league,
     height = 40,
     default_img = NULL,
-    id_system = "espn"
+    id_system = "espn",
+    clip = "none"
 ) {
   league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
+  clip <- check_clip(clip)
+  css <- if (clip == "circle") circle_css(paste0(height, "px")) else ""
   function(value, index) {
-    img_tag(headshot_from_id(value, league, id_system), headshot_alt(value), height, default_img, value)
+    img_tag(headshot_from_id(value, league, id_system), headshot_alt(value), height, default_img, value, css = css)
   }
 }
 
@@ -117,7 +122,7 @@ cell_marks <- function(lookup, league, season, variant, id_system, strict) {
 # text when there is no image, and is the alt of the `default_img` stand-in.
 # `fallback` is the default image a variant (dark, light, ...) swaps to in the
 # browser when the variant fails to load.
-img_tag <- function(url, alt, height, default_img, value = alt, fallback = NA) {
+img_tag <- function(url, alt, height, default_img, value = alt, fallback = NA, css = "") {
   force(value)
   if (is.na(url) || !nzchar(url)) {
     url <- default_img
@@ -128,8 +133,8 @@ img_tag <- function(url, alt, height, default_img, value = alt, fallback = NA) {
     return(as.character(value))
   }
   sprintf(
-    '<img src="%s" style="height:%spx;vertical-align:middle;" alt="%s"%s />',
-    url, height, htmltools::htmlEscape(as.character(alt), attribute = TRUE),
+    '<img src="%s" style="height:%spx;%svertical-align:middle;" alt="%s"%s />',
+    url, height, css, htmltools::htmlEscape(as.character(alt), attribute = TRUE),
     img_onerror(url, fallback)
   )
 }

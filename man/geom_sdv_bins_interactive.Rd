@@ -2,14 +2,14 @@
 % Please edit documentation in R/geom_sdv_bins.R
 \name{geom_sdv_bins_interactive}
 \alias{geom_sdv_bins_interactive}
-\title{Interactive hexagonal or square bins (ggiraph)}
+\title{Interactive square or hexagonal bins (ggiraph)}
 \usage{
 geom_sdv_bins_interactive(
   mapping = NULL,
   data = NULL,
   position = "identity",
   ...,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -29,17 +29,16 @@ optional.}
 \item{...}{Other arguments passed on to \code{\link[ggplot2:layer]{ggplot2::layer()}}, such as
 \code{colour}, \code{linewidth} or \code{alpha} set to a value.}
 
-\item{shape}{\code{"hex"} (the default) or \code{"square"}.}
+\item{shape}{\code{"square"} (the default) or \code{"hex"}. Up to sdvplotR 0.3.0 the
+default was \code{"hex"}.}
 
-\item{radius}{The hexagons' circumradius; for squares, with
-\code{equal_area = TRUE}, the circumradius of the hexagon whose area each
-square has.}
+\item{radius}{The hexagons' circumradius; for squares, in place of \code{side},
+the circumradius of the hexagon whose area each square has.}
 
 \item{side}{The squares' side.}
 
-\item{equal_area}{For squares: size them by \code{radius} to the area of a
-hexagon of that circumradius, so a hex chart and a square chart of the
-same data have cells of the same area.}
+\item{equal_area}{For squares: \code{TRUE} insists on sizing them by \code{radius}.
+Giving \code{radius} is enough, so this is rarely needed.}
 
 \item{origin}{The point a cell is centered on, \code{c(x, y)} in the points'
 units: a hoop-centered lattice, origin = the basket's coordinates. The
@@ -85,10 +84,10 @@ if (requireNamespace("ggiraph", quietly = TRUE)) {
   set.seed(1)
   d <- data.frame(x = rnorm(300), y = rnorm(300))
   # the points carry their cell's id, so a cell and its points link
-  d$cell_id <- sdv_bin_ids(d$x, d$y, shape = "square", side = 0.5)
+  d$cell_id <- sdv_bin_ids(d$x, d$y, side = 0.5)
   p <- ggplot(d, aes(x, y)) +
     geom_sdv_bins_interactive(aes(tooltip = after_stat(count)),
-      shape = "square", side = 0.5, alpha = 0.6
+      side = 0.5, alpha = 0.6
     ) +
     ggiraph::geom_point_interactive(aes(data_id = cell_id), size = 0.8) +
     coord_fixed()

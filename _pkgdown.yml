@@ -299,9 +299,9 @@ reference:
       team league's surface takes a team's colors and its logo at center.
     contents:
       - sdv_surface
-  - title: "Hexagonal and Square Bins"
+  - title: "Square and Hexagonal Bins"
     desc: >
-      Bin points into hexagons or equal-area squares, the lattice sdvplot and
+      Bin points into squares or hexagons, the lattice sdvplot and
       sdvplot-js share, and draw or link the cells.
     contents:
       - sdv_bins
