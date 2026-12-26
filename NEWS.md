@@ -43,6 +43,14 @@
   Hockey Visualizations*. Each ends with a recipe: whether a circuit decides how
   much qualifying matters, whether a CFL lead is less safe than an NFL one, and
   what a second game in two nights costs.
+* Every league in the index is now drawn in at least one article (65 of 94 were).
+  *International Basketball* gains 18 leagues and a recipe on which league is the
+  most balanced, and *European Hockey* eight. Three articles are new, each with a
+  recipe: *Women's, Minor-League and College Hockey* (how much of an AHL season
+  carries over), *Spring Football, the Minors and College Diamonds* (whether
+  baseball's run rule works in softball) and *Cricket and National Teams* (how many
+  runs are enough in a T20).
+* The README installs sdvplotR from CRAN.
 
 # sdvplotR 0.3.0
 

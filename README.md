@@ -5,9 +5,11 @@
 
 <!-- badges: start -->
 
-<!-- [![CRAN version](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=CRAN%20version&prefix=v&query=%24.Version&url=https%3A%2F%2Fcrandb.r-pkg.org%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR) -->
+[![CRAN
+version](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=CRAN%20version&prefix=v&query=%24.Version&url=https%3A%2F%2Fcrandb.r-pkg.org%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR)
 
-<!-- [![CRAN downloads](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=Downloads&query=%24%5B0%5D.downloads&url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2F2026-01-01%3Alast-day%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR) -->
+[![CRAN
+downloads](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=Downloads&query=%24%5B0%5D.downloads&url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2F2026-01-01%3Alast-day%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR)
 
 [![R-universe](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=r-universe&prefix=v&query=%24.Version&url=https%3A%2F%2Fsportsdataverse.r-universe.dev%2Fapi%2Fpackages%2FsdvplotR)](https://sportsdataverse.r-universe.dev/sdvplotR)
 [![Version-Number](https://img.shields.io/github/r-package/v/sportsdataverse/sdvplotR?label=sdvplotR&logo=R&style=for-the-badge)](https://github.com/sportsdataverse/sdvplotR/)
@@ -16,9 +18,11 @@
 [![pkgdown](https://img.shields.io/github/actions/workflow/status/sportsdataverse/sdvplotR/pkgdown.yaml?branch=main&label=pkgdown&logo=github&style=for-the-badge)](https://github.com/sportsdataverse/sdvplotR/actions/workflows/pkgdown.yaml)
 [![Lifecycle:
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg?style=for-the-badge&logo=github)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/sportsdataverse/sdvplotR/blob/main/LICENSE.md)
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/sportsdataverse/sdvplotR/blob/main/LICENSE.md)
 [![Contributors](https://img.shields.io/github/contributors/sportsdataverse/sdvplotR?style=for-the-badge)](https://github.com/sportsdataverse/sdvplotR/graphs/contributors)
-[![GitHub stars](https://img.shields.io/github/stars/sportsdataverse/sdvplotR?style=for-the-badge&logo=github)](https://github.com/sportsdataverse/sdvplotR)
+[![GitHub
+stars](https://img.shields.io/github/stars/sportsdataverse/sdvplotR?style=for-the-badge&logo=github)](https://github.com/sportsdataverse/sdvplotR)
 [![X
 Follow](https://img.shields.io/badge/%40SportsDataverse-blue?logo=x&style=for-the-badge)](https://x.com/SportsDataverse)
 [![PyPI
@@ -64,7 +68,8 @@ Data freshness and pipeline status for every SportsDataverse dataset:
 
 ## **Installation**
 
-Once on CRAN, install the released version with:
+Install the released version from
+[CRAN](https://CRAN.R-project.org/package=sdvplotR) with:
 
 ``` r
 install.packages("sdvplotR")
@@ -83,7 +88,7 @@ pak::pak("sportsdataverse/sdvplotR")
 ```
 
 ``` r
-# or from R-universe (binary builds):
+# or its binary builds from R-universe:
 install.packages("sdvplotR", repos = c("https://sportsdataverse.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
@@ -92,7 +97,7 @@ install.packages("sdvplotR", repos = c("https://sportsdataverse.r-universe.dev",
 The same team colors, logos, wordmarks and headshots are on PyPI as
 [**`sdvplot`**](https://pypi.org/project/sdvplot/) (Python 3.10+), with
 adapters for matplotlib and seaborn, plotnine, Plotly, Altair, Bokeh,
-HoloViews, great\_tables and folium. `sdvplot.great_tables` ports this
+HoloViews, great_tables and folium. `sdvplot.great_tables` ports this
 package’s table themes, cell styling, legends and image export. Docs:
 [sdvplot.sportsdataverse.org](https://sdvplot.sportsdataverse.org/).
 Source:
@@ -123,7 +128,7 @@ Every team-aware function takes a `league` argument (`"nfl"`, `"nba"`,
 `"wnba"`, `"mlb"`, `"nhl"`, `"cfb"`, `"mbb"`, `"wbb"`, `"soccer"` and
 the rest of `sdv_leagues()`). Team identifiers are resolved
 automatically: full names, abbreviations from other data providers
-(ESPN, nflverse, MLB Stats, nba\_api, NHL, CFBD, NCAA and more) and the
+(ESPN, nflverse, MLB Stats, nba_api, NHL, CFBD, NCAA and more) and the
 codes of relocated franchises all resolve to the same team.
 `sdv_resolve()` shows the id a value resolves to, `sdv_suggest()`
 proposes candidates for a typo, and `season` selects the era for codes
@@ -252,6 +257,16 @@ every article by its picture, each linking to the article that draws it.
 [MBB](https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html) ·
 [WBB](https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html) ·
 [Soccer](https://sdvplotR.sportsdataverse.org/articles/soccer-viz.html)
+· [International
+Basketball](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.html)
+· [European
+Hockey](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.html)
+· [more
+hockey](https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.html)
+· [the minors and spring
+football](https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.html)
+·
+[cricket](https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.html)
 
 **Cookbooks:** [Getting
 Started](https://sdvplotR.sportsdataverse.org/articles/getting-started.html)
@@ -336,8 +351,8 @@ and the [NEWS](https://sdvplotR.sportsdataverse.org/news/index.html).
 
 ## **Companion packages**
 
-- [**`sportyR`**](https://sportyR.sportsdataverse.org/) draws the playing
-  surfaces that `sdvplotR` paints in team colors.
+- [**`sportyR`**](https://sportyR.sportsdataverse.org/) draws the
+  playing surfaces that `sdvplotR` paints in team colors.
 - [**`ggpath`**](https://mrcaseb.github.io/ggpath/) is the image engine
   underneath the logo and headshot layers.
 - [**`nflplotR`**](https://nflplotr.nflverse.com/) and
@@ -351,21 +366,21 @@ and the [NEWS](https://sdvplotR.sportsdataverse.org/news/index.html).
 
 `sdvplotR` draws the pictures; the companion packages fetch the data.
 
-| Package                                                                                                                                             | Sport / Scope                            |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| [**cfbfastR**](https://cfbfastR.sportsdataverse.org/)                                                                                               | College football                         |
-| [**hoopR**](https://hoopR.sportsdataverse.org/)                                                                                                     | Men’s basketball (NBA and NCAA)          |
-| [**wehoop**](https://wehoop.sportsdataverse.org/)                                                                                                   | Women’s basketball (WNBA and NCAA)       |
-| [**fastRhockey**](https://fastRhockey.sportsdataverse.org/)                                                                                         | Hockey (NHL and PWHL)                    |
-| [**baseballr**](https://billpetti.github.io/baseballr/)                                                                                             | Baseball (MLB, MiLB, NCAA)               |
-| [**nflfastR**](https://github.com/nflverse/nflfastR) · [**nflreadr**](https://nflreadr.nflverse.com/)                                               | NFL play-by-play and data loaders        |
-| [**oddsapiR**](https://oddsapiR.sportsdataverse.org/)                                                                                               | Sports betting odds                      |
-| [**cfbseedR**](https://cfbseedR.sportsdataverse.org/)                                                                                               | CFB seeding and playoff simulation       |
-| [**sportyR**](https://sportyR.sportsdataverse.org/)                                                                                                 | Playing-surface plots                    |
-| [**sportsdataverse-R**](https://r.sportsdataverse.org/)                                                                                             | Umbrella R metapackage                   |
-| [**sdvplot**](https://sdvplot.sportsdataverse.org/)                                                                                                 | Python plots and tables                  |
+| Package | Sport / Scope |
+|----|----|
+| [**cfbfastR**](https://cfbfastR.sportsdataverse.org/) | College football |
+| [**hoopR**](https://hoopR.sportsdataverse.org/) | Men’s basketball (NBA and NCAA) |
+| [**wehoop**](https://wehoop.sportsdataverse.org/) | Women’s basketball (WNBA and NCAA) |
+| [**fastRhockey**](https://fastRhockey.sportsdataverse.org/) | Hockey (NHL and PWHL) |
+| [**baseballr**](https://billpetti.github.io/baseballr/) | Baseball (MLB, MiLB, NCAA) |
+| [**nflfastR**](https://github.com/nflverse/nflfastR) · [**nflreadr**](https://nflreadr.nflverse.com/) | NFL play-by-play and data loaders |
+| [**oddsapiR**](https://oddsapiR.sportsdataverse.org/) | Sports betting odds |
+| [**cfbseedR**](https://cfbseedR.sportsdataverse.org/) | CFB seeding and playoff simulation |
+| [**sportyR**](https://sportyR.sportsdataverse.org/) | Playing-surface plots |
+| [**sportsdataverse-R**](https://r.sportsdataverse.org/) | Umbrella R metapackage |
+| [**sdvplot**](https://sdvplot.sportsdataverse.org/) | Python plots and tables |
 | [**@sportsdataverse/sdvplot**](https://plot.sportsdataverse.org) · [**@sportsdataverse/sdvtables**](https://plot.sportsdataverse.org/guides/tables) | JavaScript / TypeScript plots and tables |
-| [**sportsdataverse-py**](https://py.sportsdataverse.org/) · [**sportsdataverse.js**](https://js.sportsdataverse.org/)                               | Python and Node.js                       |
+| [**sportsdataverse-py**](https://py.sportsdataverse.org/) · [**sportsdataverse.js**](https://js.sportsdataverse.org/) | Python and Node.js |
 
 See the full ecosystem at
 [sportsdataverse.org](https://sportsdataverse.org/).
@@ -385,25 +400,24 @@ stars](https://img.shields.io/github/stars/sportsdataverse/sdvplotR.svg?color=ee
 
 ## **Our Authors**
 
-  - [Saiem Gilani](https://x.com/saiemgilani)
-    <a href="https://orcid.org/0000-0002-7194-9067" target="orcid.widget" aria-label="ORCID"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID logo" style="width:1em;margin-right:.5em;"/></a><br>
-    <a href="https://x.com/saiemgilani" target="_blank"><img src="https://img.shields.io/badge/%40saiemgilani-blue?logo=x&amp;style=for-the-badge" alt="@saiemgilani"/></a>
-    <a href="https://github.com/saiemgilani" target="_blank"><img src="https://img.shields.io/github/followers/saiemgilani?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@saiemgilani"/></a>
+- [Saiem Gilani](https://x.com/saiemgilani)
+  <a href="https://orcid.org/0000-0002-7194-9067" target="orcid.widget" aria-label="ORCID"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID logo" style="width:1em;margin-right:.5em;"/></a><br>
+  <a href="https://x.com/saiemgilani" target="_blank"><img src="https://img.shields.io/badge/%40saiemgilani-blue?logo=x&amp;style=for-the-badge" alt="@saiemgilani"/></a>
+  <a href="https://github.com/saiemgilani" target="_blank"><img src="https://img.shields.io/github/followers/saiemgilani?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@saiemgilani"/></a>
 
-  - [Sebastian Carl](https://x.com/mrcaseb) <br>
-    <a href="https://x.com/mrcaseb" target="_blank"><img src="https://img.shields.io/badge/%40mrcaseb-blue?logo=x&amp;style=for-the-badge" alt="@mrcaseb"/></a>
-    <a href="https://github.com/mrcaseb" target="_blank"><img src="https://img.shields.io/github/followers/mrcaseb?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@mrcaseb"/></a>
+- [Sebastian Carl](https://x.com/mrcaseb) <br>
+  <a href="https://x.com/mrcaseb" target="_blank"><img src="https://img.shields.io/badge/%40mrcaseb-blue?logo=x&amp;style=for-the-badge" alt="@mrcaseb"/></a>
+  <a href="https://github.com/mrcaseb" target="_blank"><img src="https://img.shields.io/github/followers/mrcaseb?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@mrcaseb"/></a>
 
-  - [Jared Lee](https://github.com/Kazink36) <br>
-    <a href="https://github.com/Kazink36" target="_blank"><img src="https://img.shields.io/github/followers/Kazink36?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@Kazink36"/></a>
+- [Jared Lee](https://github.com/Kazink36) <br>
+  <a href="https://github.com/Kazink36" target="_blank"><img src="https://img.shields.io/github/followers/Kazink36?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@Kazink36"/></a>
 
-  - [Camden Kay](https://x.com/camdenkay) <br>
-    <a href="https://x.com/camdenkay" target="_blank"><img src="https://img.shields.io/badge/%40camdenkay-blue?logo=x&amp;style=for-the-badge" alt="@camdenkay"/></a>
-    <a href="https://github.com/camdenk" target="_blank"><img src="https://img.shields.io/github/followers/camdenk?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@camdenk"/></a>
+- [Camden Kay](https://x.com/camdenkay) <br>
+  <a href="https://x.com/camdenkay" target="_blank"><img src="https://img.shields.io/badge/%40camdenkay-blue?logo=x&amp;style=for-the-badge" alt="@camdenkay"/></a>
+  <a href="https://github.com/camdenk" target="_blank"><img src="https://img.shields.io/github/followers/camdenk?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@camdenk"/></a>
 
-  - [Andrew Weatherman](https://github.com/andreweatherman) (gtUtils)
-    <br>
-    <a href="https://github.com/andreweatherman" target="_blank"><img src="https://img.shields.io/github/followers/andreweatherman?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@andreweatherman"/></a>
+- [Andrew Weatherman](https://github.com/andreweatherman) (gtUtils) <br>
+  <a href="https://github.com/andreweatherman" target="_blank"><img src="https://img.shields.io/github/followers/andreweatherman?color=eee&amp;logo=Github&amp;style=for-the-badge" alt="@andreweatherman"/></a>
 
 <!-- cheatsheet-section -->
 

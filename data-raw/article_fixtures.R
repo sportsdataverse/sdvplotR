@@ -349,6 +349,118 @@ fx_euro_hockey <- function() {
   )
 }
 
+fx_intl_more <- function() {
+  # intl-basketball-viz, chunk load-more: the 2025-26 regular-season records of eleven more leagues.
+  # `team_id` is each league's id in the team index; its column in the reader differs, see the article.
+  record <- function(d, league, id, wins, losses) {
+    tibble(league = league, team_id = as.character(d[[id]]), wins = d[[wins]], losses = d[[losses]])
+  }
+  # the Serie A table numbers clubs per season; the index has the club id
+  lba <- hoopR::lba_standings(championship_id = 596, round = 30) |>
+    inner_join(select(hoopR::lba_teams(2026), team_id, club_id), by = "team_id")
+  # the BNXT table numbers entries per competition; `uu_team_id` is the team
+  bnxt <- hoopR::sportpress_standings(competition_id = 24, phase_id = 169) |>
+    inner_join(select(hoopR::sportpress_competition_teams(24), competition_team_id, uu_team_id), by = "competition_team_id")
+  more <- bind_rows(
+    record(hoopR::scb_standings(league = "bbl", season = 2026), "bbl", "team_id", "total_victories", "total_losses"),
+    record(bnxt, "bnxt", "uu_team_id", "win", "loss"),
+    record(hoopR::cebl_standings(2026), "cebl", "team_id", "wins", "losses"),
+    record(hoopR::sportality_standings(hoopR::sportality_ssgt_uuid(2026)), "dbl", "team_id", "w", "l"),
+    record(hoopR::ibba_teams(2026), "ibba", "team_uid", "wins", "losses"),
+    record(lba, "lba", "club_id", "wins", "defeats"),
+    record(hoopR::nbl_rosetta_standings(2026), "nbl_au", "team_id", "won", "lost"),
+    record(hoopR::pleague_standings(2026), "plg", "team_id", "wins", "losses"),
+    record(hoopR::tpbl_standings(division_id = 9), "tpbl", "team_id", "won", "lost"),
+    record(hoopR::vtb_infobasket_standings(comp_id = 50720), "vtb", "team_id", "won", "lost"),
+    record(hoopR::nbl_rosetta_standings(2026, org = "wnbl"), "wnbl", "team_id", "won", "lost")
+  ) |>
+    mutate(wins = as.integer(wins), losses = as.integer(losses))
+  # the East Asia Super League's current season: its field changes every year, and the index has this one
+  easl <- hoopR::easl_standings(2027) |>
+    transmute(pool = pool_name, team_id, team = team_name, wins, losses, point_difference)
+  stopifnot(
+    nrow(easl) == 12,
+    n_distinct(more$league) == 11, !anyNA(more), !anyDuplicated(more[c("league", "team_id")]),
+    # every league's wins equal its losses
+    summarise(more, d = sum(wins) - sum(losses), .by = league)$d == 0
+  )
+  list(
+    season = 2026, more = more, easl = easl,
+    call = "twelve hoopR readers, listed in the article's `load-more` chunk",
+    package = "hoopR"
+  )
+}
+
+fx_intl_women <- function() {
+  # intl-basketball-viz, chunk load-wjbl: the W.League (Japan) 2025-26 Premier regular season
+  wjbl <- wehoop::wjbl_team_standings(season_ids = "169") |>
+    transmute(position = as.integer(position), team_id = as.character(team_id), team = season_team_name,
+      wins = as.integer(wins), losses = as.integer(losses)
+    )
+  stopifnot(nrow(wjbl) == 8, sum(wjbl$wins) == sum(wjbl$losses))
+  list(season = 2026, wjbl = wjbl, call = 'wehoop::wjbl_team_standings(season_ids = "169")', package = "wehoop")
+}
+
+fx_intl_espn <- function() {
+  # intl-basketball-viz, chunk load-nbl: Australia's NBL in ESPN's public JSON, with ESPN's team ids
+  page <- jsonlite::fromJSON(
+    "https://site.api.espn.com/apis/v2/sports/basketball/nbl/standings?season=2026",
+    simplifyVector = FALSE
+  )
+  nbl <- bind_rows(lapply(page$standings$entries, \(entry) {
+    stat <- \(name) Find(\(s) identical(s$name, name), entry$stats)$value
+    tibble(
+      team_id = entry$team$id, team = entry$team$displayName, wins = stat("wins"), losses = stat("losses"),
+      ppg = stat("avgPointsFor"), opp_ppg = stat("avgPointsAgainst")
+    )
+  }))
+  stopifnot(nrow(nbl) == 10, all(nbl$wins + nbl$losses == 33))
+  list(
+    season = 2026, nbl = nbl,
+    call = "site.api.espn.com: basketball/nbl/standings?season=2026", package = "jsonlite"
+  )
+}
+
+fx_euro_hockey_more <- function() {
+  # euro-hockey-viz, chunk load-more: the final 2025-26 regular-season tables of seven more leagues
+  esports <- function(d, league) {
+    transmute(d,
+      league = league, team_id = as.character(team_id), team = name, games = as.integer(games),
+      goals_for = as.integer(score1), goals_against = as.integer(score2)
+    )
+  }
+  # HockeyAllsvenskan's table spells three clubs' codes differently from the index
+  ha_codes <- c(MORA = "MIK", "\u00d6IK" = "OSIK", NVIF = "NYB")
+  more <- bind_rows(
+    esports(fastRhockey::del_standings(2026), "del"),
+    esports(fastRhockey::icehl_standings(2026), "icehl"),
+    esports(fastRhockey::eihl_standings(2026), "eihl"),
+    esports(fastRhockey::metal_standings(2026), "metal"),
+    transmute(fastRhockey::ha_standings(2026),
+      league = "ha", team_id = coalesce(unname(ha_codes[team_code]), team_code), team = team_code,
+      games = as.integer(games_played), goals_for = as.integer(goals), goals_against = as.integer(goals_against)
+    ),
+    transmute(filter(fastRhockey::liiga_standings(2026), tournament == "runkosarja"),
+      league = "liiga", team_id = as.character(team_id), team = team_name,
+      games = as.integer(games), goals_for = as.integer(goals), goals_against = as.integer(goals_against)
+    ),
+    transmute(fastRhockey::nl_standings(2026),
+      league = "nl", team_id = as.character(team_id), team = name,
+      games = as.integer(gp), goals_for = as.integer(g), goals_against = as.integer(ga)
+    )
+  )
+  stopifnot(
+    n_distinct(more$league) == 7, !anyNA(more), !anyDuplicated(more[c("league", "team_id")]),
+    # a finished season: every team of a league has played as often
+    summarise(more, n = n_distinct(games), .by = league)$n == 1
+  )
+  list(
+    season = 2026, more = more,
+    call = "fastRhockey::del_standings(2026), and the same for icehl, eihl, metal, ha, liiga and nl",
+    package = "fastRhockey"
+  )
+}
+
 fx_individual_sports <- function() {
   # individual-sports-viz, chunk load-espn: ESPN's public JSON for golf, tennis, UFC and NASCAR
   season <- 2026
@@ -551,6 +663,162 @@ fx_junior_hockey <- function() {
   )
 }
 
+# ESPN's standings for one competition, one row per team, with the columns asked for
+espn_standings <- function(path, columns, season) {
+  page <- jsonlite::fromJSON(
+    paste0("https://site.api.espn.com/apis/v2/sports/", path, "/standings?season=", season),
+    simplifyVector = FALSE
+  )
+  groups <- if (length(page$children)) page$children else list(page)
+  bind_rows(lapply(groups, \(group) {
+    bind_rows(lapply(group$standings$entries, \(entry) {
+      stat <- \(name) Find(\(s) identical(s$name, name), entry$stats)$value %||% NA_real_
+      bind_cols(
+        tibble(group = group$name %||% NA_character_, team_id = entry$team$id, team = entry$team$displayName),
+        as_tibble(sapply(columns, stat, simplify = FALSE))
+      )
+    }))
+  }))
+}
+
+fx_minor_hockey <- function() {
+  # minor-hockey-viz, chunk load-hockeytech: the PWHL's 2025-26 table and 15 AHL seasons (2020 stopped
+  # in March and 2021 was short, so both are left out)
+  clean <- \(team) sub("^[a-z]+ - ", "", team) # "x - " marks a clinched place
+  pwhl <- fastRhockey::pwhl_standings(season = 2026) |>
+    transmute(team = clean(team), across(c(games = games_played, points, goals_for, goals_against), as.integer))
+  ahl <- bind_rows(lapply(c(2010:2019, 2022:2026), \(season) {
+    fastRhockey::ahl_standings(season = season) |>
+      transmute(
+        season = season, team = clean(team), games = as.integer(games_played), points = as.integer(points),
+        goals_for = as.integer(goals_for), goals_against = as.integer(goals_against)
+      )
+  }))
+  stopifnot(nrow(pwhl) == 8, all(pwhl$games == 30), n_distinct(ahl$season) == 15, all(count(ahl, season)$n >= 29))
+  list(
+    season = 2026, pwhl = pwhl, ahl = ahl,
+    call = "fastRhockey::pwhl_standings(season = 2026), ahl_standings(season = 2010 to 2019 and 2022 to 2026)",
+    package = "fastRhockey"
+  )
+}
+
+fx_college_hockey <- function() {
+  # minor-hockey-viz, chunk load-college: ESPN's 2026-27 college hockey records so far. The men's
+  # `ties` column is empty, so the record comes from the "wins-losses-ties" text both have.
+  standings <- function(path) {
+    page <- jsonlite::fromJSON(
+      paste0("https://site.api.espn.com/apis/v2/sports/hockey/", path, "/standings"),
+      simplifyVector = FALSE
+    )
+    groups <- if (length(page$children)) page$children else list(page)
+    entries <- do.call(c, lapply(groups, \(group) group$standings$entries))
+    bind_rows(lapply(entries, \(entry) {
+      overall <- Find(\(s) identical(s$name, "overall"), entry$stats)$displayValue
+      record <- as.integer(strsplit(overall, "-")[[1]])
+      tibble(
+        team_id = entry$team$id, team = entry$team$displayName,
+        wins = record[1], losses = record[2], ties = coalesce(record[3], 0L)
+      )
+    }))
+  }
+  college <- bind_rows(
+    ncaa_mhockey = standings("mens-college-hockey"),
+    ncaa_whockey = standings("womens-college-hockey"),
+    .id = "league"
+  )
+  stopifnot(count(college, league)$n > 40, !anyNA(college), summarise(college, t = sum(ties), .by = league)$t > 0)
+  list(
+    season = 2027, college = college,
+    call = "site.api.espn.com: hockey/mens-college-hockey and hockey/womens-college-hockey standings",
+    package = "jsonlite"
+  )
+}
+
+fx_spring_minor <- function() {
+  # spring-minor-leagues-viz, chunk load-standings: ESPN's final tables and MLB's for Triple-A
+  columns <- c("wins", "losses", "pointsFor", "pointsAgainst")
+  spring <- bind_rows(
+    espn_standings("football/xfl", columns, 2023) |> mutate(league = "xfl", season = 2023),
+    lapply(2024:2026, \(year) espn_standings("football/ufl", columns, year) |> mutate(league = "ufl", season = year))
+  )
+  gleague <- espn_standings("basketball/nba-development", columns, 2026)
+  diamond <- bind_rows(
+    ncaa_baseball = espn_standings("baseball/college-baseball", columns, 2026),
+    ncaa_softball = espn_standings("baseball/college-softball", columns, 2026),
+    .id = "league"
+  ) |>
+    distinct(league, team_id, .keep_all = TRUE)
+  mlb <- jsonlite::fromJSON(
+    "https://statsapi.mlb.com/api/v1/standings?leagueId=112,117&season=2026",
+    simplifyVector = FALSE
+  )
+  triple_a <- bind_rows(lapply(mlb$records, \(record) {
+    bind_rows(lapply(record$teamRecords, \(x) {
+      tibble(
+        league_id = record$league$id, team_id = as.character(x$team$id), team = x$team$name,
+        wins = x$wins, losses = x$losses, runs = x$runsScored, runs_allowed = x$runsAllowed
+      )
+    }))
+  }))
+  stopifnot(
+    nrow(filter(spring, league == "ufl")) == 24, nrow(filter(spring, league == "xfl")) == 7, # ESPN leaves out the Arlington Renegades
+    all(spring$wins + spring$losses == 10),
+    nrow(gleague) == 31, nrow(triple_a) == 30, count(diamond, league)$n > 100
+  )
+  list(
+    season = 2026, spring = spring, gleague = gleague, triple_a = triple_a, diamond = diamond,
+    call = paste(
+      "site.api.espn.com standings: football/xfl, football/ufl, basketball/nba-development,",
+      "baseball/college-baseball, baseball/college-softball; statsapi.mlb.com standings, leagues 112 and 117"
+    ),
+    package = "jsonlite"
+  )
+}
+
+fx_cricket <- function() {
+  # cricket-national-teams-viz, chunk load-espn: the 2026 men's T20 World Cup and three T20 leagues,
+  # and the Olympic basketball (2024) and men's hockey (2026) tournaments
+  world_cup <- espn_standings("cricket/8604", c("rank", "matchesPlayed", "matchesWon", "netrr"), 2026)
+  t20 <- c(t20_world_cup = 8604, caribbean = 8623, big_bash = 8044, bangladesh = 8653)
+  matches <- bind_rows(lapply(names(t20), \(name) {
+    page <- jsonlite::fromJSON(
+      sprintf("https://site.api.espn.com/apis/site/v2/sports/cricket/%s/scoreboard?limit=500&dates=2026", t20[[name]]),
+      simplifyVector = FALSE
+    )
+    bind_rows(lapply(page$events, \(event) {
+      match <- event$competitions[[1]]
+      # the side that batted first, from the first innings
+      first <- Find(\(side) {
+        innings <- Find(\(x) identical(as.integer(x$period), 1L), side$linescores)
+        isTRUE(innings$isBatting)
+      }, match$competitors)
+      if (is.null(first)) return(NULL)
+      second <- Find(\(side) side$id != first$id, match$competitors)
+      innings <- Find(\(x) identical(as.integer(x$period), 1L), first$linescores)
+      tibble(
+        tournament = name, note = match$shortDescription %||% NA_character_, date = as.Date(event$date), first_id = first$id, second_id = second$id,
+        runs = as.integer(innings$runs), wickets = as.integer(innings$wickets),
+        overs = as.numeric(innings$overs), result = match$status$summary %||% NA_character_
+      )
+    }))
+  }))
+  basketball <- bind_rows(
+    men = espn_standings("basketball/mens-olympics-basketball", c("wins", "losses", "pointsFor", "pointsAgainst"), 2024),
+    women = espn_standings("basketball/womens-olympics-basketball", c("wins", "losses", "pointsFor", "pointsAgainst"), 2024),
+    .id = "event"
+  )
+  olympics <- espn_standings("hockey/olympics-mens-ice-hockey", c("wins", "losses", "points"), 2026)
+  stopifnot(count(basketball, event)$n == 12, nrow(olympics) == 12, nrow(matches) > 120)
+  list(
+    season = 2026, world_cup = world_cup, matches = matches, basketball = basketball, olympics = olympics,
+    call = paste(
+      "site.api.espn.com: cricket/8604 standings; cricket/8604, 8623, 8044 and 8653 scoreboards (2026);",
+      "basketball/{mens,womens}-olympics-basketball standings (2024); hockey/olympics-mens-ice-hockey standings (2026)"
+    ),
+    package = "jsonlite"
+  )
+}
+
 fixtures <- list(
   "cfb-viz/cfb_schedule" = fx_cfb_viz,
   "border_bars/mbb_team_box" = fx_border_bars_mbb,
@@ -566,12 +834,20 @@ fixtures <- list(
   "workflows/nhl_teams" = fx_workflows_nhl,
   "recipe-mlb-run-differential/mlb_schedule" = fx_recipe_mlb,
   "intl-basketball-viz/standings" = fx_intl_basketball,
+  "intl-basketball-viz/more" = fx_intl_more,
+  "intl-basketball-viz/wjbl" = fx_intl_women,
+  "intl-basketball-viz/nbl" = fx_intl_espn,
   "euro-hockey-viz/standings" = fx_euro_hockey,
+  "euro-hockey-viz/more" = fx_euro_hockey_more,
   "individual-sports-viz/espn" = fx_individual_sports,
   "new-team-sports-viz/espn" = fx_new_team_sports,
   "formula-1-viz/jolpica" = fx_formula_1,
   "cfl-viz/espn" = fx_cfl,
-  "junior-hockey-viz/hockeytech" = fx_junior_hockey
+  "junior-hockey-viz/hockeytech" = fx_junior_hockey,
+  "minor-hockey-viz/hockeytech" = fx_minor_hockey,
+  "minor-hockey-viz/college" = fx_college_hockey,
+  "spring-minor-leagues-viz/standings" = fx_spring_minor,
+  "cricket-national-teams-viz/espn" = fx_cricket
 )
 
 fixture_dir <- file.path("vignettes", "fixtures")

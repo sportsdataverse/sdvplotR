@@ -20,9 +20,9 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 
-<!-- [![CRAN version](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=CRAN%20version&prefix=v&query=%24.Version&url=https%3A%2F%2Fcrandb.r-pkg.org%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR) -->
+[![CRAN version](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=CRAN%20version&prefix=v&query=%24.Version&url=https%3A%2F%2Fcrandb.r-pkg.org%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR)
 
-<!-- [![CRAN downloads](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=Downloads&query=%24%5B0%5D.downloads&url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2F2026-01-01%3Alast-day%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR) -->
+[![CRAN downloads](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=Downloads&query=%24%5B0%5D.downloads&url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2F2026-01-01%3Alast-day%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR)
 
 [![R-universe](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=r-universe&prefix=v&query=%24.Version&url=https%3A%2F%2Fsportsdataverse.r-universe.dev%2Fapi%2Fpackages%2FsdvplotR)](https://sportsdataverse.r-universe.dev/sdvplotR)
 [![Version-Number](https://img.shields.io/github/r-package/v/sportsdataverse/sdvplotR?label=sdvplotR&logo=R&style=for-the-badge)](https://github.com/sportsdataverse/sdvplotR/)
@@ -82,7 +82,7 @@ Data freshness and pipeline status for every SportsDataverse dataset:
 
 ## **Installation**
 
-Once on CRAN, install the released version with:
+Install the released version from [CRAN](https://CRAN.R-project.org/package=sdvplotR) with:
 
 ``` r
 install.packages("sdvplotR")
@@ -101,7 +101,7 @@ pak::pak("sportsdataverse/sdvplotR")
 ```
 
 ``` r
-# or from R-universe (binary builds):
+# or its binary builds from R-universe:
 install.packages("sdvplotR", repos = c("https://sportsdataverse.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
@@ -269,7 +269,15 @@ every article by its picture, each linking to the article that draws it.
 [NHL](https://sdvplotR.sportsdataverse.org/articles/nhl-viz.html) ·
 [MBB](https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html) ·
 [WBB](https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html) ·
-[Soccer](https://sdvplotR.sportsdataverse.org/articles/soccer-viz.html)
+[Soccer](https://sdvplotR.sportsdataverse.org/articles/soccer-viz.html) ·
+[International
+Basketball](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.html) ·
+[European
+Hockey](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.html) ·
+[more hockey](https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.html) ·
+[the minors and spring
+football](https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.html) ·
+[cricket](https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.html)
 
 **Cookbooks:** [Getting
 Started](https://sdvplotR.sportsdataverse.org/articles/getting-started.html)
