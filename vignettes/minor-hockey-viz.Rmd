@@ -264,7 +264,8 @@ line <- lm(later ~ share, pairs)
 # leave one season out at a time
 miss <- function(formula) {
   sqrt(mean(unlist(lapply(unique(pairs$season), \(held_out) {
-    fit <- lm(formula, filter(pairs, season != held_out))
+    # the pairs on either side share a season with the held-out one, so leave them out too
+    fit <- lm(formula, filter(pairs, abs(season - held_out) > 1))
     test <- filter(pairs, season == held_out)
     (predict(fit, test) - test$later)^2
   }))))

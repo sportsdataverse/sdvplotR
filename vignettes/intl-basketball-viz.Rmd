@@ -560,7 +560,7 @@ again <- function(teams, games, real) {
   replicate(2000, {
     strength <- pmin(pmax(rnorm(teams, 0.5, real), 0), 1)
     pct <- rbinom(teams, round(games), strength) / round(games)
-    sqrt(max(mean((pct - mean(pct))^2) * teams / (teams - 1) - 0.25 / games, 0))
+    sqrt(max(mean((pct - 0.5)^2) - 0.25 / games, 0)) # the estimate above
   })
 }
 balance <- balance |>
