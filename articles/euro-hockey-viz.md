@@ -2,20 +2,21 @@
 
 On this page
 
-Three charts, a table and a recipe from two European hockey leagues:
+European hockey, from the SHL to the Metal Ligaen:
 
 - the SHL’s final table, built from every regular-season game;
 - the SHL’s points race;
 - the SHL’s goals for against goals against;
 - the Ligue Magnus table in team colors;
+- goals for and against in seven more leagues;
+- logos for the Czech and Swiss federations’ leagues;
 - when a top-six place in the SHL is safe, checked against seven past
   seasons.
 
 The data comes from
-[fastRhockey](https://fastRhockey.sportsdataverse.org), which reads the
-SHL’s and the French federation’s own data services. The team codes and
-ids they return are the ones sdvplotR’s team index keys these leagues
-by. [Leagues and
+[fastRhockey](https://fastRhockey.sportsdataverse.org), which reads each
+league’s own data service. The team codes and ids they return are the
+ones sdvplotR’s team index keys these leagues by. [Leagues and
 Identifiers](https://sdvplotR.sportsdataverse.org/articles/leagues-and-identifiers.md)
 lists what each league’s `team_id` is.
 
@@ -266,7 +267,131 @@ regular-season points, sorted from most to fewest, each bar in its
 team's color with the team logo at the end of the
 bar.](euro-hockey-viz_files/figure-html/magnus-points-1.png)
 
-## 5. Recipe: when is a top-six place safe?
+## 5. Goals for and against in seven more leagues
+
+Four of these tables come from the same eSports feed and share their
+columns (Germany’s DEL, the ICE Hockey League, Britain’s EIHL and
+Denmark’s Metal Ligaen). The other three name theirs their own way, and
+HockeyAllsvenskan spells three clubs’ codes differently from the index:
+
+``` r
+
+esports <- function(d, league) {
+  transmute(d,
+    league = league, team_id = as.character(team_id), team = name, games,
+    goals_for = as.integer(score1), goals_against = as.integer(score2)
+  )
+}
+# Mora IK, Östersund IK and Nybro Vikings, as the index codes them
+ha_codes <- c(MORA = "MIK", "ÖIK" = "OSIK", NVIF = "NYB")
+
+more <- bind_rows(
+  esports(fastRhockey::del_standings(2026), "del"),
+  esports(fastRhockey::icehl_standings(2026), "icehl"),
+  esports(fastRhockey::eihl_standings(2026), "eihl"),
+  esports(fastRhockey::metal_standings(2026), "metal"),
+  transmute(fastRhockey::ha_standings(2026),
+    league = "ha", team_id = coalesce(unname(ha_codes[team_code]), team_code), team = team_code,
+    games = games_played, goals_for = goals, goals_against
+  ),
+  transmute(filter(fastRhockey::liiga_standings(2026), tournament == "runkosarja"), # the regular season
+    league = "liiga", team_id = as.character(team_id), team = team_name,
+    games, goals_for = goals, goals_against
+  ),
+  transmute(fastRhockey::nl_standings(2026),
+    league = "nl", team_id = as.character(team_id), team = name,
+    games = gp, goals_for = g, goals_against = ga
+  )
+)
+```
+
+``` r
+
+hockey_names <- c(
+  del = "DEL (Germany)", nl = "National League (Switzerland)", liiga = "Liiga (Finland)",
+  ha = "HockeyAllsvenskan (Sweden)", icehl = "ICE Hockey League", eihl = "EIHL (Britain)",
+  metal = "Metal Ligaen (Denmark)"
+)
+more <- more |>
+  mutate(gf_pg = goals_for / games, ga_pg = goals_against / games) |>
+  # one league at a time: an id means something only inside its own league
+  mutate(known = !is.na(sdv_resolve(team_id, league[1], id_system = "team_id")), .by = league)
+
+scoring <- more |>
+  summarise(teams = n(), games = games[1], goals = 2 * mean(gf_pg), .by = league) |>
+  mutate(label = sprintf("%s\n%.1f goals a game", hockey_names[league], goals)) |>
+  arrange(goals)
+more <- mutate(more, label = factor(scoring$label[match(league, scoring$league)], levels = scoring$label))
+
+filter(more, !known)$team
+#> [1] "Dresdner Eislöwen"
+```
+
+One club isn’t in the index, the Dresdner Eislöwen, promoted to the DEL
+in 2025. It stays a grey dot. The panels run from the lowest-scoring
+league to the highest:
+
+``` r
+
+ggplot(more, aes(gf_pg, ga_pg)) +
+  # the reversed axis turns the line of equal goals over
+  geom_abline(slope = -1, intercept = 0, colour = "grey80", linetype = "dashed") +
+  geom_point(data = filter(more, !known), colour = "grey55", size = 3) +
+  lapply(names(hockey_names), \(key) {
+    geom_sdv_logos(aes(team = team_id), data = filter(more, league == key, known), league = key, id_system = "team_id", width = 0.11)
+  }) +
+  facet_wrap(~label, ncol = 3) +
+  scale_x_continuous(expand = expansion(mult = 0.1)) +
+  scale_y_reverse(expand = expansion(mult = 0.1)) +
+  labs(
+    title = "Goals for and against in seven European leagues, 2025-26",
+    subtitle = "Per game, regular season; above the dashed line a team outscored its opponents",
+    x = "Goals scored per game",
+    y = "Goals allowed per game (better defense is higher)",
+    caption = "Data: league data services via fastRhockey | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.minor = element_blank(), strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+![Seven panels, one per league in order of scoring, each plotting its
+teams' 2025-26 goals scored per game against goals allowed per game with
+the team logo as the point. The Metal Ligaen's teams are spread the
+widest.](euro-hockey-viz_files/figure-html/seven-leagues-1.png)
+
+## 6. The Czech and Swiss federations’ clubs
+
+`"elh"` is the Czech Extraliga. `"sihf"` is the National League’s 14
+clubs again, for data that comes from the Swiss federation, whose
+service refused the machine the snapshots were taken on. Here are the
+logos alone, by name:
+
+``` r
+
+wall_leagues <- c(elh = "Czech Extraliga", sihf = "Swiss federation")
+wall <- lapply(names(wall_leagues), \(key) {
+  arrange(sdv_teams(key), name) |>
+    transmute(league = key, label = wall_leagues[[key]], team_id, x = row_number())
+}) |>
+  bind_rows()
+
+ggplot(wall, aes(x, label)) +
+  lapply(names(wall_leagues), \(key) {
+    geom_sdv_logos(aes(team = team_id), data = filter(wall, league == key), league = key, id_system = "team_id", width = 0.05)
+  }) +
+  scale_x_continuous(expand = expansion(add = 0.6)) +
+  labs(x = NULL, y = NULL, caption = "Viz: sdvplotR") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank(), axis.text.x = element_blank())
+```
+
+![Two rows of team logos: the Czech Extraliga's clubs and the Swiss
+federation's clubs.](euro-hockey-viz_files/figure-html/logo-wall-1.png)
+
+## 7. Recipe: when is a top-six place safe?
 
 **The brief:** your SHL team is fourth at the halfway point. Sixth or
 better means a week off and a place in the quarterfinals. You’d like to
@@ -377,11 +502,12 @@ the table on a given date can look a little different.
 
 ## More leagues
 
-fastRhockey also reads HockeyAllsvenskan (`ha_*()`) and the Czech
-Extraliga (`elh_*()`). Their logos are in the index as `"ha"` and
-`"elh"`. Three HockeyAllsvenskan clubs’ codes in `ha_standings()`
-(`MORA`, `NVIF`, `ÖIK`) differ from the index’s (`MIK`, `NYB`, `OSIK`),
-so map those three before plotting, until the index carries both codes.
+fastRhockey reads the Czech Extraliga’s games and tables too
+(`elh_*()`). It also reads the KHL and the VHL, which the index doesn’t
+have yet. For the leagues of North America see
+[NHL](https://sdvplotR.sportsdataverse.org/articles/nhl-viz.md) and
+[junior and minor-league
+hockey](https://sdvplotR.sportsdataverse.org/articles/junior-hockey-viz.md).
 
 ## Related articles
 

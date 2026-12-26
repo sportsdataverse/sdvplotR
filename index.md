@@ -39,7 +39,8 @@ Data freshness and pipeline status for every SportsDataverse dataset:
 
 ## **Installation**
 
-Once on CRAN, install the released version with:
+Install the released version from
+[CRAN](https://CRAN.R-project.org/package=sdvplotR) with:
 
 ``` r
 
@@ -61,7 +62,7 @@ pak::pak("sportsdataverse/sdvplotR")
 
 ``` r
 
-# or from R-universe (binary builds):
+# or its binary builds from R-universe:
 install.packages("sdvplotR", repos = c("https://sportsdataverse.r-universe.dev", "https://cloud.r-project.org"))
 ```
 
@@ -257,6 +258,16 @@ every article by its picture, each linking to the article that draws it.
 [MBB](https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html) ·
 [WBB](https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html) ·
 [Soccer](https://sdvplotR.sportsdataverse.org/articles/soccer-viz.html)
+· [International
+Basketball](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.html)
+· [European
+Hockey](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.html)
+· [more
+hockey](https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.html)
+· [the minors and spring
+football](https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.html)
+·
+[cricket](https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.html)
 
 **Cookbooks:** [Getting
 Started](https://sdvplotR.sportsdataverse.org/articles/getting-started.html)

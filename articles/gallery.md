@@ -39,6 +39,15 @@ Volleyball](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md
 [![Figure](../articles/cfl-viz_files/figure-html/leads-1.png)CFL](https://sdvplotR.sportsdataverse.org/articles/cfl-viz.md)
 [![Figure](../articles/junior-hockey-viz_files/figure-html/last-night-1.png)Junior
 Hockey](https://sdvplotR.sportsdataverse.org/articles/junior-hockey-viz.md)
+[![Figure](../articles/minor-hockey-viz_files/figure-html/ahl-goals-1.png)Women's,
+Minor-League and College
+Hockey](https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.md)
+[![Figure](../articles/spring-minor-leagues-viz_files/figure-html/triple-a-1.png)Spring
+Football, the Minors and College
+Diamonds](https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.md)
+[![Figure](../articles/cricket-national-teams-viz_files/figure-html/world-cup-1.png)Cricket
+and National
+Teams](https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.md)
 [![Figure](../articles/social-posting_files/figure-html/logo-scatter-1.png)Social
 Posting](https://sdvplotR.sportsdataverse.org/articles/social-posting.md)
 [![Table theme preview](../reference/figures/gt_theme_pl.png)Leaderboard

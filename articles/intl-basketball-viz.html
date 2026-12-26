@@ -16,8 +16,8 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <script src="../extra.js"></script><meta property="og:title" content="International Basketball Visualizations">
-<meta name="description" content="The 2025-26 seasons of the EuroLeague, Liga ACB, the ABA League, the KBL and the B.League with sdvplotR team logos and colors, and whether a good EuroLeague start is real.">
-<meta property="og:description" content="The 2025-26 seasons of the EuroLeague, Liga ACB, the ABA League, the KBL and the B.League with sdvplotR team logos and colors, and whether a good EuroLeague start is real.">
+<meta name="description" content="Twenty-two basketball leagues outside the NBA and WNBA with sdvplotR team logos and colors, whether a good EuroLeague start is real, and which league is the most balanced.">
+<meta property="og:description" content="Twenty-two basketball leagues outside the NBA and WNBA with sdvplotR team logos and colors, whether a good EuroLeague start is real, and which league is the most balanced.">
 <meta property="og:image" content="https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz_files/figure-html/team-performance-1.png">
 <meta property="og:image:alt" content="sdvplotR: team logos, wordmarks, headshots and colors in ggplot2, gt and reactable">
 <meta name="twitter:card" content="summary_large_image">
@@ -154,6 +154,9 @@
     <li><a class="dropdown-item" href="../articles/formula-1-viz.html">Formula 1</a></li>
     <li><a class="dropdown-item" href="../articles/cfl-viz.html">CFL</a></li>
     <li><a class="dropdown-item" href="../articles/junior-hockey-viz.html">Junior Hockey</a></li>
+    <li><a class="dropdown-item" href="../articles/minor-hockey-viz.html">Women's, Minor-League and College Hockey</a></li>
+    <li><a class="dropdown-item" href="../articles/spring-minor-leagues-viz.html">Spring Football, the Minors and College Diamonds</a></li>
+    <li><a class="dropdown-item" href="../articles/cricket-national-teams-viz.html">Cricket and National Teams</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Cookbooks</h6></li>
     <li><a class="dropdown-item" href="../articles/cookbook-ggplot-logos.html">Logos in ggplot2</a></li>
@@ -314,15 +317,19 @@
     </div>
 
     <!-- sdvplotR: phones get "On this page" here, collapsed; pkgdown/extra.js copies the list in -->
-    <details class="toc-mobile d-md-none"><summary>On this page</summary><nav aria-label="Table of contents"></nav></details><p>Three charts, a table and a recipe from five leagues:</p>
+    <details class="toc-mobile d-md-none"><summary>On this page</summary><nav aria-label="Table of contents"></nav></details><p>Twenty-two leagues, from the EuroLeague to Japan’s W.League:</p>
 <ul>
 <li>the EuroLeague’s point differential in team colors;</li>
 <li>the B.League’s final standings;</li>
 <li>the top of the EuroLeague, Liga ACB, the ABA League, the KBL and the
 B.League side by side;</li>
 <li>Liga ACB’s offense against defense;</li>
-<li>whether a good start in the EuroLeague is real, checked on nine
-seasons.</li>
+<li>the 2025-26 records of twelve more leagues in one figure;</li>
+<li>scoring in Australia’s NBL, with ESPN’s team ids;</li>
+<li>the East Asia Super League’s pools;</li>
+<li>logos for the leagues whose data services refuse scripts;</li>
+<li>two recipes: whether a good start in the EuroLeague is real, checked
+on nine seasons, and which league is the most balanced.</li>
 </ul>
 <p>The standings come from <a href="https://hoopR.sportsdataverse.org" class="external-link">hoopR</a>, which reads each
 league’s own data service. The team ids those services return are the
@@ -1225,13 +1232,14 @@ league.</p>
 <code class="sourceCode R"><span><span class="va">league_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  euroleague <span class="op">=</span> <span class="st">"EuroLeague"</span>, acb <span class="op">=</span> <span class="st">"Liga ACB"</span>, aba <span class="op">=</span> <span class="st">"ABA League"</span>, kbl <span class="op">=</span> <span class="st">"KBL"</span>, bleague <span class="op">=</span> <span class="st">"B.League"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">top6</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
+<span><span class="va">top_five</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">euroleague</span>, league <span class="op">=</span> <span class="st">"euroleague"</span>, team <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">team</span><span class="op">)</span>, wins <span class="op">=</span> <span class="va">games_won</span>, losses <span class="op">=</span> <span class="va">games_lost</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">acb</span>, league <span class="op">=</span> <span class="st">"acb"</span>, team <span class="op">=</span> <span class="va">team_id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">aba</span>, league <span class="op">=</span> <span class="st">"aba"</span>, team <span class="op">=</span> <span class="va">team_id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">kbl</span>, league <span class="op">=</span> <span class="st">"kbl"</span>, team <span class="op">=</span> <span class="va">team_id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">bleague</span>, league <span class="op">=</span> <span class="st">"bleague"</span>, team <span class="op">=</span> <span class="va">team_id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span></span>
-<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">top6</span> <span class="op">&lt;-</span> <span class="va">top_five</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>pct <span class="op">=</span> <span class="va">wins</span> <span class="op">/</span> <span class="op">(</span><span class="va">wins</span> <span class="op">+</span> <span class="va">losses</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">league</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span><span class="va">pct</span>, n <span class="op">=</span> <span class="fl">6</span>, with_ties <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1295,7 +1303,804 @@ reversed, so the best teams sit top right.</p>
 <p><img src="intl-basketball-viz_files/figure-html/acb-scatter-1.png" class="r-plt" alt="Scatter plot of the 18 Liga ACB clubs' 2025-26 points scored per game against points allowed per game, each club drawn as its logo, with dashed lines at the league averages and the points-allowed axis reversed." width="768"></p>
 </div>
 <div class="section level2">
-<h2 id="recipe-is-a-good-start-real">5. Recipe: is a good start real?<a class="anchor" aria-label="anchor" href="#recipe-is-a-good-start-real"></a>
+<h2 id="twelve-more-leagues-in-one-figure">5. Twelve more leagues in one figure<a class="anchor" aria-label="anchor" href="#twelve-more-leagues-in-one-figure"></a>
+</h2>
+<p>The same three columns, <code>team_id</code>, <code>wins</code> and
+<code>losses</code>, from eleven more hoopR readers and one from <a href="https://wehoop.sportsdataverse.org" class="external-link">wehoop</a>. Only the column
+that holds the index’s id changes:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">record</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">d</span>, <span class="va">league</span>, <span class="va">id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>league <span class="op">=</span> <span class="va">league</span>, team_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">d</span><span class="op">[[</span><span class="va">id</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, wins <span class="op">=</span> <span class="va">d</span><span class="op">[[</span><span class="va">wins</span><span class="op">]</span><span class="op">]</span>, losses <span class="op">=</span> <span class="va">d</span><span class="op">[[</span><span class="va">losses</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co"># Serie A's table numbers the clubs anew each season; the index has the club's own id</span></span>
+<span><span class="va">lba</span> <span class="op">&lt;-</span> <span class="fu">hoopR</span><span class="fu">::</span><span class="fu">lba_standings</span><span class="op">(</span>championship_id <span class="op">=</span> <span class="fl">596</span>, round <span class="op">=</span> <span class="fl">30</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">lba_teams</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span>, <span class="va">team_id</span>, <span class="va">club_id</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"team_id"</span><span class="op">)</span></span>
+<span><span class="co"># the BNXT table numbers entries per competition; `uu_team_id` is the team</span></span>
+<span><span class="va">bnxt</span> <span class="op">&lt;-</span> <span class="fu">hoopR</span><span class="fu">::</span><span class="fu">sportpress_standings</span><span class="op">(</span>competition_id <span class="op">=</span> <span class="fl">24</span>, phase_id <span class="op">=</span> <span class="fl">169</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">sportpress_competition_teams</span><span class="op">(</span><span class="fl">24</span><span class="op">)</span>, <span class="va">competition_team_id</span>, <span class="va">uu_team_id</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"competition_team_id"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">more</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">scb_standings</span><span class="op">(</span>league <span class="op">=</span> <span class="st">"bbl"</span>, season <span class="op">=</span> <span class="fl">2026</span><span class="op">)</span>, <span class="st">"bbl"</span>, <span class="st">"team_id"</span>, <span class="st">"total_victories"</span>, <span class="st">"total_losses"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="va">bnxt</span>, <span class="st">"bnxt"</span>, <span class="st">"uu_team_id"</span>, <span class="st">"win"</span>, <span class="st">"loss"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">cebl_standings</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span>, <span class="st">"cebl"</span>, <span class="st">"team_id"</span>, <span class="st">"wins"</span>, <span class="st">"losses"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">sportality_standings</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">sportality_ssgt_uuid</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span><span class="op">)</span>, <span class="st">"dbl"</span>, <span class="st">"team_id"</span>, <span class="st">"w"</span>, <span class="st">"l"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">ibba_teams</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span>, <span class="st">"ibba"</span>, <span class="st">"team_uid"</span>, <span class="st">"wins"</span>, <span class="st">"losses"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="va">lba</span>, <span class="st">"lba"</span>, <span class="st">"club_id"</span>, <span class="st">"wins"</span>, <span class="st">"defeats"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">nbl_rosetta_standings</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span>, <span class="st">"nbl_au"</span>, <span class="st">"team_id"</span>, <span class="st">"won"</span>, <span class="st">"lost"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">pleague_standings</span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span>, <span class="st">"plg"</span>, <span class="st">"team_id"</span>, <span class="st">"wins"</span>, <span class="st">"losses"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">tpbl_standings</span><span class="op">(</span>division_id <span class="op">=</span> <span class="fl">9</span><span class="op">)</span>, <span class="st">"tpbl"</span>, <span class="st">"team_id"</span>, <span class="st">"won"</span>, <span class="st">"lost"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">vtb_infobasket_standings</span><span class="op">(</span>comp_id <span class="op">=</span> <span class="fl">50720</span><span class="op">)</span>, <span class="st">"vtb"</span>, <span class="st">"team_id"</span>, <span class="st">"won"</span>, <span class="st">"lost"</span><span class="op">)</span>,</span>
+<span>  <span class="fu">record</span><span class="op">(</span><span class="fu">hoopR</span><span class="fu">::</span><span class="fu">nbl_rosetta_standings</span><span class="op">(</span><span class="fl">2026</span>, org <span class="op">=</span> <span class="st">"wnbl"</span><span class="op">)</span>, <span class="st">"wnbl"</span>, <span class="st">"team_id"</span>, <span class="st">"won"</span>, <span class="st">"lost"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the W.League's 2025-26 Premier regular season</span></span>
+<span><span class="va">wjbl</span> <span class="op">&lt;-</span> <span class="fu">wehoop</span><span class="fu">::</span><span class="fu">wjbl_team_standings</span><span class="op">(</span>season_ids <span class="op">=</span> <span class="st">"169"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">team_id</span><span class="op">)</span>, wins <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">wins</span><span class="op">)</span>, losses <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">losses</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>These come from a snapshot too (hoopR 3.2.0, wehoop 3.1.0, taken on
+December 26, 2026).</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">more_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  lba <span class="op">=</span> <span class="st">"Lega Basket (Italy)"</span>, bbl <span class="op">=</span> <span class="st">"Basketball Bundesliga"</span>, bnxt <span class="op">=</span> <span class="st">"BNXT (Belgium, Netherlands)"</span>,</span>
+<span>  vtb <span class="op">=</span> <span class="st">"VTB United League"</span>, ibba <span class="op">=</span> <span class="st">"Israeli Premier League"</span>, dbl <span class="op">=</span> <span class="st">"Basketligaen (Denmark)"</span>,</span>
+<span>  cebl <span class="op">=</span> <span class="st">"CEBL (Canada)"</span>, nbl_au <span class="op">=</span> <span class="st">"NBL (Australia)"</span>, wnbl <span class="op">=</span> <span class="st">"WNBL (Australia, women)"</span>,</span>
+<span>  tpbl <span class="op">=</span> <span class="st">"TPBL (Taiwan)"</span>, plg <span class="op">=</span> <span class="st">"P. League+ (Taiwan)"</span>, wjbl <span class="op">=</span> <span class="st">"W.League (Japan, women)"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">more</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="va">more</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">wjbl</span>, league <span class="op">=</span> <span class="st">"wjbl"</span>, <span class="va">team_id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>pct <span class="op">=</span> <span class="va">wins</span> <span class="op">/</span> <span class="op">(</span><span class="va">wins</span> <span class="op">+</span> <span class="va">losses</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">league</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">pct</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>place <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">league</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="co"># one league at a time: an id means something only inside its own league</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>known <span class="op">=</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="fu"><a href="../reference/sdv_resolve.html">sdv_resolve</a></span><span class="op">(</span><span class="va">team_id</span>, <span class="va">league</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span><span class="op">)</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">league</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">more_names</span><span class="op">[</span><span class="va">league</span><span class="op">]</span>, levels <span class="op">=</span> <span class="va">more_names</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">more</span>, <span class="op">!</span><span class="va">known</span><span class="op">)</span>, <span class="va">league</span>, <span class="va">team_id</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   league team_id n</span></span>
+<span><span class="co">#&gt; 1    dbl   67370 1</span></span>
+<span><span class="co">#&gt; 2    vtb     468 1</span></span></code></pre></div>
+<p>Two clubs of 135 aren’t in the index, BK Amager in Denmark and Pari
+Nizhny Novgorod in the VTB. They stay a grey dot below.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">logo_layers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">more_names</span><span class="op">)</span>, \<span class="op">(</span><span class="va">key</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/geom_sdv_logos.html">geom_sdv_logos</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">team_id</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">more</span>, <span class="va">league</span> <span class="op">==</span> <span class="va">key</span>, <span class="va">known</span><span class="op">)</span>, league <span class="op">=</span> <span class="va">key</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, width <span class="op">=</span> <span class="fl">0.115</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">more</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">place</span>, <span class="va">pct</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0.5</span>, colour <span class="op">=</span> <span class="st">"grey80"</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">more</span>, <span class="op">!</span><span class="va">known</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"grey55"</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="va">logo_layers</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span><span class="va">label</span>, ncol <span class="op">=</span> <span class="fl">3</span>, scales <span class="op">=</span> <span class="st">"free_x"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">15</span><span class="op">)</span>, expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>mult <span class="op">=</span> <span class="fl">0.12</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/label_percent.html" class="external-link">label_percent</a></span><span class="op">(</span><span class="op">)</span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">0.02</span>, <span class="fl">1.02</span><span class="op">)</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Twelve more leagues, 2025-26"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Regular-season winning percentage by place in the table"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Place"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Winning percentage"</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Data: league data services via hoopR and wehoop | Viz: sdvplotR"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>    panel.grid.major.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    strip.text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="intl-basketball-viz_files/figure-html/twelve-leagues-1.png" class="r-plt" alt="Twelve panels, one per league, each plotting its teams' 2025-26 regular-season winning percentage against their place, with the team logo as the point. The P. League+, VTB and Danish panels fall steeply from top to bottom; the Taiwanese TPBL and Serie A fall more gently." width="960"></p>
+</div>
+<div class="section level2">
+<h2 id="australias-nbl-with-espns-ids">6. Australia’s NBL with ESPN’s ids<a class="anchor" aria-label="anchor" href="#australias-nbl-with-espns-ids"></a>
+</h2>
+<p>Australia’s NBL is in the index twice, because two sources number its
+clubs. The league’s own feed is <code>"nbl_au"</code> (above). ESPN’s is
+<code>"nbl"</code>, and its ids are what ESPN’s standings return:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">page</span> <span class="op">&lt;-</span> <span class="fu">jsonlite</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/jsonlite/man/fromJSON.html" class="external-link">fromJSON</a></span><span class="op">(</span></span>
+<span>  <span class="st">"https://site.api.espn.com/apis/v2/sports/basketball/nbl/standings?season=2026"</span>,</span>
+<span>  simplifyVector <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">nbl</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">page</span><span class="op">$</span><span class="va">standings</span><span class="op">$</span><span class="va">entries</span>, \<span class="op">(</span><span class="va">entry</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">stat</span> <span class="op">&lt;-</span> \<span class="op">(</span><span class="va">name</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/funprog.html" class="external-link">Find</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">s</span><span class="op">$</span><span class="va">name</span>, <span class="va">name</span><span class="op">)</span>, <span class="va">entry</span><span class="op">$</span><span class="va">stats</span><span class="op">)</span><span class="op">$</span><span class="va">value</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<span>    team_id <span class="op">=</span> <span class="va">entry</span><span class="op">$</span><span class="va">team</span><span class="op">$</span><span class="va">id</span>, team <span class="op">=</span> <span class="va">entry</span><span class="op">$</span><span class="va">team</span><span class="op">$</span><span class="va">displayName</span>, wins <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">stat</a></span><span class="op">(</span><span class="st">"wins"</span><span class="op">)</span>, losses <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">stat</a></span><span class="op">(</span><span class="st">"losses"</span><span class="op">)</span>,</span>
+<span>    ppg <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">stat</a></span><span class="op">(</span><span class="st">"avgPointsFor"</span><span class="op">)</span>, opp_ppg <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">stat</a></span><span class="op">(</span><span class="st">"avgPointsAgainst"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">anyNA</a></span><span class="op">(</span><span class="fu"><a href="../reference/sdv_resolve.html">sdv_resolve</a></span><span class="op">(</span><span class="va">nbl</span><span class="op">$</span><span class="va">team_id</span>, <span class="st">"nbl"</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">nbl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>margin <span class="op">=</span> <span class="va">ppg</span> <span class="op">-</span> <span class="va">opp_ppg</span>, team <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">team</span>, <span class="va">margin</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">margin</span>, <span class="va">team</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, colour <span class="op">=</span> <span class="st">"grey70"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">0</span>, xend <span class="op">=</span> <span class="va">margin</span>, yend <span class="op">=</span> <span class="va">team</span>, colour <span class="op">=</span> <span class="va">team</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/geom_sdv_logos.html">geom_sdv_logos</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">team_id</span><span class="op">)</span>, league <span class="op">=</span> <span class="st">"nbl"</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, width <span class="op">=</span> <span class="fl">0.065</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/scale_sdv.html">scale_colour_sdv</a></span><span class="op">(</span>league <span class="op">=</span> <span class="st">"nbl"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>mult <span class="op">=</span> <span class="fl">0.08</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Average margin in Australia's NBL, 2025-26"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Points per game, 33-game regular season"</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Points scored minus points allowed, per game"</span>,</span>
+<span>    y <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Data: ESPN | Viz: sdvplotR"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>    panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="intl-basketball-viz_files/figure-html/nbl-margins-1.png" class="r-plt" alt="Horizontal chart of the ten Australian NBL clubs in 2025-26, sorted by average margin, each a line in the club's color from zero to its margin with the club's logo at the end." width="768"></p>
+</div>
+<div class="section level2">
+<h2 id="the-east-asia-super-leagues-pools">7. The East Asia Super League’s pools<a class="anchor" aria-label="anchor" href="#the-east-asia-super-leagues-pools"></a>
+</h2>
+<p>The EASL takes the best clubs of Japan, Korea, Taiwan and their
+neighbors, so its field changes every season. This is the 2026-27 group
+stage on December 26, 2026, from
+<code>hoopR::easl_standings(2027)</code>, in a gt table grouped by
+pool:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">easl</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">pool</span>, <span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">wins</span><span class="op">)</span>, <span class="va">losses</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html" class="external-link">gt</a></span><span class="op">(</span>groupname_col <span class="op">=</span> <span class="st">"pool"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gt_sdv_logos.html">gt_sdv_logos</a></span><span class="op">(</span><span class="va">team_id</span>, league <span class="op">=</span> <span class="st">"easl"</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, height <span class="op">=</span> <span class="fl">28</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://gt.rstudio.com/reference/cols_label.html" class="external-link">cols_label</a></span><span class="op">(</span>team_id <span class="op">=</span> <span class="st">""</span>, team <span class="op">=</span> <span class="st">"Team"</span>, wins <span class="op">=</span> <span class="st">"W"</span>, losses <span class="op">=</span> <span class="st">"L"</span>, point_difference <span class="op">=</span> <span class="st">"Point difference"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://gt.rstudio.com/reference/fmt_number.html" class="external-link">fmt_number</a></span><span class="op">(</span><span class="va">point_difference</span>, decimals <span class="op">=</span> <span class="fl">0</span>, force_sign <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://gt.rstudio.com/reference/tab_header.html" class="external-link">tab_header</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"East Asia Super League, 2026-27"</span>, subtitle <span class="op">=</span> <span class="st">"Group stage so far"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://gt.rstudio.com/reference/tab_source_note.html" class="external-link">tab_source_note</a></span><span class="op">(</span><span class="st">"Data: easl.basketball via hoopR | Table: sdvplotR"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gt_theme_sdv.html">gt_theme_sdv</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div id="eexombwkke" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+#eexombwkke table {
+  font-family: Lato, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#eexombwkke thead, #eexombwkke tbody, #eexombwkke tfoot, #eexombwkke tr, #eexombwkke td, #eexombwkke th {
+  border-style: none;
+}
+
+#eexombwkke p {
+  margin: 0;
+  padding: 0;
+}
+
+#eexombwkke .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #0B1A33;
+  font-size: 15px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#eexombwkke .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#eexombwkke .gt_title {
+  color: #0B1A33;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#eexombwkke .gt_subtitle {
+  color: #0B1A33;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#eexombwkke .gt_heading {
+  background-color: #FFFFFF;
+  text-align: left;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#eexombwkke .gt_bottom_border {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eexombwkke .gt_col_headings {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#eexombwkke .gt_col_heading {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 6px;
+  padding-bottom: 7px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#eexombwkke .gt_column_spanner_outer {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#eexombwkke .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#eexombwkke .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#eexombwkke .gt_column_spanner {
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#eexombwkke .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#eexombwkke .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#eexombwkke .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#eexombwkke .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#eexombwkke .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#eexombwkke .gt_row {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #E3E8F1;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#eexombwkke .gt_stub {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eexombwkke .gt_stub_row_group {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#eexombwkke .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#eexombwkke .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#eexombwkke .gt_summary_row {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eexombwkke .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#eexombwkke .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#eexombwkke .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eexombwkke .gt_grand_summary_row {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eexombwkke .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#eexombwkke .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eexombwkke .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#eexombwkke .gt_table_body {
+  border-top-style: none;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#eexombwkke .gt_footnotes {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#eexombwkke .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eexombwkke .gt_sourcenotes {
+  color: #0B1A33;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#eexombwkke .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#eexombwkke .gt_left {
+  text-align: left;
+}
+
+#eexombwkke .gt_center {
+  text-align: center;
+}
+
+#eexombwkke .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#eexombwkke .gt_font_normal {
+  font-weight: normal;
+}
+
+#eexombwkke .gt_font_bold {
+  font-weight: bold;
+}
+
+#eexombwkke .gt_font_italic {
+  font-style: italic;
+}
+
+#eexombwkke .gt_super {
+  font-size: 65%;
+}
+
+#eexombwkke .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#eexombwkke .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#eexombwkke .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#eexombwkke .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#eexombwkke .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#eexombwkke .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#eexombwkke .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#eexombwkke .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#eexombwkke div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+
+#eexombwkke thead {
+  position: relative;
+}
+
+#eexombwkke thead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3346F0, #7FE6DC);
+}
+
+#eexombwkke .gt_col_headings th {
+  padding-bottom: 10px;
+}
+
+#eexombwkke .gt_heading, #eexombwkke .gt_sourcenote, #eexombwkke .gt_footnote, #eexombwkke .gt_col_headings th:first-child, #eexombwkke tbody td:first-child {
+  padding-left: 14px !important;
+}
+
+#eexombwkke .gt_heading, #eexombwkke .gt_sourcenote, #eexombwkke .gt_footnote, #eexombwkke .gt_col_headings th:last-child, #eexombwkke tbody td:last-child {
+  padding-right: 14px !important;
+}
+
+#eexombwkke .gt_title {
+  padding-top: 12px !important;
+}
+
+#eexombwkke .gt_subtitle {
+  padding-bottom: 12px !important;
+}
+
+#eexombwkke tbody tr:last-child {
+  border-bottom: 2px solid #FFFFFF;
+}
+
+#eexombwkke td {
+  font-variant-numeric: tabular-nums;
+}
+
+#eexombwkke .gt_table {
+  --bs-table-bg: transparent;
+  --bs-table-color: currentcolor;
+}
+</style>
+<table class="table gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading">
+<td colspan="5" class="gt_heading gt_title gt_font_normal" style="color: #0B1A33; font-family: Chivo; font-size: 22px; font-weight: 800;">East Asia Super League, 2026-27</td>
+    </tr>
+<tr class="gt_heading">
+<td colspan="5" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #4A5A75; font-family: Lato; font-size: 14px;">Group stage so far</td>
+    </tr>
+<tr class="gt_col_headings">
+<th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="team_id"></th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="team">Team</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="wins">W</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="losses">L</th>
+      <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="point_difference">Point difference</th>
+    </tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="gt_group_heading_row">
+<th colspan="5" class="gt_group_heading" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500; background-color: #EEF3FA;" scope="colgroup" id="Group-A">Group A</th>
+    </tr>
+<tr class="gt_row_group_first">
+<td headers="Group-A  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/25/257d2b56614eec54522f533f9c000a0d8e96d8cca025515bf68f7a56431440e3.png" style="height:28px;" alt="Goyang Sono Skygunners"></td>
+<td headers="Group-A  team" class="gt_row gt_left">Goyang Sono Skygunners</td>
+<td headers="Group-A  wins" class="gt_row gt_right">4</td>
+<td headers="Group-A  losses" class="gt_row gt_right">0</td>
+<td headers="Group-A  point_difference" class="gt_row gt_right">+21</td>
+</tr>
+<tr>
+<td headers="Group-A  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2c/2c3fcf3fd7b8361bba92c2a3b9fb731cdbbbbf9b5fd95a61e6e0f7e52cb56f62.png" style="height:28px;" alt="Alvark Tokyo"></td>
+<td headers="Group-A  team" class="gt_row gt_left">Alvark Tokyo</td>
+<td headers="Group-A  wins" class="gt_row gt_right">2</td>
+<td headers="Group-A  losses" class="gt_row gt_right">2</td>
+<td headers="Group-A  point_difference" class="gt_row gt_right">+39</td>
+</tr>
+<tr>
+<td headers="Group-A  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a1/a1dea24bc0e8e55a6caf2e61e5eb499145b999fcd4278be26c43d0bb2d2a268f.png" style="height:28px;" alt="TSG Ghosthawks"></td>
+<td headers="Group-A  team" class="gt_row gt_left">TSG Ghosthawks</td>
+<td headers="Group-A  wins" class="gt_row gt_right">1</td>
+<td headers="Group-A  losses" class="gt_row gt_right">2</td>
+<td headers="Group-A  point_difference" class="gt_row gt_right">−9</td>
+</tr>
+<tr>
+<td headers="Group-A  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9d/9d4b95c78b236fff28a1fb8f2265316fc73fcbfb2ca77d092d5d296161b7b71d.png" style="height:28px;" alt="South Gobi Broncos"></td>
+<td headers="Group-A  team" class="gt_row gt_left">South Gobi Broncos</td>
+<td headers="Group-A  wins" class="gt_row gt_right">0</td>
+<td headers="Group-A  losses" class="gt_row gt_right">3</td>
+<td headers="Group-A  point_difference" class="gt_row gt_right">−51</td>
+</tr>
+<tr class="gt_group_heading_row">
+<th colspan="5" class="gt_group_heading" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500; background-color: #EEF3FA;" scope="colgroup" id="Group-B">Group B</th>
+    </tr>
+<tr class="gt_row_group_first">
+<td headers="Group-B  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a6/a6f2b883d677b5c78f85e94d58290f3072ff17100954d453f7f06b5799490a25.png" style="height:28px;" alt="Busan KCC Egis"></td>
+<td headers="Group-B  team" class="gt_row gt_left">Busan KCC Egis</td>
+<td headers="Group-B  wins" class="gt_row gt_right">3</td>
+<td headers="Group-B  losses" class="gt_row gt_right">0</td>
+<td headers="Group-B  point_difference" class="gt_row gt_right">+37</td>
+</tr>
+<tr>
+<td headers="Group-B  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/72/72088346a0fe2dda414fd12559fda7a5c347c9530611b175dcf9e780a250ca38.png" style="height:28px;" alt="Nagasaki Velca"></td>
+<td headers="Group-B  team" class="gt_row gt_left">Nagasaki Velca</td>
+<td headers="Group-B  wins" class="gt_row gt_right">3</td>
+<td headers="Group-B  losses" class="gt_row gt_right">1</td>
+<td headers="Group-B  point_difference" class="gt_row gt_right">+16</td>
+</tr>
+<tr>
+<td headers="Group-B  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/45/4581ae3cfec329fe6cc509e7203ad710031d9b9d675afe5358951fee7c1d2bd9.png" style="height:28px;" alt="Taipei Fubon Braves"></td>
+<td headers="Group-B  team" class="gt_row gt_left">Taipei Fubon Braves</td>
+<td headers="Group-B  wins" class="gt_row gt_right">2</td>
+<td headers="Group-B  losses" class="gt_row gt_right">3</td>
+<td headers="Group-B  point_difference" class="gt_row gt_right">+24</td>
+</tr>
+<tr>
+<td headers="Group-B  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/b6/b6b93a7015c69c59f6667ff5ac2752f469524ff2cf8e2109c0450b50d377cbaf.png" style="height:28px;" alt="Macau Hou Chon"></td>
+<td headers="Group-B  team" class="gt_row gt_left">Macau Hou Chon</td>
+<td headers="Group-B  wins" class="gt_row gt_right">0</td>
+<td headers="Group-B  losses" class="gt_row gt_right">4</td>
+<td headers="Group-B  point_difference" class="gt_row gt_right">−77</td>
+</tr>
+<tr class="gt_group_heading_row">
+<th colspan="5" class="gt_group_heading" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500; background-color: #EEF3FA;" scope="colgroup" id="Group-C">Group C</th>
+    </tr>
+<tr class="gt_row_group_first">
+<td headers="Group-C  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/22/22c1b13047dec983d34e772d2afa411eb592706d1a39f5be158c9a1ae50b6bca.png" style="height:28px;" alt="Ryukyu Golden Kings"></td>
+<td headers="Group-C  team" class="gt_row gt_left">Ryukyu Golden Kings</td>
+<td headers="Group-C  wins" class="gt_row gt_right">3</td>
+<td headers="Group-C  losses" class="gt_row gt_right">1</td>
+<td headers="Group-C  point_difference" class="gt_row gt_right">+20</td>
+</tr>
+<tr>
+<td headers="Group-C  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/86/86ed3bf31241dde22c92d9ff8a61b81a0bee638c9b7f8c02b20e7e54fc854bb9.png" style="height:28px;" alt="Hong Kong Eastern"></td>
+<td headers="Group-C  team" class="gt_row gt_left">Hong Kong Eastern</td>
+<td headers="Group-C  wins" class="gt_row gt_right">2</td>
+<td headers="Group-C  losses" class="gt_row gt_right">2</td>
+<td headers="Group-C  point_difference" class="gt_row gt_right">+2</td>
+</tr>
+<tr>
+<td headers="Group-C  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/f0/f0f4cc033ada810b77d703da6a196685c1e38e5f67621da02198de00cf4f762a.png" style="height:28px;" alt="Abra Weavers"></td>
+<td headers="Group-C  team" class="gt_row gt_left">Abra Weavers</td>
+<td headers="Group-C  wins" class="gt_row gt_right">1</td>
+<td headers="Group-C  losses" class="gt_row gt_right">1</td>
+<td headers="Group-C  point_difference" class="gt_row gt_right">−8</td>
+</tr>
+<tr>
+<td headers="Group-C  team_id" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ce/cef2c1e6c56b021e1dfa0cf237b677bb0afd14a520effb883b2782ce5252422e.png" style="height:28px;" alt="Taoyuan Pauian Pilots"></td>
+<td headers="Group-C  team" class="gt_row gt_left">Taoyuan Pauian Pilots</td>
+<td headers="Group-C  wins" class="gt_row gt_right">0</td>
+<td headers="Group-C  losses" class="gt_row gt_right">2</td>
+<td headers="Group-C  point_difference" class="gt_row gt_right">−14</td>
+</tr>
+</tbody>
+<tfoot><tr class="gt_sourcenotes">
+<td class="gt_sourcenote" style="color: #4A5A75; font-size: 12px;" colspan="5">Data: easl.basketball via hoopR | Table: sdvplotR</td>
+    </tr></tfoot>
+</table>
+</div>
+</div>
+<div class="section level2">
+<h2 id="logos-without-a-data-feed">8. Logos without a data feed<a class="anchor" aria-label="anchor" href="#logos-without-a-data-feed"></a>
+</h2>
+<p>Four more leagues have readers in hoopR whose services answer only
+from some places: Spain’s FEB, Slovenia’s KZS and Germany’s women’s DBBL
+refused the machine these snapshots were taken on, and the CBA had no
+standings to read. The index and the logos don’t depend on them:</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">wall_leagues</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  cba <span class="op">=</span> <span class="st">"CBA (China)"</span>, dbbl <span class="op">=</span> <span class="st">"DBBL (Germany, women)"</span>, feb <span class="op">=</span> <span class="st">"FEB (Spain)"</span>, kzs <span class="op">=</span> <span class="st">"KZS (Slovenia)"</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">wall</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">wall_leagues</span><span class="op">)</span>, \<span class="op">(</span><span class="va">key</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">teams</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="../reference/sdv_teams.html">sdv_teams</a></span><span class="op">(</span><span class="va">key</span><span class="op">)</span>, <span class="va">name</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
+<span>    league <span class="op">=</span> <span class="va">key</span>, label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%s\n%d teams"</span>, <span class="va">wall_leagues</span><span class="op">[[</span><span class="va">key</span><span class="op">]</span><span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">teams</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    team_id <span class="op">=</span> <span class="va">teams</span><span class="op">$</span><span class="va">team_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">teams</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">8</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">wall</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">label</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">wall_leagues</span><span class="op">)</span>, \<span class="op">(</span><span class="va">key</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/geom_sdv_logos.html">geom_sdv_logos</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">team_id</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">wall</span>, <span class="va">league</span> <span class="op">==</span> <span class="va">key</span><span class="op">)</span>, league <span class="op">=</span> <span class="va">key</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, width <span class="op">=</span> <span class="fl">0.075</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>add <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">scale_y_discrete</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">wall</span><span class="op">$</span><span class="va">label</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Eight teams each from four more leagues"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span>, caption <span class="op">=</span> <span class="st">"Viz: sdvplotR"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="intl-basketball-viz_files/figure-html/logo-wall-1.png" class="r-plt" alt="Four rows of eight team logos each, for China's CBA, Germany's women's DBBL, Spain's FEB and Slovenia's KZS." width="864"></p>
+</div>
+<div class="section level2">
+<h2 id="recipe-is-a-good-start-real">9. Recipe: is a good start real?<a class="anchor" aria-label="anchor" href="#recipe-is-a-good-start-real"></a>
 </h2>
 <p><strong>The brief:</strong> it’s January, and your EuroLeague club is
 halfway through its season near the top of the table. But you keep
@@ -1311,7 +2116,7 @@ every step.</p>
 margin to its share of games won says how many it would normally have
 won. Group the clubs by how far their record was from that, and look at
 what came next.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">first_half</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">record</span>, <span class="op">~</span><span class="va">clubs</span>, <span class="op">~</span><span class="va">`Games won,\nfirst half`</span>, <span class="op">~</span><span class="va">`What the\nmargin said`</span>, <span class="op">~</span><span class="va">`Games won,\nsecond half`</span>,</span>
 <span>  <span class="st">"a win or more too good"</span>, <span class="fl">35</span>, <span class="fl">58.1</span>, <span class="fl">48.4</span>, <span class="fl">48.8</span>,</span>
@@ -1319,7 +2124,7 @@ what came next.</p>
 <span>  <span class="st">"a win or more too poor"</span>, <span class="fl">35</span>, <span class="fl">38.3</span>, <span class="fl">48.9</span>, <span class="fl">47.7</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">first_half</span><span class="op">$</span><span class="va">clubs</span><span class="op">)</span> <span class="op">==</span> <span class="fl">155</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">steps</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">first_half</span><span class="op">)</span><span class="op">[</span><span class="fl">3</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span></span>
 <span><span class="va">steps_long</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">steps</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">first_half</span>, <span class="va">record</span>, <span class="va">clubs</span>, step <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">s</span>, levels <span class="op">=</span> <span class="va">steps</span><span class="op">)</span>, won <span class="op">=</span> <span class="va">.data</span><span class="op">[[</span><span class="va">s</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
@@ -1363,17 +2168,89 @@ average, and the record by 2.26. Neither knows about injuries, transfers
 or who is left to play.</p>
 </div>
 <div class="section level2">
+<h2 id="recipe-which-league-is-the-most-balanced">10. Recipe: which league is the most balanced?<a class="anchor" aria-label="anchor" href="#recipe-which-league-is-the-most-balanced"></a>
+</h2>
+<p><strong>The brief:</strong> a streaming service wants the league
+where any night can go either way. The tables above look flat in some
+leagues and steep in others, but a league that plays 24 games looks
+steeper than one that plays 54 even if its teams are equally good. How
+do you compare them?</p>
+<p><strong>The data:</strong> the final 2025-26 regular-season records
+of the 17 leagues above that have finished one, the EASL left out.</p>
+<p><strong>The test:</strong> if every game were a coin flip, a team’s
+winning percentage over <em>G</em> games would still spread by luck,
+with a standard deviation of 0.5 / √<em>G</em>. Take that luck out of
+the spread you see, and what is left is how far apart the teams really
+are:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">balance</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_rows.html" class="external-link">bind_rows</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">top_five</span>, <span class="va">league</span>, team_id <span class="op">=</span> <span class="va">team</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html" class="external-link">transmute</a></span><span class="op">(</span><span class="va">more</span>, <span class="va">league</span>, <span class="va">team_id</span>, <span class="va">wins</span>, <span class="va">losses</span><span class="op">)</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>games <span class="op">=</span> <span class="va">wins</span> <span class="op">+</span> <span class="va">losses</span>, pct <span class="op">=</span> <span class="va">wins</span> <span class="op">/</span> <span class="va">games</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
+<span>    teams <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>, games <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">games</span><span class="op">)</span>,</span>
+<span>    seen <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">pct</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>    luck <span class="op">=</span> <span class="fl">0.5</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="va">games</span><span class="op">)</span>,</span>
+<span>    leader <span class="op">=</span> <span class="va">team_id</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">pct</span><span class="op">)</span><span class="op">]</span>,</span>
+<span>    .by <span class="op">=</span> <span class="va">league</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>real <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="va">seen</span><span class="op">^</span><span class="fl">2</span> <span class="op">-</span> <span class="va">luck</span><span class="op">^</span><span class="fl">2</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>, label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">league_names</span>, <span class="va">more_names</span><span class="op">)</span><span class="op">[</span><span class="va">league</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">real</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># how sure is each estimate? play each league again 2,000 times with teams that far apart</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<span><span class="va">again</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">teams</span>, <span class="va">games</span>, <span class="va">real</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">replicate</a></span><span class="op">(</span><span class="fl">2000</span>, <span class="op">{</span></span>
+<span>    <span class="va">strength</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">pmax</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">teams</span>, <span class="fl">0.5</span>, <span class="va">real</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span>    <span class="va">pct</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html" class="external-link">rbinom</a></span><span class="op">(</span><span class="va">teams</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">games</span><span class="op">)</span>, <span class="va">strength</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">games</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">pct</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">-</span> <span class="fl">0.25</span> <span class="op">/</span> <span class="va">games</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span> <span class="co"># the estimate above</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">balance</span> <span class="op">&lt;-</span> <span class="va">balance</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rowwise.html" class="external-link">rowwise</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>low <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="fu">again</span><span class="op">(</span><span class="va">teams</span>, <span class="va">games</span>, <span class="va">real</span><span class="op">)</span>, <span class="fl">0.1</span><span class="op">)</span>, high <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="fu">again</span><span class="op">(</span><span class="va">teams</span>, <span class="va">games</span>, <span class="va">real</span><span class="op">)</span>, <span class="fl">0.9</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">ungroup</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">balance</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">real</span>, <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">label</span>, <span class="op">-</span><span class="va">real</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_segment</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">low</span>, xend <span class="op">=</span> <span class="va">high</span>, yend <span class="op">=</span> <span class="va">label</span><span class="op">)</span>, colour <span class="op">=</span> <span class="st">"#c9d6ea"</span>, linewidth <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">balance</span><span class="op">$</span><span class="va">league</span>, \<span class="op">(</span><span class="va">key</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/geom_sdv_logos.html">geom_sdv_logos</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>team <span class="op">=</span> <span class="va">leader</span><span class="op">)</span>, data <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">balance</span>, <span class="va">league</span> <span class="op">==</span> <span class="va">key</span><span class="op">)</span>, league <span class="op">=</span> <span class="va">key</span>, id_system <span class="op">=</span> <span class="st">"team_id"</span>, width <span class="op">=</span> <span class="fl">0.045</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/label_number.html" class="external-link">label_number</a></span><span class="op">(</span>scale <span class="op">=</span> <span class="fl">100</span><span class="op">)</span>, expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>mult <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.08</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"How far apart are the teams, once luck is out?"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Spread of winning percentage, 2025-26. Logo: the estimate, drawn as the league's best team. Bar: 80% range."</span>,</span>
+<span>    x <span class="op">=</span> <span class="st">"Standard deviation of true winning percentage (points)"</span>,</span>
+<span>    y <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>    caption <span class="op">=</span> <span class="st">"Data: league data services via hoopR and wehoop | Viz: sdvplotR"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">12</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>    panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>, plot.title.position <span class="op">=</span> <span class="st">"plot"</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="intl-basketball-viz_files/figure-html/balance-chart-1.png" class="r-plt" alt="Chart of 17 leagues sorted by how far apart their teams really are, in points of winning percentage. The logo of each league's best team marks the estimate and a pale bar its 80% range. The EuroLeague is lowest and the Danish Basketligaen highest." width="864"></p>
+<p><strong>The answer:</strong> the EuroLeague. A typical team there
+sits about 10 points of winning percentage from .500, against 24 in the
+VTB United League and 27 in Denmark. Luck matters most in the short
+seasons: a 24-game CEBL table spreads by 10 points even if every team is
+equal, so its steep-looking table says little.</p>
+<p><strong>Before you rely on it:</strong> the bars are wide. The
+EuroLeague’s runs from 6 to 12 and overlaps most of the others, so the
+order in the middle of the chart is loose. The gap to the VTB and
+Denmark is safe. This is one season, and it ignores who played whom: the
+B.League’s two conferences and the ABA League’s two groups play mostly
+among themselves. The P. League+ has only four teams.</p>
+</div>
+<div class="section level2">
 <h2 id="more-leagues">More leagues<a class="anchor" aria-label="anchor" href="#more-leagues"></a>
 </h2>
-<p>hoopR has standings, schedules and statistics readers for the other
-international leagues in the index too: FEB, KZS, LKL, LBA, VTB, EASL,
-IBBA and DataCore’s NBL. Most join the same way, through the reader’s
-team id. Two need a note: DataCore’s NBL (<code>nbl_rosetta_*()</code>)
-is the index’s <code>"nbl_au"</code> (league <code>"nbl"</code> is
-ESPN’s NBL, with ESPN ids), and IBBA joins on <code>team_uid</code>, not
-<code>team_id</code>. The Basketball Bundesliga’s (<code>"bbl"</code>)
-archived logos are a placeholder shield for some teams, so it is left
-out of this article.</p>
+<p>FIBA’s national teams (<code>"fiba"</code>) and Lithuania’s LKL
+(<code>"lkl"</code>) have readers in hoopR too. For any league, <a href="leagues-and-identifiers.html">Leagues and Identifiers</a> says
+which id joins: IBBA’s is <code>team_uid</code>, not
+<code>team_id</code>, Serie A’s is <code>club_id</code> from
+<code>lba_teams()</code>, and the BNXT’s is <code>uu_team_id</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="related-articles">Related articles<a class="anchor" aria-label="anchor" href="#related-articles"></a>
@@ -1420,12 +2297,12 @@ Visualizations</a></li>
 <p>To cite the <a href="https://sdvplotR.sportsdataverse.org/"><strong><code>sdvplotR</code></strong></a>
 R package in publications, use:</p>
 <p>BibTeX Citation</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">gilani_carl_lee_kay_weatherman_sdvplotR</span>,</span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="dt">author</span> = {Gilani, Saiem and Carl, Sebastian and Lee, Jared and Kay, Camden and Weatherman, Andrew},</span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="dt">title</span> = {sdvplotR: The SportsDataverse's R Package for Multi-League Sports Plotting.},</span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://sdvplotR.sportsdataverse.org},</span>
-<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">gilani_carl_lee_kay_weatherman_sdvplotR</span>,</span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>  <span class="dt">author</span> = {Gilani, Saiem and Carl, Sebastian and Lee, Jared and Kay, Camden and Weatherman, Andrew},</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  <span class="dt">title</span> = {sdvplotR: The SportsDataverse's R Package for Multi-League Sports Plotting.},</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="dt">url</span> = {https://sdvplotR.sportsdataverse.org},</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  <span class="dt">year</span> = {2026}</span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="related-sportsdataverse-packages">

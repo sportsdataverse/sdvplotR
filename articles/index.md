@@ -98,16 +98,16 @@ visualization, for each sport.
 - [International Basketball
   Visualizations](https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.md):
 
-  The 2025-26 seasons of the EuroLeague, Liga ACB, the ABA League, the
-  KBL and the B.League with sdvplotR team logos and colors, and whether
-  a good EuroLeague start is real.
+  Twenty-two basketball leagues outside the NBA and WNBA with sdvplotR
+  team logos and colors, whether a good EuroLeague start is real, and
+  which league is the most balanced.
 
 - [European Hockey
   Visualizations](https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.md):
 
   The 2025-26 SHL season built from its 364 games, how safe a top-six
-  place is at halfway, and the Ligue Magnus table, drawn with sdvplotR
-  team logos and colors from fastRhockey.
+  place is at halfway, the Ligue Magnus table, and goals for and against
+  in seven more European leagues, with sdvplotR team logos and colors.
 
 - [Golf, Tennis, UFC and NASCAR
   Visualizations](https://sdvplotR.sportsdataverse.org/articles/individual-sports-viz.md):
@@ -143,6 +143,27 @@ visualization, for each sport.
   Team logos for 15 junior hockey leagues, with standings, rinks and
   back-to-back nights for the OHL, WHL and QMJHL, and a recipe on what a
   second game in two nights costs.
+
+- [Women's, Minor-League and College
+  Hockey](https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.md):
+
+  The PWHL, the AHL and college hockey with sdvplotR team logos and
+  colors, logos for the ECHL, the SPHL and the PHF, and how much of an
+  AHL season carries over to the next.
+
+- [Spring Football, the Minors and College
+  Diamonds](https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.md):
+
+  The UFL and the XFL, the G League, Triple-A baseball, and college
+  baseball and softball with sdvplotR team logos and colors, and whether
+  baseball’s run rule works in softball.
+
+- [Cricket and National
+  Teams](https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.md):
+
+  The 2026 men’s T20 World Cup, three T20 leagues and the Olympic
+  basketball and hockey tournaments with sdvplotR logos, and how many
+  runs are enough in a T20.
 
 ### Cookbooks
 

@@ -408,7 +408,14 @@ Volleyball](https://sdvplotR.sportsdataverse.org/articles/new-team-sports-viz.md
 [CFL](https://sdvplotR.sportsdataverse.org/articles/cfl-viz.md) and
 [Junior
 Hockey](https://sdvplotR.sportsdataverse.org/articles/junior-hockey-viz.md)
-have articles of their own.
+have articles of their own. The PWHL, the AHL, the ECHL, the SPHL and
+college hockey share
+[one](https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.md),
+the UFL, the XFL, the USFL, the AAF, the G League, the minor leagues,
+college baseball and softball
+[another](https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.md),
+and `"cricket"`, `"fiba"` and `"iihf"` [a
+third](https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.md).
 
 ## **Our Authors**
 

@@ -154,6 +154,9 @@
     <li><a class="dropdown-item" href="articles/formula-1-viz.html">Formula 1</a></li>
     <li><a class="dropdown-item" href="articles/cfl-viz.html">CFL</a></li>
     <li><a class="dropdown-item" href="articles/junior-hockey-viz.html">Junior Hockey</a></li>
+    <li><a class="dropdown-item" href="articles/minor-hockey-viz.html">Women's, Minor-League and College Hockey</a></li>
+    <li><a class="dropdown-item" href="articles/spring-minor-leagues-viz.html">Spring Football, the Minors and College Diamonds</a></li>
+    <li><a class="dropdown-item" href="articles/cricket-national-teams-viz.html">Cricket and National Teams</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Cookbooks</h6></li>
     <li><a class="dropdown-item" href="articles/cookbook-ggplot-logos.html">Logos in ggplot2</a></li>
@@ -305,8 +308,8 @@
 </h1>
 </div>
 <!-- badges: start -->
-<!-- [![CRAN version](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=CRAN%20version&prefix=v&query=%24.Version&url=https%3A%2F%2Fcrandb.r-pkg.org%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR) -->
-<!-- [![CRAN downloads](https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=success&label=Downloads&query=%24%5B0%5D.downloads&url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2F2026-01-01%3Alast-day%2FsdvplotR)](https://CRAN.R-project.org/package=sdvplotR) -->
+
+
 
 <!-- badges: end -->
 <p><a href="https://sdvplotR.sportsdataverse.org/"><strong><code>sdvplotR</code></strong></a> plots sports team logos, wordmarks, player headshots and team colors across the <strong>94 leagues</strong> of the SportsDataverse team index (<code><a href="reference/sdv_leagues.html">sdv_leagues()</a></code>) — NFL, NBA, WNBA, MLB, NHL, college football, men’s and women’s college basketball, soccer, junior and minor-league hockey, international basketball (EuroLeague, Liga ACB, B.League, the CBA, the NBL and more), European hockey (SHL, Liiga, DEL, Czech Extraliga and more), pro and college lacrosse, Australian football, rugby league and union, indoor golf, college volleyball, field hockey and water polo, and others — in <a href="https://ggplot2.tidyverse.org/" class="external-link"><strong><code>ggplot2</code></strong></a> plots, <a href="https://gt.rstudio.com/" class="external-link"><strong><code>gt</code></strong></a> tables and <a href="https://glin.github.io/reactable/" class="external-link"><strong><code>reactable</code></strong></a> tables, and in interactive <a href="https://plotly-r.com/" class="external-link"><strong><code>plotly</code></strong></a>, <a href="https://davidgohel.github.io/ggiraph/" class="external-link"><strong><code>ggiraph</code></strong></a> and <a href="https://rstudio.github.io/leaflet/" class="external-link"><strong><code>leaflet</code></strong></a> charts and maps, with playing surfaces (59 of them: every court, field, rink and sheet, lacrosse, tennis, volleyball and curling included; the team leagues’ surfaces take a team’s colors) from <a href="https://sportyR.sportsdataverse.org/" class="external-link"><strong><code>sportyR</code></strong></a>. It is built on <a href="https://mrcaseb.github.io/ggpath/" class="external-link"><strong><code>ggpath</code></strong></a> and unifies the approach established by <a href="https://nflplotr.nflverse.com/" class="external-link">nflplotR</a>, <a href="https://cfbplotR.sportsdataverse.org/" class="external-link">cfbplotR</a>, <a href="https://mrcaseb.github.io/nbaplotR/" class="external-link">nbaplotR</a> and <a href="https://camdenk.github.io/mlbplotR/" class="external-link">mlbplotR</a> behind one <code>league</code> argument.</p>
@@ -317,7 +320,7 @@
 <h2 id="installation">
 <strong>Installation</strong><a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Once on CRAN, install the released version with:</p>
+<p>Install the released version from <a href="https://CRAN.R-project.org/package=sdvplotR" class="external-link">CRAN</a> with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"sdvplotR"</span><span class="op">)</span></span></code></pre></div>
 <p>Install the development version of <a href="https://github.com/sportsdataverse/sdvplotR" class="external-link"><strong><code>sdvplotR</code></strong></a> from GitHub with:</p>
@@ -328,7 +331,7 @@
 <span><span class="op">}</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"sportsdataverse/sdvplotR"</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># or from R-universe (binary builds):</span></span>
+<code class="sourceCode R"><span><span class="co"># or its binary builds from R-universe:</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"sdvplotR"</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://sportsdataverse.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
 <h3 id="python">
@@ -429,7 +432,7 @@
 </h2>
 <p>The <a href="https://sdvplotR.sportsdataverse.org/"><strong><code>sdvplotR</code></strong> documentation website</a> has the full function reference and every article; a selection:</p>
 <p>🖼️ <a href="https://sdvplotR.sportsdataverse.org/articles/gallery.html"><strong>Browse the gallery</strong></a>: every article by its picture, each linking to the article that draws it.</p>
-<p><strong>Per-sport</strong> (each with companion SportsDataverse package examples): <a href="https://sdvplotR.sportsdataverse.org/articles/nfl-viz.html">NFL</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cfb-viz.html">CFB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/nba-viz.html">NBA</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/wnba-viz.html">WNBA</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/mlb-viz.html">MLB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/nhl-viz.html">NHL</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html">MBB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html">WBB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/soccer-viz.html">Soccer</a></p>
+<p><strong>Per-sport</strong> (each with companion SportsDataverse package examples): <a href="https://sdvplotR.sportsdataverse.org/articles/nfl-viz.html">NFL</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cfb-viz.html">CFB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/nba-viz.html">NBA</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/wnba-viz.html">WNBA</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/mlb-viz.html">MLB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/nhl-viz.html">NHL</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/mbb-viz.html">MBB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/wbb-viz.html">WBB</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/soccer-viz.html">Soccer</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/intl-basketball-viz.html">International Basketball</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/euro-hockey-viz.html">European Hockey</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz.html">more hockey</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/spring-minor-leagues-viz.html">the minors and spring football</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cricket-national-teams-viz.html">cricket</a></p>
 <p><strong>Cookbooks:</strong> <a href="https://sdvplotR.sportsdataverse.org/articles/getting-started.html">Getting Started</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/social-posting.html">Social Posting</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/leaderboard-dashboards.html">Leaderboard Dashboards</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/reactable-integration.html">reactable Integration</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/workflows.html">Workflows</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cookbook-ggplot-logos.html">Logos in ggplot2</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cookbook-colors-themes.html">Colors and Themes</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cookbook-interactive.html">Interactive: plotly, ggiraph, leaflet</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cookbook-surfaces-shot-charts.html">Surfaces and Shot Charts</a></p>
 <p><strong>Interactive</strong> (ggiraph, plotly and leaflet; every per-sport and leaderboard article also ends with an interactive version): <a href="https://sdvplotR.sportsdataverse.org/articles/recipe-nfl-epa-interactive.html">NFL EPA Scatter</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/recipe-nba-net-rating-interactive.html">NBA Net Rating</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/recipe-nhl-shot-map-interactive.html">NHL Shot Map</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/recipe-mlb-run-differential-interactive.html">MLB Run Differential</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/recipe-cfb-stadium-map.html">CFB Stadium Map</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cookbook-leaflet-maps.html">Team Maps with leaflet</a></p>
 <p><strong>Tables cookbook:</strong> <a href="https://sdvplotR.sportsdataverse.org/articles/sdv-table-themes.html">SportsDataverse Table Themes</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/articles/table-themes.html">Table Theme Registry</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/gt-toolkit.html">Team Tables with the gt Toolkit</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/cookbook-reactable.html">reactable and reactablefmtr</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/saving_tables.html">Saving and Posting Tables</a> · <a href="https://sdvplotR.sportsdataverse.org/articles/tier_list.html">Tier Lists</a> and six more gtUtils recipes</p>
@@ -461,8 +464,8 @@
 <p><code>sdvplotR</code> draws the pictures; the companion packages fetch the data.</p>
 <table class="table">
 <colgroup>
-<col width="78%">
-<col width="21%">
+<col width="50%">
+<col width="50%">
 </colgroup>
 <thead><tr>
 <th>Package</th>
@@ -589,6 +592,7 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
+<li><a href="https://cloud.r-project.org/package=sdvplotR" class="external-link">View on CRAN</a></li>
 <li><a href="https://github.com/sportsdataverse/sdvplotR/" class="external-link">Browse source code</a></li>
 <li><a href="https://github.com/sportsdataverse/sdvplotR/issues" class="external-link">Report a bug</a></li>
 <li><a href="https://sportsdataverse.org/" class="external-link">Browse the SportsDataverse</a></li>
@@ -641,6 +645,8 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
+<li><a href="https://CRAN.R-project.org/package=sdvplotR" class="external-link"><img src="https://img.shields.io/badge/dynamic/json?style=for-the-badge&amp;color=success&amp;label=CRAN%20version&amp;prefix=v&amp;query=%24.Version&amp;url=https%3A%2F%2Fcrandb.r-pkg.org%2FsdvplotR" alt="CRAN version"></a></li>
+<li><a href="https://CRAN.R-project.org/package=sdvplotR" class="external-link"><img src="https://img.shields.io/badge/dynamic/json?style=for-the-badge&amp;color=success&amp;label=Downloads&amp;query=%24%5B0%5D.downloads&amp;url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2F2026-01-01%3Alast-day%2FsdvplotR" alt="CRAN downloads"></a></li>
 <li><a href="https://sportsdataverse.r-universe.dev/sdvplotR" class="external-link"><img src="https://img.shields.io/badge/dynamic/json?style=for-the-badge&amp;color=success&amp;label=r-universe&amp;prefix=v&amp;query=%24.Version&amp;url=https%3A%2F%2Fsportsdataverse.r-universe.dev%2Fapi%2Fpackages%2FsdvplotR" alt="R-universe"></a></li>
 <li><a href="https://github.com/sportsdataverse/sdvplotR/" class="external-link"><img src="https://img.shields.io/github/r-package/v/sportsdataverse/sdvplotR?label=sdvplotR&amp;logo=R&amp;style=for-the-badge" alt="Version-Number"></a></li>
 <li><a href="https://github.com/sportsdataverse/sdvplotR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://img.shields.io/github/actions/workflow/status/sportsdataverse/sdvplotR/R-CMD-check.yaml?branch=main&amp;label=R-CMD-Check&amp;logo=R&amp;logoColor=white&amp;style=for-the-badge" alt="R-CMD-check"></a></li>

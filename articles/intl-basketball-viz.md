@@ -2,15 +2,19 @@
 
 On this page
 
-Three charts, a table and a recipe from five leagues:
+Twenty-two leagues, from the EuroLeague to Japan’s W.League:
 
 - the EuroLeague’s point differential in team colors;
 - the B.League’s final standings;
 - the top of the EuroLeague, Liga ACB, the ABA League, the KBL and the
   B.League side by side;
 - Liga ACB’s offense against defense;
-- whether a good start in the EuroLeague is real, checked on nine
-  seasons.
+- the 2025-26 records of twelve more leagues in one figure;
+- scoring in Australia’s NBL, with ESPN’s team ids;
+- the East Asia Super League’s pools;
+- logos for the leagues whose data services refuse scripts;
+- two recipes: whether a good start in the EuroLeague is real, checked
+  on nine seasons, and which league is the most balanced.
 
 The standings come from [hoopR](https://hoopR.sportsdataverse.org),
 which reads each league’s own data service. The team ids those services
@@ -201,13 +205,14 @@ league.
 league_names <- c(
   euroleague = "EuroLeague", acb = "Liga ACB", aba = "ABA League", kbl = "KBL", bleague = "B.League"
 )
-top6 <- bind_rows(
+top_five <- bind_rows(
   transmute(euroleague, league = "euroleague", team = as.character(team), wins = games_won, losses = games_lost),
   transmute(acb, league = "acb", team = team_id, wins, losses),
   transmute(aba, league = "aba", team = team_id, wins, losses),
   transmute(kbl, league = "kbl", team = team_id, wins, losses),
   transmute(bleague, league = "bleague", team = team_id, wins, losses)
-) |>
+)
+top6 <- top_five |>
   mutate(pct = wins / (wins + losses)) |>
   group_by(league) |>
   slice_max(pct, n = 6, with_ties = FALSE) |>
@@ -282,7 +287,238 @@ against points allowed per game, each club drawn as its logo, with
 dashed lines at the league averages and the points-allowed axis
 reversed.](intl-basketball-viz_files/figure-html/acb-scatter-1.png)
 
-## 5. Recipe: is a good start real?
+## 5. Twelve more leagues in one figure
+
+The same three columns, `team_id`, `wins` and `losses`, from eleven more
+hoopR readers and one from [wehoop](https://wehoop.sportsdataverse.org).
+Only the column that holds the index’s id changes:
+
+``` r
+
+record <- function(d, league, id, wins, losses) {
+  tibble(league = league, team_id = as.character(d[[id]]), wins = d[[wins]], losses = d[[losses]])
+}
+
+# Serie A's table numbers the clubs anew each season; the index has the club's own id
+lba <- hoopR::lba_standings(championship_id = 596, round = 30) |>
+  inner_join(select(hoopR::lba_teams(2026), team_id, club_id), by = "team_id")
+# the BNXT table numbers entries per competition; `uu_team_id` is the team
+bnxt <- hoopR::sportpress_standings(competition_id = 24, phase_id = 169) |>
+  inner_join(select(hoopR::sportpress_competition_teams(24), competition_team_id, uu_team_id), by = "competition_team_id")
+
+more <- bind_rows(
+  record(hoopR::scb_standings(league = "bbl", season = 2026), "bbl", "team_id", "total_victories", "total_losses"),
+  record(bnxt, "bnxt", "uu_team_id", "win", "loss"),
+  record(hoopR::cebl_standings(2026), "cebl", "team_id", "wins", "losses"),
+  record(hoopR::sportality_standings(hoopR::sportality_ssgt_uuid(2026)), "dbl", "team_id", "w", "l"),
+  record(hoopR::ibba_teams(2026), "ibba", "team_uid", "wins", "losses"),
+  record(lba, "lba", "club_id", "wins", "defeats"),
+  record(hoopR::nbl_rosetta_standings(2026), "nbl_au", "team_id", "won", "lost"),
+  record(hoopR::pleague_standings(2026), "plg", "team_id", "wins", "losses"),
+  record(hoopR::tpbl_standings(division_id = 9), "tpbl", "team_id", "won", "lost"),
+  record(hoopR::vtb_infobasket_standings(comp_id = 50720), "vtb", "team_id", "won", "lost"),
+  record(hoopR::nbl_rosetta_standings(2026, org = "wnbl"), "wnbl", "team_id", "won", "lost")
+)
+
+# the W.League's 2025-26 Premier regular season
+wjbl <- wehoop::wjbl_team_standings(season_ids = "169") |>
+  transmute(team_id = as.character(team_id), wins = as.integer(wins), losses = as.integer(losses))
+```
+
+These come from a snapshot too (hoopR 3.2.0, wehoop 3.1.0, taken on
+December 26, 2026).
+
+``` r
+
+more_names <- c(
+  lba = "Lega Basket (Italy)", bbl = "Basketball Bundesliga", bnxt = "BNXT (Belgium, Netherlands)",
+  vtb = "VTB United League", ibba = "Israeli Premier League", dbl = "Basketligaen (Denmark)",
+  cebl = "CEBL (Canada)", nbl_au = "NBL (Australia)", wnbl = "WNBL (Australia, women)",
+  tpbl = "TPBL (Taiwan)", plg = "P. League+ (Taiwan)", wjbl = "W.League (Japan, women)"
+)
+more <- bind_rows(more, transmute(wjbl, league = "wjbl", team_id, wins, losses)) |>
+  mutate(pct = wins / (wins + losses)) |>
+  arrange(league, desc(pct)) |>
+  mutate(place = row_number(), .by = league) |>
+  # one league at a time: an id means something only inside its own league
+  mutate(known = !is.na(sdv_resolve(team_id, league[1], id_system = "team_id")), .by = league) |>
+  mutate(label = factor(more_names[league], levels = more_names))
+
+count(filter(more, !known), league, team_id)
+#>   league team_id n
+#> 1    dbl   67370 1
+#> 2    vtb     468 1
+```
+
+Two clubs of 135 aren’t in the index, BK Amager in Denmark and Pari
+Nizhny Novgorod in the VTB. They stay a grey dot below.
+
+``` r
+
+logo_layers <- lapply(names(more_names), \(key) {
+  geom_sdv_logos(aes(team = team_id), data = filter(more, league == key, known), league = key, id_system = "team_id", width = 0.115)
+})
+
+ggplot(more, aes(place, pct)) +
+  geom_hline(yintercept = 0.5, colour = "grey80", linetype = "dashed") +
+  geom_point(data = filter(more, !known), colour = "grey55", size = 3) +
+  logo_layers +
+  facet_wrap(~label, ncol = 3, scales = "free_x") +
+  scale_x_continuous(breaks = c(1, 5, 10, 15), expand = expansion(mult = 0.12)) +
+  scale_y_continuous(labels = scales::label_percent(), limits = c(-0.02, 1.02), breaks = seq(0, 1, 0.25)) +
+  labs(
+    title = "Twelve more leagues, 2025-26",
+    subtitle = "Regular-season winning percentage by place in the table",
+    x = "Place",
+    y = "Winning percentage",
+    caption = "Data: league data services via hoopR and wehoop | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+![Twelve panels, one per league, each plotting its teams' 2025-26
+regular-season winning percentage against their place, with the team
+logo as the point. The P. League+, VTB and Danish panels fall steeply
+from top to bottom; the Taiwanese TPBL and Serie A fall more
+gently.](intl-basketball-viz_files/figure-html/twelve-leagues-1.png)
+
+## 6. Australia’s NBL with ESPN’s ids
+
+Australia’s NBL is in the index twice, because two sources number its
+clubs. The league’s own feed is `"nbl_au"` (above). ESPN’s is `"nbl"`,
+and its ids are what ESPN’s standings return:
+
+``` r
+
+page <- jsonlite::fromJSON(
+  "https://site.api.espn.com/apis/v2/sports/basketball/nbl/standings?season=2026",
+  simplifyVector = FALSE
+)
+nbl <- bind_rows(lapply(page$standings$entries, \(entry) {
+  stat <- \(name) Find(\(s) identical(s$name, name), entry$stats)$value
+  tibble(
+    team_id = entry$team$id, team = entry$team$displayName, wins = stat("wins"), losses = stat("losses"),
+    ppg = stat("avgPointsFor"), opp_ppg = stat("avgPointsAgainst")
+  )
+}))
+```
+
+``` r
+
+stopifnot(!anyNA(sdv_resolve(nbl$team_id, "nbl", id_system = "team_id")))
+
+nbl |>
+  mutate(margin = ppg - opp_ppg, team = reorder(team, margin)) |>
+  ggplot(aes(margin, team)) +
+  geom_vline(xintercept = 0, colour = "grey70") +
+  geom_segment(aes(x = 0, xend = margin, yend = team, colour = team), linewidth = 2) +
+  geom_sdv_logos(aes(team = team_id), league = "nbl", id_system = "team_id", width = 0.065) +
+  scale_colour_sdv(league = "nbl") +
+  scale_x_continuous(expand = expansion(mult = 0.08)) +
+  labs(
+    title = "Average margin in Australia's NBL, 2025-26",
+    subtitle = "Points per game, 33-game regular season",
+    x = "Points scored minus points allowed, per game",
+    y = NULL,
+    caption = "Data: ESPN | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+![Horizontal chart of the ten Australian NBL clubs in 2025-26, sorted by
+average margin, each a line in the club's color from zero to its margin
+with the club's logo at the
+end.](intl-basketball-viz_files/figure-html/nbl-margins-1.png)
+
+## 7. The East Asia Super League’s pools
+
+The EASL takes the best clubs of Japan, Korea, Taiwan and their
+neighbors, so its field changes every season. This is the 2026-27 group
+stage on December 26, 2026, from `hoopR::easl_standings(2027)`, in a gt
+table grouped by pool:
+
+``` r
+
+easl |>
+  arrange(pool, desc(wins), losses) |>
+  gt(groupname_col = "pool") |>
+  gt_sdv_logos(team_id, league = "easl", id_system = "team_id", height = 28) |>
+  cols_label(team_id = "", team = "Team", wins = "W", losses = "L", point_difference = "Point difference") |>
+  fmt_number(point_difference, decimals = 0, force_sign = TRUE) |>
+  tab_header(title = "East Asia Super League, 2026-27", subtitle = "Group stage so far") |>
+  tab_source_note("Data: easl.basketball via hoopR | Table: sdvplotR") |>
+  gt_theme_sdv()
+```
+
+| East Asia Super League, 2026-27 |  |  |  |  |
+|----|----|----|----|----|
+| Group stage so far |  |  |  |  |
+|  | Team | W | L | Point difference |
+| Group A |  |  |  |  |
+| ![Goyang Sono Skygunners](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/25/257d2b56614eec54522f533f9c000a0d8e96d8cca025515bf68f7a56431440e3.png) | Goyang Sono Skygunners | 4 | 0 | +21 |
+| ![Alvark Tokyo](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2c/2c3fcf3fd7b8361bba92c2a3b9fb731cdbbbbf9b5fd95a61e6e0f7e52cb56f62.png) | Alvark Tokyo | 2 | 2 | +39 |
+| ![TSG Ghosthawks](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a1/a1dea24bc0e8e55a6caf2e61e5eb499145b999fcd4278be26c43d0bb2d2a268f.png) | TSG Ghosthawks | 1 | 2 | −9 |
+| ![South Gobi Broncos](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9d/9d4b95c78b236fff28a1fb8f2265316fc73fcbfb2ca77d092d5d296161b7b71d.png) | South Gobi Broncos | 0 | 3 | −51 |
+| Group B |  |  |  |  |
+| ![Busan KCC Egis](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/a6/a6f2b883d677b5c78f85e94d58290f3072ff17100954d453f7f06b5799490a25.png) | Busan KCC Egis | 3 | 0 | +37 |
+| ![Nagasaki Velca](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/72/72088346a0fe2dda414fd12559fda7a5c347c9530611b175dcf9e780a250ca38.png) | Nagasaki Velca | 3 | 1 | +16 |
+| ![Taipei Fubon Braves](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/45/4581ae3cfec329fe6cc509e7203ad710031d9b9d675afe5358951fee7c1d2bd9.png) | Taipei Fubon Braves | 2 | 3 | +24 |
+| ![Macau Hou Chon](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/b6/b6b93a7015c69c59f6667ff5ac2752f469524ff2cf8e2109c0450b50d377cbaf.png) | Macau Hou Chon | 0 | 4 | −77 |
+| Group C |  |  |  |  |
+| ![Ryukyu Golden Kings](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/22/22c1b13047dec983d34e772d2afa411eb592706d1a39f5be158c9a1ae50b6bca.png) | Ryukyu Golden Kings | 3 | 1 | +20 |
+| ![Hong Kong Eastern](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/86/86ed3bf31241dde22c92d9ff8a61b81a0bee638c9b7f8c02b20e7e54fc854bb9.png) | Hong Kong Eastern | 2 | 2 | +2 |
+| ![Abra Weavers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/f0/f0f4cc033ada810b77d703da6a196685c1e38e5f67621da02198de00cf4f762a.png) | Abra Weavers | 1 | 1 | −8 |
+| ![Taoyuan Pauian Pilots](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ce/cef2c1e6c56b021e1dfa0cf237b677bb0afd14a520effb883b2782ce5252422e.png) | Taoyuan Pauian Pilots | 0 | 2 | −14 |
+| Data: easl.basketball via hoopR \| Table: sdvplotR |  |  |  |  |
+
+## 8. Logos without a data feed
+
+Four more leagues have readers in hoopR whose services answer only from
+some places: Spain’s FEB, Slovenia’s KZS and Germany’s women’s DBBL
+refused the machine these snapshots were taken on, and the CBA had no
+standings to read. The index and the logos don’t depend on them:
+
+``` r
+
+wall_leagues <- c(
+  cba = "CBA (China)", dbbl = "DBBL (Germany, women)", feb = "FEB (Spain)", kzs = "KZS (Slovenia)"
+)
+wall <- lapply(names(wall_leagues), \(key) {
+  teams <- arrange(sdv_teams(key), name)
+  tibble(
+    league = key, label = sprintf("%s\n%d teams", wall_leagues[[key]], nrow(teams)),
+    team_id = teams$team_id[round(seq(1, nrow(teams), length.out = 8))]
+  ) |>
+    mutate(x = row_number())
+}) |>
+  bind_rows()
+
+ggplot(wall, aes(x, label)) +
+  lapply(names(wall_leagues), \(key) {
+    geom_sdv_logos(aes(team = team_id), data = filter(wall, league == key), league = key, id_system = "team_id", width = 0.075)
+  }) +
+  scale_x_continuous(expand = expansion(add = 0.6)) +
+  scale_y_discrete(limits = rev(unique(wall$label))) +
+  labs(title = "Eight teams each from four more leagues", x = NULL, y = NULL, caption = "Viz: sdvplotR") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank(), axis.text.x = element_blank(), plot.title = element_text(face = "bold"))
+```
+
+![Four rows of eight team logos each, for China's CBA, Germany's women's
+DBBL, Spain's FEB and Slovenia's
+KZS.](intl-basketball-viz_files/figure-html/logo-wall-1.png)
+
+## 9. Recipe: is a good start real?
 
 **The brief:** it’s January, and your EuroLeague club is halfway through
 its season near the top of the table. But you keep winning by three and
@@ -362,16 +598,101 @@ on the last three, it missed by 2.16 games in 19 on average, and the
 record by 2.26. Neither knows about injuries, transfers or who is left
 to play.
 
+## 10. Recipe: which league is the most balanced?
+
+**The brief:** a streaming service wants the league where any night can
+go either way. The tables above look flat in some leagues and steep in
+others, but a league that plays 24 games looks steeper than one that
+plays 54 even if its teams are equally good. How do you compare them?
+
+**The data:** the final 2025-26 regular-season records of the 17 leagues
+above that have finished one, the EASL left out.
+
+**The test:** if every game were a coin flip, a team’s winning
+percentage over *G* games would still spread by luck, with a standard
+deviation of 0.5 / √*G*. Take that luck out of the spread you see, and
+what is left is how far apart the teams really are:
+
+``` r
+
+balance <- bind_rows(
+  transmute(top_five, league, team_id = team, wins, losses),
+  transmute(more, league, team_id, wins, losses)
+) |>
+  mutate(games = wins + losses, pct = wins / games) |>
+  summarise(
+    teams = n(), games = mean(games),
+    seen = sqrt(mean((pct - 0.5)^2)),
+    luck = 0.5 / sqrt(games),
+    leader = team_id[which.max(pct)],
+    .by = league
+  ) |>
+  mutate(real = sqrt(pmax(seen^2 - luck^2, 0)), label = c(league_names, more_names)[league]) |>
+  arrange(real)
+
+# how sure is each estimate? play each league again 2,000 times with teams that far apart
+set.seed(2026)
+again <- function(teams, games, real) {
+  replicate(2000, {
+    strength <- pmin(pmax(rnorm(teams, 0.5, real), 0), 1)
+    pct <- rbinom(teams, round(games), strength) / round(games)
+    sqrt(max(mean((pct - 0.5)^2) - 0.25 / games, 0)) # the estimate above
+  })
+}
+balance <- balance |>
+  rowwise() |>
+  mutate(low = quantile(again(teams, games, real), 0.1), high = quantile(again(teams, games, real), 0.9)) |>
+  ungroup()
+```
+
+``` r
+
+ggplot(balance, aes(real, reorder(label, -real))) +
+  geom_segment(aes(x = low, xend = high, yend = label), colour = "#c9d6ea", linewidth = 4) +
+  lapply(balance$league, \(key) {
+    geom_sdv_logos(aes(team = leader), data = filter(balance, league == key), league = key, id_system = "team_id", width = 0.045)
+  }) +
+  scale_x_continuous(labels = scales::label_number(scale = 100), expand = expansion(mult = c(0, 0.08))) +
+  labs(
+    title = "How far apart are the teams, once luck is out?",
+    subtitle = "Spread of winning percentage, 2025-26. Logo: the estimate, drawn as the league's best team. Bar: 80% range.",
+    x = "Standard deviation of true winning percentage (points)",
+    y = NULL,
+    caption = "Data: league data services via hoopR and wehoop | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold"), plot.title.position = "plot"
+  )
+```
+
+![Chart of 17 leagues sorted by how far apart their teams really are, in
+points of winning percentage. The logo of each league's best team marks
+the estimate and a pale bar its 80% range. The EuroLeague is lowest and
+the Danish Basketligaen
+highest.](intl-basketball-viz_files/figure-html/balance-chart-1.png)
+
+**The answer:** the EuroLeague. A typical team there sits about 10
+points of winning percentage from .500, against 24 in the VTB United
+League and 27 in Denmark. Luck matters most in the short seasons: a
+24-game CEBL table spreads by 10 points even if every team is equal, so
+its steep-looking table says little.
+
+**Before you rely on it:** the bars are wide. The EuroLeague’s runs from
+6 to 12 and overlaps most of the others, so the order in the middle of
+the chart is loose. The gap to the VTB and Denmark is safe. This is one
+season, and it ignores who played whom: the B.League’s two conferences
+and the ABA League’s two groups play mostly among themselves. The P.
+League+ has only four teams.
+
 ## More leagues
 
-hoopR has standings, schedules and statistics readers for the other
-international leagues in the index too: FEB, KZS, LKL, LBA, VTB, EASL,
-IBBA and DataCore’s NBL. Most join the same way, through the reader’s
-team id. Two need a note: DataCore’s NBL (`nbl_rosetta_*()`) is the
-index’s `"nbl_au"` (league `"nbl"` is ESPN’s NBL, with ESPN ids), and
-IBBA joins on `team_uid`, not `team_id`. The Basketball Bundesliga’s
-(`"bbl"`) archived logos are a placeholder shield for some teams, so it
-is left out of this article.
+FIBA’s national teams (`"fiba"`) and Lithuania’s LKL (`"lkl"`) have
+readers in hoopR too. For any league, [Leagues and
+Identifiers](https://sdvplotR.sportsdataverse.org/articles/leagues-and-identifiers.md)
+says which id joins: IBBA’s is `team_uid`, not `team_id`, Serie A’s is
+`club_id` from `lba_teams()`, and the BNXT’s is `uu_team_id`.
 
 ## Related articles
 
