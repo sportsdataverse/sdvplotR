@@ -241,7 +241,11 @@ list them. The headshot helpers take them by ESPN athlete id: see
 football, rugby and college volleyball charts are in
 [Lacrosse, Footy, Rugby and Volleyball](new-team-sports-viz.html).
 [Formula 1](formula-1-viz.html), the [CFL](cfl-viz.html) and
-[Junior Hockey](junior-hockey-viz.html) have articles of their own.
+[Junior Hockey](junior-hockey-viz.html) have articles of their own. The PWHL, the
+AHL, the ECHL, the SPHL and college hockey share
+[one](minor-hockey-viz.html), the UFL, the XFL, the USFL, the AAF, the G League, the
+minor leagues, college baseball and softball [another](spring-minor-leagues-viz.html),
+and `"cricket"`, `"fiba"` and `"iihf"` [a third](cricket-national-teams-viz.html).
 
 ## **Our Authors**
 

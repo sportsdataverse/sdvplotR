@@ -358,6 +358,9 @@ articles:
       - formula-1-viz
       - cfl-viz
       - junior-hockey-viz
+      - minor-hockey-viz
+      - spring-minor-leagues-viz
+      - cricket-national-teams-viz
   - title: "Cookbooks"
     desc: >
       Task-oriented, cross-league recipes: logos and headshots in ggplot2,
@@ -617,6 +620,12 @@ navbar:
         href: articles/cfl-viz.html
       - text: "Junior Hockey"
         href: articles/junior-hockey-viz.html
+      - text: "Women's, Minor-League and College Hockey"
+        href: articles/minor-hockey-viz.html
+      - text: "Spring Football, the Minors and College Diamonds"
+        href: articles/spring-minor-leagues-viz.html
+      - text: "Cricket and National Teams"
+        href: articles/cricket-national-teams-viz.html
       - text: --------------------------------
       - text: "Cookbooks"
       - text: "Logos in ggplot2"

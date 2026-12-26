@@ -1,0 +1,371 @@
+---
+title: "Women's, Minor-League and College Hockey"
+description: "The PWHL, the AHL and college hockey with sdvplotR team logos and colors, logos for the ECHL, the SPHL and the PHF, and how much of an AHL season carries over to the next."
+author: "Saiem Gilani <br><a href='https://x.com/saiemgilani' target='blank'><img src='https://img.shields.io/twitter/follow/saiemgilani?color=blue&amp;label=%40saiemgilani&amp;logo=x&amp;style=for-the-badge' alt='@saiemgilani'/></a> <a href='https://github.com/saiemgilani' target='blank'><img src='https://img.shields.io/github/followers/saiemgilani?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@saiemgilani'/></a>"
+opengraph:
+  image:
+    src: "https://sdvplotR.sportsdataverse.org/articles/minor-hockey-viz_files/figure-html/ahl-goals-1.png"
+  twitter:
+    site: "@SportsDataverse"
+    card: summary_large_image
+    creator: "@saiemgilani"
+output: html_document
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  fig.width = 8,
+  fig.height = 5.5,
+  dpi = 96
+)
+# the team ids below are checked against the team-index snapshot bundled with
+# the package, so every build reads the same index
+options(sdvplotR.offline = TRUE)
+```
+
+Hockey in North America beyond the NHL and the junior leagues:
+
+- a wall of logos from eight leagues;
+- the PWHL's 2025-26 table in team colors;
+- goals for and against in the AHL;
+- men's and women's college hockey so far in 2026-27;
+- a recipe: how much of an AHL season carries over to the next.
+
+The PWHL and AHL data come from [fastRhockey](https://fastRhockey.sportsdataverse.org),
+the college records from ESPN's public JSON. For the junior leagues see [Junior Hockey
+Visualizations](junior-hockey-viz.html).
+
+```{r setup}
+library(sdvplotR)
+library(ggplot2)
+library(dplyr)
+library(gt)
+```
+
+## 1. Eight leagues at a glance
+
+`id_system = "team_id"` reads each league's own ids. `"chl"` holds the Canadian Hockey
+League's clubs as its umbrella site numbers them, for the Memorial Cup. The PHF closed in
+2023, and its logos stay in the index.
+
+```{r logo-wall, fig.width = 9, fig.height = 6.5, fig.alt = "A grid of hockey team logos, one row for each of eight leagues: the PWHL, the PHF, the AHL, the ECHL, the SPHL, the Canadian Hockey League, and men's and women's college hockey, eight teams in each."}
+wall_leagues <- c(
+  pwhl = "PWHL", phf = "PHF (to 2023)", ahl = "AHL", echl = "ECHL", sphl = "SPHL",
+  chl = "Canadian Hockey League", ncaa_mhockey = "Men's college hockey",
+  ncaa_whockey = "Women's college hockey"
+)
+wall <- lapply(names(wall_leagues), \(key) {
+  teams <- arrange(sdv_teams(key), name)
+  tibble(
+    league = key, label = sprintf("%s\n%d teams", wall_leagues[[key]], nrow(teams)),
+    # eight teams spread over the alphabet
+    team_id = teams$team_id[unique(round(seq(1, nrow(teams), length.out = 8)))]
+  ) |>
+    mutate(x = row_number())
+}) |>
+  bind_rows()
+
+ggplot(wall, aes(x, label)) +
+  # one layer per league: a geom takes one `league`
+  lapply(names(wall_leagues), \(key) {
+    geom_sdv_logos(
+      aes(team = team_id),
+      data = filter(wall, league == key), league = key, id_system = "team_id", height = 0.085
+    )
+  }) +
+  scale_x_continuous(expand = expansion(add = 0.6)) +
+  scale_y_discrete(limits = rev(unique(wall$label))) +
+  labs(title = "Eight leagues, eight teams each", x = NULL, y = NULL, caption = "Viz: sdvplotR") +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank(), axis.text.x = element_blank(), plot.title = element_text(face = "bold"))
+```
+
+## Load the seasons
+
+```{r load-hockeytech, eval = FALSE}
+clean <- \(team) sub("^[a-z]+ - ", "", team) # "x - " marks a clinched place
+
+pwhl <- fastRhockey::pwhl_standings(season = 2026) |>
+  transmute(team = clean(team), across(c(games = games_played, points, goals_for, goals_against), as.integer))
+
+# 2020 stopped in March and 2021 was short, so both are left out
+ahl <- bind_rows(lapply(c(2010:2019, 2022:2026), \(season) {
+  fastRhockey::ahl_standings(season = season) |>
+    transmute(
+      season = season, team = clean(team), games = as.integer(games_played), points = as.integer(points),
+      goals_for = as.integer(goals_for), goals_against = as.integer(goals_against)
+    )
+}))
+```
+
+```{r load-hockeytech-fixture, include = FALSE}
+fx <- readRDS("fixtures/minor-hockey-viz/hockeytech.rds")
+pwhl <- fx$pwhl
+ahl <- fx$ahl
+fx_college <- readRDS("fixtures/minor-hockey-viz/college.rds")
+college <- fx_college$college
+```
+
+These calls are read from a snapshot taken on `r format(fx$taken, "%B %d, %Y")`
+(`r fx$package`), because the leagues' data service is not called when this site is
+built. `data-raw/article_fixtures.R` takes it with the same code.
+
+The tables name the teams, and the default `id_system = "auto"` reads names:
+
+```{r names}
+ahl_now <- filter(ahl, season == 2026)
+c(
+  pwhl = !anyNA(sdv_resolve(pwhl$team, "pwhl")),
+  ahl = !anyNA(sdv_resolve(ahl_now$team, "ahl"))
+)
+```
+
+## 2. The PWHL's table
+
+A win in regulation is worth three points, a win in overtime or a shootout two, and a loss
+there one. Bars in each team's color, with its logo at the end:
+
+```{r pwhl-points, fig.width = 8, fig.height = 4.5, fig.alt = "Horizontal bars of the eight PWHL teams' 2025-26 points, most at the top, each in its team's color with the team logo at the end."}
+pwhl |>
+  mutate(team = reorder(team, points + (goals_for - goals_against) / 1000)) |>
+  ggplot(aes(points, team)) +
+  geom_col(aes(fill = team), width = 0.72) +
+  geom_sdv_logos(aes(x = points + 2.6, team = team), league = "pwhl", height = 0.1) +
+  geom_text(aes(x = 1, label = points), colour = "white", hjust = 0, fontface = "bold") +
+  scale_fill_sdv(league = "pwhl") +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.06))) +
+  labs(
+    title = "PWHL points, 2025-26", subtitle = "Regular season, 30 games", x = "Points", y = NULL,
+    caption = "Data: HockeyTech via fastRhockey | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## 3. The AHL: goals for and against
+
+All 32 teams, with the league averages from `geom_mean_lines()`. The y axis is reversed, so
+the best teams sit top right.
+
+```{r ahl-goals, fig.width = 9, fig.height = 7, fig.alt = "Scatter plot of the 32 AHL teams' 2025-26 goals scored per game against goals allowed per game, each team drawn as its logo, with dashed lines at the league averages and the goals-allowed axis reversed."}
+ahl_now |>
+  mutate(gf = goals_for / games, ga = goals_against / games) |>
+  ggplot(aes(gf, ga)) +
+  geom_mean_lines(aes(x0 = gf, y0 = ga), colour = "grey50", linetype = "dashed") +
+  geom_sdv_logos(aes(team = team), league = "ahl", width = 0.055) +
+  scale_y_reverse() +
+  labs(
+    title = "AHL goals for and against, 2025-26",
+    subtitle = "Goals per game, 72-game regular season; better defense is higher",
+    x = "Goals scored per game", y = "Goals allowed per game",
+    caption = "Data: HockeyTech via fastRhockey | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+```
+
+## 4. College hockey so far
+
+ESPN's team ids are the index's for college hockey. Its standings always hold the season
+being played, so this is 2026-27 through `r format(fx_college$taken, "%B %d, %Y")`:
+
+```{r load-college, eval = FALSE}
+standings <- function(path) {
+  page <- jsonlite::fromJSON(
+    paste0("https://site.api.espn.com/apis/v2/sports/hockey/", path, "/standings"),
+    simplifyVector = FALSE
+  )
+  groups <- if (length(page$children)) page$children else list(page)
+  entries <- do.call(c, lapply(groups, \(group) group$standings$entries))
+  bind_rows(lapply(entries, \(entry) {
+    # "wins-losses-ties": the men's `ties` column is empty
+    overall <- Find(\(s) identical(s$name, "overall"), entry$stats)$displayValue
+    record <- as.integer(strsplit(overall, "-")[[1]])
+    tibble(
+      team_id = entry$team$id, team = entry$team$displayName,
+      wins = record[1], losses = record[2], ties = coalesce(record[3], 0L)
+    )
+  }))
+}
+college <- bind_rows(
+  ncaa_mhockey = standings("mens-college-hockey"),
+  ncaa_whockey = standings("womens-college-hockey"),
+  .id = "league"
+)
+```
+
+```{r college-top, fig.width = 9, fig.height = 6, fig.alt = "Two panels of horizontal bars, the twelve best winning percentages so far in men's and in women's college hockey in 2026-27, each bar with its team's logo at the end."}
+college_names <- c(ncaa_mhockey = "Men", ncaa_whockey = "Women")
+top <- college |>
+  mutate(games = wins + losses + ties, pct = (wins + ties / 2) / games) |>
+  filter(games >= 10) |>
+  arrange(desc(pct), desc(wins)) |>
+  slice_head(n = 12, by = league) |>
+  mutate(place = row_number(), .by = league) |>
+  mutate(
+    label = college_names[league],
+    name = sprintf("%s (%d-%d-%d)", team, wins, losses, ties)
+  )
+
+ggplot(top, aes(pct, -place)) +
+  geom_col(orientation = "y", fill = "#dbe4f0", width = 0.78) +
+  geom_text(aes(x = 0.015, label = name), hjust = 0, size = 3.3) +
+  lapply(names(college_names), \(key) {
+    geom_sdv_logos(aes(x = pct + 0.055, team = team_id), data = filter(top, league == key), league = key, id_system = "team_id", height = 0.06)
+  }) +
+  facet_wrap(~label) +
+  scale_x_continuous(labels = scales::label_percent(), limits = c(0, 1.12), breaks = seq(0, 1, 0.25)) +
+  scale_y_continuous(breaks = NULL) +
+  labs(
+    title = "The best records in college hockey so far, 2026-27",
+    subtitle = "Winning percentage, a tie counted as half a win, teams with ten games or more",
+    x = NULL, y = NULL, caption = "Data: ESPN | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"), plot.title = element_text(face = "bold")
+  )
+```
+
+## 5. Recipe: how much of an AHL season carries over?
+
+**The brief:** your AHL team just finished near the top. The ticket office wants to price
+next season's packages as if it will do it again. An AHL roster turns over every summer, as
+the NHL club above it calls players up and trades others. How much of a good season is
+still there a year later?
+
+**The data:** `r nrow(ahl)` team-seasons from 2009-10 to 2025-26, without 2019-20 and
+2020-21. Each team's share of the points it could have won, next to the same team's share
+the season after. A team that moved or changed its name drops out for that pair.
+
+**The test:** sort the pairs into quarters by the first season and look at the second. Then
+ask whether a straight line from last season forecasts better than calling every team
+average, on seasons the line hasn't seen.
+
+```{r carry-over}
+shares <- transmute(ahl, season, team, share = points / (2 * games))
+pairs <- inner_join(
+  shares, transmute(shares, season = season - 1, team, later = share),
+  by = c("season", "team")
+)
+quarters <- pairs |>
+  mutate(quarter = ntile(share, 4)) |>
+  summarise(teams = n(), first = mean(share), second = mean(later), .by = quarter) |>
+  arrange(desc(quarter))
+
+line <- lm(later ~ share, pairs)
+# leave one season out at a time
+miss <- function(formula) {
+  sqrt(mean(unlist(lapply(unique(pairs$season), \(held_out) {
+    fit <- lm(formula, filter(pairs, season != held_out))
+    test <- filter(pairs, season == held_out)
+    (predict(fit, test) - test$later)^2
+  }))))
+}
+errors <- c(everyone_average = miss(later ~ 1), last_season = miss(later ~ share))
+```
+
+```{r carry-over-chart, fig.width = 8.5, fig.height = 5.5, fig.alt = "Scatter plot of AHL teams' share of points in one season against the next, with a dashed line where nothing changes and a much flatter fitted line. The 2024-25 to 2025-26 pairs are drawn as team logos over grey dots for the earlier seasons."}
+latest <- filter(pairs, season == 2025)
+ggplot(pairs, aes(share, later)) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey60", linetype = "dashed") +
+  geom_point(data = filter(pairs, season != 2025), colour = "grey78", size = 1.6) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "#d1495b", linewidth = 1.1) +
+  geom_sdv_logos(aes(team = team), data = latest, league = "ahl", width = 0.045) +
+  scale_x_continuous(labels = scales::label_percent()) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "A good AHL season mostly fades",
+    subtitle = "Share of possible points. Logos: 2024-25 to 2025-26; dots: earlier pairs. Dashed: no change. Red: the fit.",
+    x = "This season", y = "The season after",
+    caption = "Data: HockeyTech via fastRhockey | Viz: sdvplotR"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+```
+
+```{r carry-over-table}
+quarters |>
+  mutate(quarter = c("Best quarter", "Second", "Third", "Worst quarter")) |>
+  gt() |>
+  cols_label(quarter = "", teams = "Pairs", first = "This season", second = "The season after") |>
+  fmt_percent(c(first, second), decimals = 1) |>
+  tab_header(
+    title = "Share of possible points, one season to the next",
+    subtitle = "AHL teams, sorted by the first season"
+  ) |>
+  tab_source_note("Data: HockeyTech via fastRhockey | Table: sdvplotR") |>
+  gt_theme_sdv()
+```
+
+**The answer:** price in about a third of it. A point of difference this season is worth
+`r sprintf("%.2f", coef(line)[["share"]])` next season. The best quarter of teams won
+`r round(100 * quarters$first[1])`% of their points and then `r round(100 * quarters$second[1])`%;
+the worst quarter went from `r round(100 * quarters$first[4])`% to
+`r round(100 * quarters$second[4])`%.
+
+**Before you rely on it:** as a forecast it's weak. Knowing last season cuts the typical miss
+only from `r sprintf("%.1f", 100 * errors[["everyone_average"]])` to
+`r sprintf("%.1f", 100 * errors[["last_season"]])` points of share. The average team wins
+more than half of its possible points, because a game that goes past regulation hands out
+three points instead of two. And the pairs treat a team as the same one even when its NHL
+partner changed.
+
+## Related articles
+
+- [NHL Visualizations](nhl-viz.html)
+- [Junior Hockey Visualizations](junior-hockey-viz.html)
+- [European Hockey Visualizations](euro-hockey-viz.html)
+- [Leagues and Identifiers](leagues-and-identifiers.html)
+
+## **Our Authors**
+
+-   [Saiem Gilani](https://x.com/saiemgilani)<br>
+<a href='https://x.com/saiemgilani' target='blank'><img src='https://img.shields.io/twitter/follow/saiemgilani?color=blue&amp;label=%40saiemgilani&amp;logo=x&amp;style=for-the-badge' alt='@saiemgilani'/></a>
+<a href='https://github.com/saiemgilani' target='blank'><img src='https://img.shields.io/github/followers/saiemgilani?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@saiemgilani'/></a>
+-   [Sebastian Carl](https://x.com/mrcaseb)<br>
+<a href='https://x.com/mrcaseb' target='blank'><img src='https://img.shields.io/twitter/follow/mrcaseb?color=blue&amp;label=%40mrcaseb&amp;logo=x&amp;style=for-the-badge' alt='@mrcaseb'/></a>
+<a href='https://github.com/mrcaseb' target='blank'><img src='https://img.shields.io/github/followers/mrcaseb?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@mrcaseb'/></a>
+-   [Jared Lee](https://github.com/Kazink36)<br>
+<a href='https://github.com/Kazink36' target='blank'><img src='https://img.shields.io/github/followers/Kazink36?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@Kazink36'/></a>
+-   [Camden Kay](https://x.com/camdenkay)<br>
+<a href='https://x.com/camdenkay' target='blank'><img src='https://img.shields.io/twitter/follow/camdenkay?color=blue&amp;label=%40camdenkay&amp;logo=x&amp;style=for-the-badge' alt='@camdenkay'/></a>
+<a href='https://github.com/camdenk' target='blank'><img src='https://img.shields.io/github/followers/camdenk?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@camdenk'/></a>
+-   [Andrew Weatherman](https://github.com/andreweatherman) (gtUtils)<br>
+<a href='https://github.com/andreweatherman' target='blank'><img src='https://img.shields.io/github/followers/andreweatherman?color=eee&amp;logo=Github&amp;style=for-the-badge' alt='@andreweatherman'/></a>
+
+## **Citation**
+
+To cite the [**`sdvplotR`**](https://sdvplotR.sportsdataverse.org/) R package in publications, use:
+
+BibTeX Citation
+
+```bibtex
+@misc{gilani_carl_lee_kay_weatherman_sdvplotR,
+  author = {Gilani, Saiem and Carl, Sebastian and Lee, Jared and Kay, Camden and Weatherman, Andrew},
+  title = {sdvplotR: The SportsDataverse's R Package for Multi-League Sports Plotting.},
+  url = {https://sdvplotR.sportsdataverse.org},
+  year = {2026}
+}
+```
+
+## **Related SportsDataverse packages**
+
+-   [**sdvplot**](https://sdvplot.sportsdataverse.org/) - the Python plotting package
+-   [**sdvplot-js**](https://plot.sportsdataverse.org/) - the JavaScript / TypeScript plotting packages
+-   [**cfbfastR**](https://cfbfastR.sportsdataverse.org/) - college football
+-   [**hoopR**](https://hoopR.sportsdataverse.org/) - men's basketball
+-   [**wehoop**](https://wehoop.sportsdataverse.org/) - women's basketball
+-   [**baseballr**](https://baseballr.sportsdataverse.org/) - baseball
+-   [**fastRhockey**](https://fastRhockey.sportsdataverse.org/) - hockey
+-   [**oddsapiR**](https://oddsapiR.sportsdataverse.org/) - betting odds
+-   [**sportyR**](https://sportyR.sportsdataverse.org/) - playing surfaces
+-   [**sportsdataverse-py**](https://py.sportsdataverse.org/) - the Python package
+-   [**sportsdataverse-R**](https://r.sportsdataverse.org/) - the R meta-package
