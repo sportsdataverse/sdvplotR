@@ -572,11 +572,11 @@ other nine.</p>
 <span><span class="op">}</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fits</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>sport <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"College baseball"</span>, <span class="st">"College softball"</span><span class="op">)</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.2f to %.2f"</span>, <span class="va">low</span>, <span class="va">high</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">sport</span>, <span class="va">teams</span>, <span class="va">k</span>, <span class="va">range</span>, <span class="va">fitted_miss</span>, <span class="va">baseball_miss</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>game <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"College baseball"</span>, <span class="st">"College softball"</span><span class="op">)</span>, range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.2f to %.2f"</span>, <span class="va">low</span>, <span class="va">high</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">game</span>, <span class="va">teams</span>, <span class="va">k</span>, <span class="va">range</span>, <span class="va">fitted_miss</span>, <span class="va">baseball_miss</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/gt.html" class="external-link">gt</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/cols_label.html" class="external-link">cols_label</a></span><span class="op">(</span></span>
-<span>    sport <span class="op">=</span> <span class="st">""</span>, teams <span class="op">=</span> <span class="st">"Teams"</span>, k <span class="op">=</span> <span class="st">"Best k"</span>, range <span class="op">=</span> <span class="st">"80% range"</span>,</span>
+<span>    game <span class="op">=</span> <span class="st">""</span>, teams <span class="op">=</span> <span class="st">"Teams"</span>, k <span class="op">=</span> <span class="st">"Best k"</span>, range <span class="op">=</span> <span class="st">"80% range"</span>,</span>
 <span>    fitted_miss <span class="op">=</span> <span class="st">"Miss, best k"</span>, baseball_miss <span class="op">=</span> <span class="st">"Miss, 1.83"</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://gt.rstudio.com/reference/fmt_number.html" class="external-link">fmt_number</a></span><span class="op">(</span><span class="va">k</span>, decimals <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -1097,7 +1097,7 @@ other nine.</p>
 <td colspan="6" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" style="color: #4A5A75; font-family: Lato; font-size: 14px;">Miss: typical error in winning percentage, on teams the fit hasn't seen</td>
     </tr>
 <tr class="gt_col_headings">
-<th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="sport"></th>
+<th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="game"></th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="teams">Teams</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="k">Best k</th>
       <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #16305C; font-family: Chivo; font-size: 13px; font-weight: 500;" scope="col" id="range">80% range</th>
@@ -1107,7 +1107,7 @@ other nine.</p>
 </thead>
 <tbody class="gt_table_body">
 <tr>
-<td headers="sport" class="gt_row gt_left">College baseball</td>
+<td headers="game" class="gt_row gt_left">College baseball</td>
 <td headers="teams" class="gt_row gt_right">142</td>
 <td headers="k" class="gt_row gt_right">1.75</td>
 <td headers="range" class="gt_row gt_left">1.67 to 1.82</td>
@@ -1115,7 +1115,7 @@ other nine.</p>
 <td headers="baseball_miss" class="gt_row gt_right">4.7%</td>
 </tr>
 <tr>
-<td headers="sport" class="gt_row gt_left">College softball</td>
+<td headers="game" class="gt_row gt_left">College softball</td>
 <td headers="teams" class="gt_row gt_right">100</td>
 <td headers="k" class="gt_row gt_right">1.45</td>
 <td headers="range" class="gt_row gt_left">1.38 to 1.52</td>

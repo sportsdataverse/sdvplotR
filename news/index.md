@@ -2,7 +2,7 @@
 
 ## sdvplotR (development version)
 
-- The bundled team index (`39584485cb03`, team data as of 2026-12-23)
+- The bundled team index (`0d431e68f6f8`, team data as of 2026-12-23)
   covers 94 leagues. Fourteen are new from ESPN, with 932 teams, their
   logos and colors: `"pll"` and `"nll"` (lacrosse), `"afl"` (Australian
   football), `"nrl"` (rugby league), `"rugby"` (rugby union, clubs and
@@ -16,6 +16,12 @@
   resolve. Ten college names that ESPN misspells are corrected
   (“Massachusetts Minutewomen”, “Xavier Musketeers”, “Franklin Pierce”);
   the old spellings still resolve.
+- Teams resolve by the names people and older data use. “Los Angeles
+  Clippers”, “LA Lakers” and “NY Giants” draw the team’s logo, and so do
+  more than 70 former names of today’s NFL, NBA, WNBA, MLB and NHL
+  franchises: “Seattle SuperSonics”, “Oakland Athletics” and “Arizona
+  Coyotes” go to the team their old codes already went to. “Washington
+  Senators”, once the Twins and later the Rangers, resolves to neither.
 - [`sdv_surface()`](https://sdvplotR.sportsdataverse.org/reference/sdv_surface.md)
   takes a team for `"pll"`, `"nll"`, `"ncaa_mlacrosse"` and
   `"ncaa_wlacrosse"`, and `center_logo = TRUE` draws its logo at

@@ -300,11 +300,11 @@ fits <- bind_rows(lapply(c("ncaa_baseball", "ncaa_softball"), \(key) {
 ``` r
 
 fits |>
-  mutate(sport = c("College baseball", "College softball"), range = sprintf("%.2f to %.2f", low, high)) |>
-  select(sport, teams, k, range, fitted_miss, baseball_miss) |>
+  mutate(game = c("College baseball", "College softball"), range = sprintf("%.2f to %.2f", low, high)) |>
+  select(game, teams, k, range, fitted_miss, baseball_miss) |>
   gt() |>
   cols_label(
-    sport = "", teams = "Teams", k = "Best k", range = "80% range",
+    game = "", teams = "Teams", k = "Best k", range = "80% range",
     fitted_miss = "Miss, best k", baseball_miss = "Miss, 1.83"
   ) |>
   fmt_number(k, decimals = 2) |>

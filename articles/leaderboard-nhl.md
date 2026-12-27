@@ -140,8 +140,8 @@ standings |>
 |  | Team | GP | W | L | OTL | PTS | PTS% | GF | GA | DIFF | Last 10 | Streak |
 | Atlantic |  |  |  |  |  |  |  |  |  |  |  |  |
 | ![Ottawa Senators](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05bddfd77b0f30e13cd4a81708e41cc72cfad5b9d136a11f35eb01016b27c849.png) | Senators | 38 | 23 | 10 | 5 | 51 | 0.671 | 122 | 104 | +18 | 6-2-2 | W1 |
-| ![Florida Panthers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/68/68f45d7aa38031ec83bd985058f943d54274ad890ebf112f4971388ad87d1d4f.png) | Panthers | 37 | 21 | 11 | 5 | 47 | 0.635 | 124 | 109 | +15 | 6-2-2 | L1 |
-| ![Tampa Bay Lightning](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3f/3f46ba7991bb86ecd35112b65136b507325d023fc43d42e3d8015354363a62b3.png) | Lightning | 37 | 20 | 12 | 5 | 45 | 0.608 | 115 | 111 | +4 | 3-4-3 | OT1 |
+| ![Florida Panthers](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/68/68f45d7aa38031ec83bd985058f943d54274ad890ebf112f4971388ad87d1d4f.png) | Panthers | 38 | 22 | 11 | 5 | 49 | 0.645 | 128 | 110 | +18 | 6-2-2 | W1 |
+| ![Tampa Bay Lightning](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3f/3f46ba7991bb86ecd35112b65136b507325d023fc43d42e3d8015354363a62b3.png) | Lightning | 38 | 20 | 13 | 5 | 45 | 0.592 | 116 | 115 | +1 | 3-4-3 | L1 |
 | ![Montreal Canadiens](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/2a/2ab02cb9e6c668e8b981f2b23174be1eb94554b8c3a86dfc5df4f6fb377a8560.png) | Canadiens | 38 | 18 | 12 | 8 | 44 | 0.579 | 111 | 115 | −4 | 4-3-3 | OT1 |
 | ![Buffalo Sabres](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/c5/c5ff4ae23f112f73eca9569801e9f5b82366fafaa9f1f3dae535f9cafd673148.png) | Sabres | 37 | 19 | 13 | 5 | 43 | 0.581 | 121 | 121 | 0 | 8-2-0 | W6 |
 | ![Boston Bruins](https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/70/70f79a2352abcf9ea24bcab9e4863ddfcf1a4d329c9edecb3b64bfbda24409ed.png) | Bruins | 37 | 19 | 17 | 1 | 39 | 0.527 | 123 | 119 | +4 | 3-7-0 | L4 |
