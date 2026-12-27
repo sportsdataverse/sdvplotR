@@ -1,3 +1,5 @@
+skip_on_cran()
+
 # A stand-in for a headshot (offline): 120 x 87, ESPN's 600 x 436 shape, opaque red with a clear band on the left.
 fake_photo <- function(env = parent.frame()) {
   path <- withr::local_tempfile(fileext = ".png", .local_envir = env)

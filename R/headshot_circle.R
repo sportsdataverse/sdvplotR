@@ -100,7 +100,7 @@ circle_images <- function(paths, fill, ring_width, px) {
   paths
 }
 
-# The same crop for an HTML <img>: a square box with round corners, the photo covering it from the top
+# A close match for an HTML <img>, in CSS alone: a round box the photo covers from the top (not scaled to 1.15 circles)
 circle_css <- function(height) {
   sprintf("width:%s;border-radius:50%%;object-fit:cover;object-position:top;", height)
 }
