@@ -60,7 +60,8 @@ or hexagons (\code{shape = "hex"}) and draws each cell filled by its count.
 The cells are \code{\link[=sdv_bins]{sdv_bins()}}'s, so they match sdvplot (Python) and
 sdvplot-js. Sizes are in data units, so on a court from \code{\link[=sdv_surface]{sdv_surface()}}
 with \code{\link[=sdv_court_coords]{sdv_court_coords()}}'s \code{court_x} / \code{court_y} (feet), \code{side = 1.5}
-is a 1.5-foot square and \code{radius = 1} a 1-foot hexagon. Map \code{weight}
+is a 1.5-foot square, and \verb{shape = "hex", radius = 1} a 1-foot hexagon.
+Map \code{weight}
 (as in \code{\link[ggplot2:geom_hex]{ggplot2::geom_hex()}}) to sum a value per cell, and fill by it
 with \code{aes(fill = after_stat(weight))}.
 }

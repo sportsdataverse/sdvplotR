@@ -84,3 +84,15 @@ test_that("table headshots take clip = 'circle'", {
   expect_match(cell, "height:32px;width:32px;border-radius:50%;", fixed = TRUE)
   expect_match(reactable_sdv_headshots("nba")("1966", 1), 'style="height:40px;vertical-align:middle;"', fixed = TRUE)
 })
+
+test_that("sdv_clear_cache() drops the round photos, so a replaced headshot is read again", {
+  local_mocked_bindings(probably_cran = function() TRUE) # leaves the disk cache of the index alone
+  photo <- withr::local_tempfile(fileext = ".png")
+  magick::image_write(magick::image_blank(230, 230, "red"), photo, format = "png")
+  round <- circle_image(photo, px = 40)
+  magick::image_write(magick::image_blank(230, 230, "blue"), photo, format = "png")
+  expect_identical(circle_image(photo, px = 40), round)
+  expect_equal(pixels(round)[20, 20, 1:3], c(1, 0, 0), tolerance = 0.01)
+  suppressMessages(sdv_clear_cache())
+  expect_equal(pixels(circle_image(photo, px = 40))[20, 20, 1:3], c(0, 0, 1), tolerance = 0.01)
+})

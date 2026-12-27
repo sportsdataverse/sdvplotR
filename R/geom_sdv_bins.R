@@ -56,7 +56,8 @@ GeomSdvBins <- ggplot2::ggproto("GeomSdvBins", ggplot2::Geom,
 #'   The cells are [sdv_bins()]'s, so they match sdvplot (Python) and
 #'   sdvplot-js. Sizes are in data units, so on a court from [sdv_surface()]
 #'   with [sdv_court_coords()]'s `court_x` / `court_y` (feet), `side = 1.5`
-#'   is a 1.5-foot square and `radius = 1` a 1-foot hexagon. Map `weight`
+#'   is a 1.5-foot square, and `shape = "hex", radius = 1` a 1-foot hexagon.
+#'   Map `weight`
 #'   (as in [ggplot2::geom_hex()]) to sum a value per cell, and fill by it
 #'   with `aes(fill = after_stat(weight))`.
 #' @details Unlike [ggplot2::geom_hex()], whose cells stretch with the axes,
