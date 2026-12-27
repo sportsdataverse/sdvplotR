@@ -246,3 +246,20 @@ test_that("ESPN's newer leagues resolve by name and code, and a shared code does
   # the NRL's Knights and Warriors share NEW
   expect_warning(expect_true(is.na(sdv_resolve("NEW", "nrl"))))
 })
+
+test_that("a team's usual spellings and a franchise's former names resolve", {
+  local_snapshot_index()
+  cases <- list(
+    nba = c("Los Angeles Clippers" = "LAC", "LA Lakers" = "LAL", "Seattle SuperSonics" = "SEA", "New Jersey Nets" = "NJN"),
+    nfl = c("NY Giants" = "NYG", "Oakland Raiders" = "OAK", "Washington Redskins" = "WAS"),
+    mlb = c("Oakland Athletics" = "OAK", "Montreal Expos" = "MON"),
+    nhl = c("Arizona Coyotes" = "ARI", "Hartford Whalers" = "HFD"),
+    wnba = c("Tulsa Shock" = "TUL", "LA Sparks" = "LA")
+  )
+  for (lg in names(cases)) {
+    ids <- sdv_resolve(names(cases[[lg]]), lg)
+    expect_false(anyNA(ids), info = lg)
+    expect_identical(unname(ids), unname(sdv_resolve(unname(cases[[lg]]), lg)), info = lg)
+  }
+  expect_warning(expect_identical(unname(sdv_resolve("Washington Senators", "mlb")), NA_character_))
+})
