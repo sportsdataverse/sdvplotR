@@ -617,6 +617,7 @@ scorers <- players |>
     games = n(),
     ppg = mean(points),
     ts = sum(points) / (2 * (sum(field_goals_attempted) + 0.44 * sum(free_throws_attempted))),
+    team = last(team_abbreviation, order_by = game_date),
     .by = c(athlete_id, athlete_display_name)
   ) |>
   filter(games >= 50) |>
@@ -644,6 +645,39 @@ name below.](cookbook-ggplot-logos_files/figure-html/headshots-1.png)
 
 The label sits below each headshot with `vjust`, which is in label
 heights, so it stays put if you resize the figure.
+
+`clip = "circle"` crops each photo to a circle with a ring around it,
+and the `fill` aesthetic colors the ring and, more lightly, the disc
+behind the photo. With each player’s latest team there, the colors say
+who plays where:
+
+``` r
+
+ggplot(scorers, aes(x = ppg, y = ts)) +
+  geom_sdv_headshots(
+    aes(player_id = athlete_id, fill = team),
+    league = "nba", height = 0.12, clip = "circle"
+  ) +
+  geom_label(aes(label = last_name), vjust = 2.6, size = 3, linewidth = 0, alpha = 0.8) +
+  scale_fill_sdv(league = "nba") +
+  scale_x_continuous(expand = expansion(mult = 0.1)) +
+  scale_y_continuous(labels = scales::label_percent(accuracy = 1), expand = expansion(mult = 0.15)) +
+  labs(
+    title = "The NBA's top scorers, 2025-26: volume vs efficiency",
+    x = "Points per game", y = "True shooting %",
+    caption = "Data: hoopR::load_nba_player_box(); headshots: ESPN"
+  ) +
+  theme_minimal()
+```
+
+![The same scatter with each headshot cropped to a circle and ringed in
+the primary color of the player's
+team.](cookbook-ggplot-logos_files/figure-html/headshots-round-1.png)
+
+[`gt_sdv_headshots()`](https://sdvplotR.sportsdataverse.org/reference/gt_sdv_headshots.md)
+and
+[`reactable_sdv_headshots()`](https://sdvplotR.sportsdataverse.org/reference/reactable_sdv_images.md)
+take `clip = "circle"` too.
 
 ## 12. Save at social media sizes
 

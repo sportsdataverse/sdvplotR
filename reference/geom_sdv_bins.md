@@ -1,16 +1,16 @@
-# Hexagonal or square bins
+# Square or hexagonal bins
 
-Bins x/y points into hexagons (`shape = "hex"`, the default) or squares
-(`shape = "square"`) and draws each cell filled by its count. The cells
-are
+Bins x/y points into squares (`shape = "square"`, the default) or
+hexagons (`shape = "hex"`) and draws each cell filled by its count. The
+cells are
 [`sdv_bins()`](https://sdvplotR.sportsdataverse.org/reference/sdv_bins.md)'s,
 so they match sdvplot (Python) and sdvplot-js. Sizes are in data units,
 so on a court from
 [`sdv_surface()`](https://sdvplotR.sportsdataverse.org/reference/sdv_surface.md)
 with
 [`sdv_court_coords()`](https://sdvplotR.sportsdataverse.org/reference/sdv_court_coords.md)'s
-`court_x` / `court_y` (feet), `radius = 1` is a 1-foot hexagon and
-`side = 1.5` a 1.5-foot square. Map `weight` (as in
+`court_x` / `court_y` (feet), `side = 1.5` is a 1.5-foot square, and
+`shape = "hex", radius = 1` a 1-foot hexagon. Map `weight` (as in
 [`ggplot2::geom_hex()`](https://ggplot2.tidyverse.org/reference/geom_hex.html))
 to sum a value per cell, and fill by it with
 `aes(fill = after_stat(weight))`.
@@ -23,7 +23,7 @@ geom_sdv_bins(
   data = NULL,
   position = "identity",
   ...,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -52,11 +52,12 @@ geom_sdv_bins(
 
 - shape:
 
-  `"hex"` (the default) or `"square"`.
+  `"square"` (the default) or `"hex"`. Up to sdvplotR 0.3.0 the default
+  was `"hex"`.
 
 - radius:
 
-  The hexagons' circumradius; for squares, with `equal_area = TRUE`, the
+  The hexagons' circumradius; for squares, in place of `side`, the
   circumradius of the hexagon whose area each square has.
 
 - side:
@@ -65,9 +66,8 @@ geom_sdv_bins(
 
 - equal_area:
 
-  For squares: size them by `radius` to the area of a hexagon of that
-  circumradius, so a hex chart and a square chart of the same data have
-  cells of the same area.
+  For squares: `TRUE` insists on sizing them by `radius`. Giving
+  `radius` is enough, so this is rarely needed.
 
 - origin:
 
@@ -94,8 +94,8 @@ A ggplot2 layer.
 
 Unlike
 [`ggplot2::geom_hex()`](https://ggplot2.tidyverse.org/reference/geom_hex.html),
-whose cells stretch with the axes, these are true hexagons and squares
-in data space, sized by `radius` or `side` rather than a bin count:
+whose cells stretch with the axes, these are true squares and hexagons
+in data space, sized by `side` or `radius` rather than a bin count:
 under
 [`ggplot2::coord_fixed()`](https://ggplot2.tidyverse.org/reference/coord_fixed.html)
 (as
@@ -158,9 +158,9 @@ a cell highlights its points, and clicking a point lights its cell and
 cell-mates. This needs the default tooltip: plotly then draws each cell
 as its own trace, which a click selects whole.
 
-    d$cell_id <- sdv_bin_ids(d$x, d$y, radius = 0.3)
+    d$cell_id <- sdv_bin_ids(d$x, d$y, side = 0.5)
     p <- ggplot(plotly::highlight_key(d, ~cell_id), aes(x, y)) +
-      geom_sdv_bins(radius = 0.3, alpha = 0.7) +
+      geom_sdv_bins(side = 0.5, alpha = 0.7) +
       geom_point(size = 0.5) +
       coord_fixed()
     plotly::highlight(plotly::ggplotly(p), on = "plotly_click", off = "plotly_doubleclick")
@@ -177,17 +177,15 @@ library(ggplot2)
 set.seed(1)
 d <- data.frame(x = rnorm(500), y = rnorm(500))
 ggplot(d, aes(x, y)) +
-  geom_sdv_bins(radius = 0.3) +
+  geom_sdv_bins(side = 0.5) +
   coord_fixed()
 
 ggplot(d, aes(x, y)) +
-  geom_sdv_bins(aes(fill = after_stat(density)),
-    shape = "square", radius = 0.3, equal_area = TRUE
-  ) +
+  geom_sdv_bins(aes(fill = after_stat(density)), shape = "hex", radius = 0.3) +
   coord_fixed()
 
 # touching squares, and no single-point cells
 ggplot(d, aes(x, y)) +
-  geom_sdv_bins(shape = "square", side = 0.4, cell_fill = 1, min_count = 2) +
+  geom_sdv_bins(side = 0.4, cell_fill = 1, min_count = 2) +
   coord_fixed()
 ```

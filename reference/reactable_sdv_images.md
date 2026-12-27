@@ -34,7 +34,8 @@ reactable_sdv_headshots(
   league,
   height = 40,
   default_img = NULL,
-  id_system = "espn"
+  id_system = "espn",
+  clip = "none"
 )
 ```
 
@@ -83,6 +84,11 @@ reactable_sdv_headshots(
 
   If `TRUE`, a value that does not resolve is an error; otherwise it
   becomes `NA` with one warning per call.
+
+- clip:
+
+  For headshots: `"none"` (the default) shows the whole photo,
+  `"circle"` crops it to a circle `height` across.
 
 ## Value
 

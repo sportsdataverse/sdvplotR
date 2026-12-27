@@ -35,7 +35,7 @@ url <- paste0(
 windows <- as.data.frame(nflreadr::load_from_url(url))
 stopifnot(nrow(windows) > 0)
 dim(windows)
-#> [1] 30204    20
+#> [1] 30218    20
 names(windows)
 #>  [1] "season"          "entity_type"     "entity_id"       "entity_name"    
 #>  [5] "team_id"         "metric"          "window_unit"     "window_n"       
@@ -58,18 +58,18 @@ Each row is one player or team, one metric and one window size.
 
 count(windows, entity_type, metric, window_unit, window_n)
 #>    entity_type       metric window_unit window_n    n
-#> 1       player          epa       carry       50 2475
-#> 2       player          epa       carry      100 2475
-#> 3       player          epa    dropback       50  822
-#> 4       player          epa    dropback      100  822
-#> 5       player          epa    dropback      300  822
+#> 1       player          epa       carry       50 2477
+#> 2       player          epa       carry      100 2477
+#> 3       player          epa    dropback       50  823
+#> 4       player          epa    dropback      100  823
+#> 5       player          epa    dropback      300  823
 #> 6       player          epa      target       30 3600
 #> 7       player          epa      target       60 3600
-#> 8       player success_rate       carry       50 2475
-#> 9       player success_rate       carry      100 2475
-#> 10      player success_rate    dropback       50  822
-#> 11      player success_rate    dropback      100  822
-#> 12      player success_rate    dropback      300  822
+#> 8       player success_rate       carry       50 2477
+#> 9       player success_rate       carry      100 2477
+#> 10      player success_rate    dropback       50  823
+#> 11      player success_rate    dropback      100  823
+#> 12      player success_rate    dropback      300  823
 #> 13      player success_rate      target       30 3600
 #> 14      player success_rate      target       60 3600
 #> 15        team          epa        play      150  243
@@ -85,7 +85,7 @@ This file is the season in progress. The date shows how current it is:
 as_of <- unique(windows$as_of_date)
 stopifnot(length(as_of) == 1)
 as_of
-#> [1] "2026-12-24"
+#> [1] "2026-12-26"
 ```
 
 ## Risers and fallers
@@ -115,17 +115,17 @@ movers <- bind_rows(
 ) |>
   select(group, entity_name, prev, cur, n, pct, delta_prev_rank)
 movers
-#>      group                   entity_name        prev         cur   n        pct
-#> 1   Risers Stephen F. Austin Lumberjacks -0.41628297  0.18113515 150 88.7931034
-#> 2   Risers         Austin Peay Governors -0.23209485  0.27530237 150 96.9827586
-#> 3   Risers  Northern Arizona Lumberjacks -0.24608819  0.20172941 150 91.3793103
-#> 4   Risers                   BYU Cougars -0.13334299  0.25283643 150 96.1206897
-#> 5   Risers       California Golden Bears -0.36290097  0.00229719 150 57.3275862
-#> 6  Fallers        Northern Iowa Panthers  0.27409423 -0.29833244 150  6.4655172
-#> 7  Fallers          Holy Cross Crusaders  0.28546806 -0.20419013 150 18.1034483
-#> 8  Fallers           Pittsburgh Panthers -0.06152705 -0.47346592 150  0.4310345
-#> 9  Fallers     Northwestern State Demons -0.14072134 -0.52139716 150  0.0000000
-#> 10 Fallers     Eastern Washington Eagles  0.13787746 -0.23460142 150 12.5000000
+#>      group                   entity_name       prev         cur   n       pct
+#> 1   Risers Stephen F. Austin Lumberjacks -0.4162830  0.18113515 150 88.793103
+#> 2   Risers         Austin Peay Governors -0.2320949  0.27530237 150 97.413793
+#> 3   Risers  Northern Arizona Lumberjacks -0.2460882  0.20172941 150 91.379310
+#> 4   Risers                   BYU Cougars -0.1333430  0.25283643 150 96.120690
+#> 5   Risers       California Golden Bears -0.3629010  0.00229719 150 57.758621
+#> 6  Fallers        Northern Iowa Panthers  0.2740942 -0.29833244 150  6.465517
+#> 7  Fallers          Holy Cross Crusaders  0.2854681 -0.20419013 150 18.103448
+#> 8  Fallers     Northwestern State Demons -0.1407213 -0.52139716 150  0.000000
+#> 9  Fallers     Eastern Washington Eagles  0.1378775 -0.23460142 150 12.500000
+#> 10 Fallers              Richmond Spiders -0.0388154 -0.40848267 150  0.862069
 #>    delta_prev_rank
 #> 1                1
 #> 2                2

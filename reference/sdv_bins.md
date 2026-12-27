@@ -1,10 +1,10 @@
-# Bin points into hexagons or squares
+# Bin points into squares or hexagons
 
-`sdv_bins()` bins x/y points into pointy-top hexagons (`shape = "hex"`,
-the default) or axis-aligned squares (`shape = "square"`) and returns
-one row per cell: its id, center, count and the rows it holds.
-`sdv_bin_ids()` returns each point's cell id instead, the key that links
-a point to its cell in an interactive chart
+`sdv_bins()` bins x/y points into axis-aligned squares
+(`shape = "square"`, the default) or pointy-top hexagons
+(`shape = "hex"`) and returns one row per cell: its id, center, count
+and the rows it holds. `sdv_bin_ids()` returns each point's cell id
+instead, the key that links a point to its cell in an interactive chart
 ([`geom_sdv_bins_interactive()`](https://sdvplotR.sportsdataverse.org/reference/geom_sdv_bins_interactive.md)).
 The lattice is the one sdvplot (Python) and sdvplot-js (`binner()`) use,
 with the same argument names, so all three put the same points in the
@@ -16,7 +16,7 @@ same cells with the same ids.
 sdv_bins(
   x,
   y,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -27,7 +27,7 @@ sdv_bins(
 sdv_bin_ids(
   x,
   y,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -43,11 +43,12 @@ sdv_bin_ids(
 
 - shape:
 
-  `"hex"` (the default) or `"square"`.
+  `"square"` (the default) or `"hex"`. Up to sdvplotR 0.3.0 the default
+  was `"hex"`.
 
 - radius:
 
-  The hexagons' circumradius; for squares, with `equal_area = TRUE`, the
+  The hexagons' circumradius; for squares, in place of `side`, the
   circumradius of the hexagon whose area each square has.
 
 - side:
@@ -56,9 +57,8 @@ sdv_bin_ids(
 
 - equal_area:
 
-  For squares: size them by `radius` to the area of a hexagon of that
-  circumradius, so a hex chart and a square chart of the same data have
-  cells of the same area.
+  For squares: `TRUE` insists on sizing them by `radius`. Giving
+  `radius` is enough, so this is rarely needed.
 
 - origin:
 
@@ -93,13 +93,14 @@ sdv_bin_ids(
 ## Details
 
 Sizes are in the points' own units (data space, not pixels): a hexagon
-has circumradius `radius`, a square side `side`, and with
-`equal_area = TRUE` a square has the area of a hexagon of circumradius
-`radius` (side `radius * sqrt(3 * sqrt(3) / 2)`, about
-`1.6119 * radius`). Both lattices have a cell centered on `origin`,
-`c(0, 0)` by default: for a hoop-centered lattice, origin = the basket's
-coordinates (the points are binned as `x - origin[1]`, `y - origin[2]`
-and the centers shifted back, so ids are still the absolute centers).
+has circumradius `radius`, and a square side `side`. A square sized by
+`radius` instead has the area of a hexagon of that circumradius (side
+`radius * sqrt(3 * sqrt(3) / 2)`, about `1.6119 * radius`), so a hex
+chart and a square chart of the same data have cells of one area. Both
+lattices have a cell centered on `origin`, `c(0, 0)` by default: for a
+hoop-centered lattice, origin = the basket's coordinates (the points are
+binned as `x - origin[1]`, `y - origin[2]` and the centers shifted back,
+so ids are still the absolute centers).
 
 - Hexagons are d3-hexbin's lattice: rows `1.5 * radius` apart, columns
   `sqrt(3) * radius` apart, odd rows shifted half a column. Each point
@@ -134,29 +135,28 @@ to link them to their points.
 
 ``` r
 # three Brooklyn shots of 2025-26, NBA legacy frame (tenths of a foot,
-# hoop at the origin): the two at the rim share a 1 ft hexagon
+# hoop at the origin): the two at the rim share a 1.5 ft square
 x <- c(0, -1, -44)
 y <- c(0, 7, 252)
-sdv_bins(x, y, radius = 10)
+sdv_bins(x, y, side = 15)
+#>   cell_id   x   y count weight rows
+#> 1     0,0   0   0     2      2 1, 2
+#> 2 -45,255 -45 255     1      1    3
+sdv_bins(x, y, shape = "hex", radius = 10)
 #>                   cell_id         x   y count weight rows
 #> 1                     0,0   0.00000   0     2      2 1, 2
 #> 2 -43.301270189221924,255 -43.30127 255     1      1    3
-sdv_bins(x, y, shape = "square", side = 10)
-#>   cell_id   x   y count weight rows
-#> 1     0,0   0   0     1      1    1
-#> 2    0,10   0  10     1      1    2
-#> 3 -40,250 -40 250     1      1    3
-sdv_bins(x, y, shape = "square", radius = 10, equal_area = TRUE)
+# squares with that hexagon's area
+sdv_bins(x, y, shape = "square", radius = 10)
 #>                                  cell_id         x        y count weight rows
 #> 1                                    0,0   0.00000   0.0000     2      2 1, 2
 #> 2 -48.355646932059386,257.89678363765006 -48.35565 257.8968     1      1    3
-sdv_bin_ids(x, y, radius = 10)
-#> [1] "0,0"                     "0,0"                    
-#> [3] "-43.301270189221924,255"
+sdv_bin_ids(x, y, side = 15)
+#> [1] "0,0"     "0,0"     "-45,255"
 # the same shots in feet from the baseline, the hoop at (0, 5.25): a
 # hoop-centered lattice puts them in the same cells, weighted by points
-sdv_bins(x / 10, y / 10 + 5.25, radius = 1, origin = c(0, 5.25), weights = c(2, 2, 3))
-#>                    cell_id         x     y count weight rows
-#> 1                   0,5.25  0.000000  5.25     2      4 1, 2
-#> 2 -4.330127018922193,30.75 -4.330127 30.75     1      3    3
+sdv_bins(x / 10, y / 10 + 5.25, side = 1.5, origin = c(0, 5.25), weights = c(2, 2, 3))
+#>      cell_id    x     y count weight rows
+#> 1     0,5.25  0.0  5.25     2      4 1, 2
+#> 2 -4.5,30.75 -4.5 30.75     1      3    3
 ```

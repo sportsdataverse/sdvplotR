@@ -62,6 +62,30 @@
   rule works in softball) and *Cricket and National Teams* (how many
   runs are enough in a T20).
 - The README installs sdvplotR from CRAN.
+- Round headshots: `geom_sdv_headshots(clip = "circle")` clips each
+  photo to a circle whose diameter is `height`, framed as sdvplot-js
+  frames it. Map `fill` to the team, with
+  [`scale_fill_sdv()`](https://sdvplotR.sportsdataverse.org/reference/scale_sdv.md),
+  for a tint behind the photo and a ring (`ring_width`) in the team’s
+  color.
+  [`geom_sdv_headshots_interactive()`](https://sdvplotR.sportsdataverse.org/reference/geom_sdv_logos_interactive.md)
+  takes the same arguments, and
+  [`gt_sdv_headshots()`](https://sdvplotR.sportsdataverse.org/reference/gt_sdv_headshots.md)
+  and
+  [`reactable_sdv_headshots()`](https://sdvplotR.sportsdataverse.org/reference/reactable_sdv_images.md)
+  take `clip = "circle"`.
+- **Changed default:**
+  [`geom_sdv_bins()`](https://sdvplotR.sportsdataverse.org/reference/geom_sdv_bins.md),
+  [`geom_sdv_bins_interactive()`](https://sdvplotR.sportsdataverse.org/reference/geom_sdv_bins_interactive.md),
+  [`sdv_bins()`](https://sdvplotR.sportsdataverse.org/reference/sdv_bins.md)
+  and
+  [`sdv_bin_ids()`](https://sdvplotR.sportsdataverse.org/reference/sdv_bins.md)
+  now bin into squares (`shape = "square"`), as do the next sdvplot and
+  sdvplot-js. Size them with `side`. `radius` on its own used to draw
+  hexagons; it now draws squares with the same area as that hexagon, and
+  says so once a session. Pass `shape = "hex"` for the hexagons, which
+  are unchanged. `equal_area = TRUE` is no longer needed to size squares
+  by `radius`.
 
 ## sdvplotR 0.3.0
 

@@ -307,7 +307,8 @@ wordmarks get the team's full name as <code>alt</code> text, headshots
 <span>  <span class="va">league</span>,</span>
 <span>  height <span class="op">=</span> <span class="fl">40</span>,</span>
 <span>  default_img <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  id_system <span class="op">=</span> <span class="st">"espn"</span></span>
+<span>  id_system <span class="op">=</span> <span class="st">"espn"</span>,</span>
+<span>  clip <span class="op">=</span> <span class="st">"none"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -354,6 +355,11 @@ institution ids) or <code>"on3"</code>.</p></dd>
 <dt id="arg-strict">strict<a class="anchor" aria-label="anchor" href="#arg-strict"></a></dt>
 <dd><p>If <code>TRUE</code>, a value that does not resolve is an error;
 otherwise it becomes <code>NA</code> with one warning per call.</p></dd>
+
+
+<dt id="arg-clip">clip<a class="anchor" aria-label="anchor" href="#arg-clip"></a></dt>
+<dd><p>For headshots: <code>"none"</code> (the default) shows the whole photo,
+<code>"circle"</code> crops it to a circle <code>height</code> across.</p></dd>
 
 </dl></div>
     <div class="section level2">

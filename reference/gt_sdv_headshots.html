@@ -295,7 +295,8 @@ broken image.</p>
 <span>  <span class="va">league</span>,</span>
 <span>  height <span class="op">=</span> <span class="fl">30</span>,</span>
 <span>  locations <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  id_system <span class="op">=</span> <span class="st">"espn"</span></span>
+<span>  id_system <span class="op">=</span> <span class="st">"espn"</span>,</span>
+<span>  clip <span class="op">=</span> <span class="st">"none"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -336,6 +337,11 @@ own player id), or another provider's player id, drawn as the ESPN
 athlete's headshot: <code>"fox"</code>, <code>"yahoo"</code>, <code>"cbs"</code>, <code>"kenpom"</code>, <code>"ncaa"</code>
 (stats.ncaa.org), <code>"nba_stats"</code> or <code>"wnba_stats"</code>. The details of
 <code><a href="sdv_headshot_url.html">sdv_headshot_url()</a></code> list which leagues take which.</p></dd>
+
+
+<dt id="arg-clip">clip<a class="anchor" aria-label="anchor" href="#arg-clip"></a></dt>
+<dd><p><code>"none"</code> (the default) shows the whole photo, <code>"circle"</code> crops it
+to a circle <code>height</code> across.</p></dd>
 
 </dl></div>
     <div class="section level2">

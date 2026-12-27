@@ -1,4 +1,4 @@
-# Interactive hexagonal or square bins (ggiraph)
+# Interactive square or hexagonal bins (ggiraph)
 
 [`geom_sdv_bins()`](https://sdvplotR.sportsdataverse.org/reference/geom_sdv_bins.md)
 with ggiraph's interactivity: each cell's `data_id` is its cell id
@@ -19,7 +19,7 @@ geom_sdv_bins_interactive(
   data = NULL,
   position = "identity",
   ...,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -48,11 +48,12 @@ geom_sdv_bins_interactive(
 
 - shape:
 
-  `"hex"` (the default) or `"square"`.
+  `"square"` (the default) or `"hex"`. Up to sdvplotR 0.3.0 the default
+  was `"hex"`.
 
 - radius:
 
-  The hexagons' circumradius; for squares, with `equal_area = TRUE`, the
+  The hexagons' circumradius; for squares, in place of `side`, the
   circumradius of the hexagon whose area each square has.
 
 - side:
@@ -61,9 +62,8 @@ geom_sdv_bins_interactive(
 
 - equal_area:
 
-  For squares: size them by `radius` to the area of a hexagon of that
-  circumradius, so a hex chart and a square chart of the same data have
-  cells of the same area.
+  For squares: `TRUE` insists on sizing them by `radius`. Giving
+  `radius` is enough, so this is rarely needed.
 
 - origin:
 
@@ -112,10 +112,10 @@ if (requireNamespace("ggiraph", quietly = TRUE)) {
   set.seed(1)
   d <- data.frame(x = rnorm(300), y = rnorm(300))
   # the points carry their cell's id, so a cell and its points link
-  d$cell_id <- sdv_bin_ids(d$x, d$y, shape = "square", side = 0.5)
+  d$cell_id <- sdv_bin_ids(d$x, d$y, side = 0.5)
   p <- ggplot(d, aes(x, y)) +
     geom_sdv_bins_interactive(aes(tooltip = after_stat(count)),
-      shape = "square", side = 0.5, alpha = 0.6
+      side = 0.5, alpha = 0.6
     ) +
     ggiraph::geom_point_interactive(aes(data_id = cell_id), size = 0.8) +
     coord_fixed()

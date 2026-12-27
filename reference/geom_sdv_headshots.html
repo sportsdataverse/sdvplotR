@@ -309,6 +309,8 @@ return an <code>athlete_id</code> column.</p>
 <span>  <span class="va">...</span>,</span>
 <span>  <span class="va">league</span>,</span>
 <span>  id_system <span class="op">=</span> <span class="st">"espn"</span>,</span>
+<span>  clip <span class="op">=</span> <span class="st">"none"</span>,</span>
+<span>  ring_width <span class="op">=</span> <span class="fl">0.03</span>,</span>
 <span>  na.rm <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  show.legend <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  inherit.aes <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -411,6 +413,18 @@ athlete's headshot: <code>"fox"</code>, <code>"yahoo"</code>, <code>"cbs"</code>
 <code><a href="sdv_headshot_url.html">sdv_headshot_url()</a></code> list which leagues take which.</p></dd>
 
 
+<dt id="arg-clip">clip<a class="anchor" aria-label="anchor" href="#arg-clip"></a></dt>
+<dd><p><code>"none"</code> (the default) draws the photo as it is. <code>"circle"</code>
+clips it to a circle whose diameter is the <code>height</code> aesthetic, framed as
+sdvplot-js frames it: the head fills the circle and its edge cuts the
+shoulders.</p></dd>
+
+
+<dt id="arg-ring-width">ring_width<a class="anchor" aria-label="anchor" href="#arg-ring-width"></a></dt>
+<dd><p>With <code>clip = "circle"</code> and a <code>fill</code>: the ring's width as a
+fraction of the circle's diameter, in [0, 0.5). 0 draws no ring.</p></dd>
+
+
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
 <dd><p>If <code>FALSE</code>, the default, missing values are removed with
 a warning. If <code>TRUE</code>, missing values are silently removed.</p></dd>
@@ -439,7 +453,11 @@ the default plot specification, e.g. <code><a href="https://ggplot2.tidyverse.or
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>ESPN and league IDs are plain digits, so a mismatch draws the
+    <p>With <code>clip = "circle"</code>, the <code>fill</code> aesthetic colors each player's
+circle: a light tint of it behind the photo and a ring of it around the
+edge. Map it to the team with <code><a href="scale_sdv.html">scale_fill_sdv()</a></code> for team colors, or leave
+it unset for the photo alone.</p>
+<p>ESPN and league IDs are plain digits, so a mismatch draws the
 wrong player or no image rather than an error. The NBA, WNBA, MLB and NHL
 CDNs draw a silhouette for an unknown ID (ESPN and HockeyTech answer 404,
 and the geom skips that player with a warning), and the NBA and WNBA CDNs refuse requests
@@ -464,6 +482,9 @@ without those headshots.</p>
 
 <dt><code>colour = NULL</code></dt>
 <dd><p>- The image will be colorized with this colour. Use <code>"b/w"</code> for black and white.</p></dd>
+
+<dt><code>fill = NA</code></dt>
+<dd><p>- With <code>clip = "circle"</code>, the color of the disc behind the photo and the ring around it.</p></dd>
 
 <dt><code>angle = 0</code></dt>
 <dd><p>- The angle of the image.</p></dd>
@@ -502,6 +523,16 @@ without those headshots.</p>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html" class="external-link">coord_cartesian</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">3.5</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">3.5</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_void</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="geom_sdv_headshots-1.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># round photos, ringed in the team's color</span></span></span>
+<span class="r-in"><span><span class="va">df</span><span class="op">$</span><span class="va">team</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"KC"</span>, <span class="st">"LA"</span>, <span class="st">"ARI"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">df</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">a</span>, y <span class="op">=</span> <span class="va">b</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu">geom_sdv_headshots</span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>player_id <span class="op">=</span> <span class="va">player_id</span>, fill <span class="op">=</span> <span class="va">team</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    league <span class="op">=</span> <span class="st">"nfl"</span>, height <span class="op">=</span> <span class="fl">0.25</span>, clip <span class="op">=</span> <span class="st">"circle"</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="scale_sdv.html">scale_fill_sdv</a></span><span class="op">(</span>league <span class="op">=</span> <span class="st">"nfl"</span><span class="op">)</span> <span class="op">+</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html" class="external-link">coord_cartesian</a></span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">3.5</span><span class="op">)</span>, ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">3.5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="geom_sdv_headshots-2.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

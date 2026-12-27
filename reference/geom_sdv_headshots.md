@@ -26,6 +26,8 @@ geom_sdv_headshots(
   ...,
   league,
   id_system = "espn",
+  clip = "none",
+  ring_width = 0.03,
   na.rm = FALSE,
   show.legend = FALSE,
   inherit.aes = TRUE
@@ -157,6 +159,18 @@ GeomSDVheadshot
   [`sdv_headshot_url()`](https://sdvplotR.sportsdataverse.org/reference/sdv_headshot_url.md)
   list which leagues take which.
 
+- clip:
+
+  `"none"` (the default) draws the photo as it is. `"circle"` clips it
+  to a circle whose diameter is the `height` aesthetic, framed as
+  sdvplot-js frames it: the head fills the circle and its edge cuts the
+  shoulders.
+
+- ring_width:
+
+  With `clip = "circle"` and a `fill`: the ring's width as a fraction of
+  the circle's diameter, in \[0, 0.5). 0 draws no ring.
+
 - na.rm:
 
   If `FALSE`, the default, missing values are removed with a warning. If
@@ -184,6 +198,12 @@ GeomSDVheadshot
 A ggplot2 layer.
 
 ## Details
+
+With `clip = "circle"`, the `fill` aesthetic colors each player's
+circle: a light tint of it behind the photo and a ring of it around the
+edge. Map it to the team with
+[`scale_fill_sdv()`](https://sdvplotR.sportsdataverse.org/reference/scale_sdv.md)
+for team colors, or leave it unset for the photo alone.
 
 ESPN and league IDs are plain digits, so a mismatch draws the wrong
 player or no image rather than an error. The NBA, WNBA, MLB and NHL CDNs
@@ -217,6 +237,11 @@ aesthetics are in bold):
 
   \- The image will be colorized with this colour. Use `"b/w"` for black
   and white.
+
+- `fill = NA`:
+
+  \- With `clip = "circle"`, the color of the disc behind the photo and
+  the ring around it.
 
 - `angle = 0`:
 
@@ -257,6 +282,16 @@ ggplot(df, aes(x = a, y = b)) +
   geom_label(aes(label = player_name), nudge_y = -0.35, alpha = 0.5) +
   coord_cartesian(xlim = c(0.5, 3.5), ylim = c(0.5, 3.5)) +
   theme_void()
+
+
+# round photos, ringed in the team's color
+df$team <- c("KC", "LA", "ARI")
+ggplot(df, aes(x = a, y = b)) +
+  geom_sdv_headshots(aes(player_id = player_id, fill = team),
+    league = "nfl", height = 0.25, clip = "circle"
+  ) +
+  scale_fill_sdv(league = "nfl") +
+  coord_cartesian(xlim = c(0.5, 3.5), ylim = c(0.5, 3.5))
 
 # }
 ```

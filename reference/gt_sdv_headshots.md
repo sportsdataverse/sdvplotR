@@ -16,7 +16,8 @@ gt_sdv_headshots(
   league,
   height = 30,
   locations = NULL,
-  id_system = "espn"
+  id_system = "espn",
+  clip = "none"
 )
 ```
 
@@ -63,6 +64,11 @@ gt_sdv_headshots(
   (stats.ncaa.org), `"nba_stats"` or `"wnba_stats"`. The details of
   [`sdv_headshot_url()`](https://sdvplotR.sportsdataverse.org/reference/sdv_headshot_url.md)
   list which leagues take which.
+
+- clip:
+
+  `"none"` (the default) shows the whole photo, `"circle"` crops it to a
+  circle `height` across.
 
 ## Value
 
