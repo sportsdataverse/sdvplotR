@@ -3,12 +3,12 @@
 \name{sdv_bins}
 \alias{sdv_bins}
 \alias{sdv_bin_ids}
-\title{Bin points into hexagons or squares}
+\title{Bin points into squares or hexagons}
 \usage{
 sdv_bins(
   x,
   y,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -19,7 +19,7 @@ sdv_bins(
 sdv_bin_ids(
   x,
   y,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -29,17 +29,16 @@ sdv_bin_ids(
 \arguments{
 \item{x, y}{Numeric vectors of point coordinates, the same length.}
 
-\item{shape}{\code{"hex"} (the default) or \code{"square"}.}
+\item{shape}{\code{"square"} (the default) or \code{"hex"}. Up to sdvplotR 0.3.0 the
+default was \code{"hex"}.}
 
-\item{radius}{The hexagons' circumradius; for squares, with
-\code{equal_area = TRUE}, the circumradius of the hexagon whose area each
-square has.}
+\item{radius}{The hexagons' circumradius; for squares, in place of \code{side},
+the circumradius of the hexagon whose area each square has.}
 
 \item{side}{The squares' side.}
 
-\item{equal_area}{For squares: size them by \code{radius} to the area of a
-hexagon of that circumradius, so a hex chart and a square chart of the
-same data have cells of the same area.}
+\item{equal_area}{For squares: \code{TRUE} insists on sizing them by \code{radius}.
+Giving \code{radius} is enough, so this is rarely needed.}
 
 \item{origin}{The point a cell is centered on, \code{c(x, y)} in the points'
 units: a hoop-centered lattice, origin = the basket's coordinates. The
@@ -66,8 +65,8 @@ point is still binned and counted.}
 (\code{NA} for a skipped point).
 }
 \description{
-\code{sdv_bins()} bins x/y points into pointy-top hexagons
-(\code{shape = "hex"}, the default) or axis-aligned squares (\code{shape = "square"}) and returns one row per cell: its id, center, count and the
+\code{sdv_bins()} bins x/y points into axis-aligned squares
+(\code{shape = "square"}, the default) or pointy-top hexagons (\code{shape = "hex"}) and returns one row per cell: its id, center, count and the
 rows it holds. \code{sdv_bin_ids()} returns each point's cell id instead, the
 key that links a point to its cell in an interactive chart
 (\code{\link[=geom_sdv_bins_interactive]{geom_sdv_bins_interactive()}}). The lattice is the one sdvplot (Python)
@@ -76,9 +75,10 @@ put the same points in the same cells with the same ids.
 }
 \details{
 Sizes are in the points' own units (data space, not pixels): a
-hexagon has circumradius \code{radius}, a square side \code{side}, and with
-\code{equal_area = TRUE} a square has the area of a hexagon of circumradius
-\code{radius} (side \code{radius * sqrt(3 * sqrt(3) / 2)}, about \code{1.6119 * radius}).
+hexagon has circumradius \code{radius}, and a square side \code{side}. A square
+sized by \code{radius} instead has the area of a hexagon of that circumradius
+(side \code{radius * sqrt(3 * sqrt(3) / 2)}, about \code{1.6119 * radius}), so a
+hex chart and a square chart of the same data have cells of one area.
 Both lattices have a cell centered on \code{origin}, \code{c(0, 0)} by default:
 for a hoop-centered lattice, origin = the basket's coordinates (the points
 are binned as \code{x - origin[1]}, \code{y - origin[2]} and the centers shifted
@@ -107,16 +107,17 @@ in the NBA legacy frame is \code{"0,0"} for either shape.
 }
 \examples{
 # three Brooklyn shots of 2025-26, NBA legacy frame (tenths of a foot,
-# hoop at the origin): the two at the rim share a 1 ft hexagon
+# hoop at the origin): the two at the rim share a 1.5 ft square
 x <- c(0, -1, -44)
 y <- c(0, 7, 252)
-sdv_bins(x, y, radius = 10)
-sdv_bins(x, y, shape = "square", side = 10)
-sdv_bins(x, y, shape = "square", radius = 10, equal_area = TRUE)
-sdv_bin_ids(x, y, radius = 10)
+sdv_bins(x, y, side = 15)
+sdv_bins(x, y, shape = "hex", radius = 10)
+# squares with that hexagon's area
+sdv_bins(x, y, shape = "square", radius = 10)
+sdv_bin_ids(x, y, side = 15)
 # the same shots in feet from the baseline, the hoop at (0, 5.25): a
 # hoop-centered lattice puts them in the same cells, weighted by points
-sdv_bins(x / 10, y / 10 + 5.25, radius = 1, origin = c(0, 5.25), weights = c(2, 2, 3))
+sdv_bins(x / 10, y / 10 + 5.25, side = 1.5, origin = c(0, 5.25), weights = c(2, 2, 3))
 }
 \seealso{
 \code{\link[=geom_sdv_bins]{geom_sdv_bins()}} to draw the cells, \code{\link[=geom_sdv_bins_interactive]{geom_sdv_bins_interactive()}}

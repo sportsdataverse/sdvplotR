@@ -14,7 +14,18 @@
 #'
 #' @inheritParams ggplot2::geom_point
 #' @inheritParams sdv_headshot_url
-#' @details ESPN and league IDs are plain digits, so a mismatch draws the
+#' @param clip `"none"` (the default) draws the photo as it is. `"circle"`
+#'   clips it to a circle whose diameter is the `height` aesthetic, framed as
+#'   sdvplot-js frames it: the head fills the circle and its edge cuts the
+#'   shoulders.
+#' @param ring_width With `clip = "circle"` and a `fill`: the ring's width as a
+#'   fraction of the circle's diameter, in \[0, 0.5). 0 draws no ring.
+#' @details With `clip = "circle"`, the `fill` aesthetic colors each player's
+#'   circle: a light tint of it behind the photo and a ring of it around the
+#'   edge. Map it to the team with [scale_fill_sdv()] for team colors, or leave
+#'   it unset for the photo alone.
+#'
+#'  ESPN and league IDs are plain digits, so a mismatch draws the
 #'   wrong player or no image rather than an error. The NBA, WNBA, MLB and NHL
 #'   CDNs draw a silhouette for an unknown ID (ESPN and HockeyTech answer 404,
 #'   and the geom skips that player with a warning), and the NBA and WNBA CDNs refuse requests
@@ -29,6 +40,7 @@
 #'   \item{**player_id**}{ - The player's ID: ESPN athlete ID, or as `id_system` says.}
 #'   \item{`alpha = NULL`}{ - The alpha channel.}
 #'   \item{`colour = NULL`}{ - The image will be colorized with this colour. Use `"b/w"` for black and white.}
+#'   \item{`fill = NA`}{ - With `clip = "circle"`, the color of the disc behind the photo and the ring around it.}
 #'   \item{`angle = 0`}{ - The angle of the image.}
 #'   \item{`hjust = 0.5`}{ - The horizontal adjustment.}
 #'   \item{`vjust = 0.5`}{ - The vertical adjustment.}
@@ -55,6 +67,15 @@
 #'   geom_label(aes(label = player_name), nudge_y = -0.35, alpha = 0.5) +
 #'   coord_cartesian(xlim = c(0.5, 3.5), ylim = c(0.5, 3.5)) +
 #'   theme_void()
+#'
+#' # round photos, ringed in the team's color
+#' df$team <- c("KC", "LA", "ARI")
+#' ggplot(df, aes(x = a, y = b)) +
+#'   geom_sdv_headshots(aes(player_id = player_id, fill = team),
+#'     league = "nfl", height = 0.25, clip = "circle"
+#'   ) +
+#'   scale_fill_sdv(league = "nfl") +
+#'   coord_cartesian(xlim = c(0.5, 3.5), ylim = c(0.5, 3.5))
 #' }
 geom_sdv_headshots <- function(
     mapping = NULL,
@@ -64,12 +85,16 @@ geom_sdv_headshots <- function(
     ...,
     league,
     id_system = "espn",
+    clip = "none",
+    ring_width = 0.03,
     na.rm = FALSE,
     show.legend = FALSE,
     inherit.aes = TRUE
 ) {
   league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
+  clip <- check_clip(clip)
+  ring_width <- check_ring_width(ring_width)
 
   ggplot2::layer(
     data = data,
@@ -83,6 +108,8 @@ geom_sdv_headshots <- function(
       na.rm = na.rm,
       league = league,
       id_system = id_system,
+      clip = clip,
+      ring_width = ring_width,
       ...
     )
   )
@@ -94,12 +121,16 @@ GeomSDVheadshot <- ggplot2::ggproto(
   "GeomSDVheadshot", ggplot2::Geom,
   required_aes = c("x", "y", "player_id"),
   default_aes = ggplot2::aes(
-    alpha = NULL, colour = NULL, angle = 0, hjust = 0.5,
+    alpha = NULL, colour = NULL, fill = NA, angle = 0, hjust = 0.5,
     vjust = 0.5, width = 1.0, height = 1.0
   ),
   # max_px: set by the interactive geoms (draw_image_panel())
-  draw_panel = function(data, panel_params, coord, na.rm = FALSE, league = "nfl", id_system = "espn", max_px = NULL) {
+  draw_panel = function(data, panel_params, coord, na.rm = FALSE, league = "nfl", id_system = "espn", max_px = NULL,
+                        clip = "none", ring_width = 0.03) {
     data$path <- headshot_from_id(data$player_id, league, id_system)
+    if (clip == "circle") {
+      data$path <- circle_images(data$path, data$fill %||% NA, ring_width, px = min(480, max_px))
+    }
     draw_image_panel(data, panel_params, coord, na.rm, max_px)
   },
   draw_key = function(...) grid::nullGrob()
