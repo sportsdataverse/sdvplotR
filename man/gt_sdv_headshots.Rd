@@ -10,7 +10,8 @@ gt_sdv_headshots(
   league,
   height = 30,
   locations = NULL,
-  id_system = "espn"
+  id_system = "espn",
+  clip = "none"
 )
 }
 \arguments{
@@ -36,6 +37,9 @@ own player id), or another provider's player id, drawn as the ESPN
 athlete's headshot: \code{"fox"}, \code{"yahoo"}, \code{"cbs"}, \code{"kenpom"}, \code{"ncaa"}
 (stats.ncaa.org), \code{"nba_stats"} or \code{"wnba_stats"}. The details of
 \code{\link[=sdv_headshot_url]{sdv_headshot_url()}} list which leagues take which.}
+
+\item{clip}{\code{"none"} (the default) shows the whole photo, \code{"circle"} crops it
+to a circle \code{height} across.}
 }
 \value{
 An object of class \code{gt_tbl}.

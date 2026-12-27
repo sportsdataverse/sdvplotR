@@ -2,14 +2,14 @@
 % Please edit documentation in R/geom_sdv_bins.R
 \name{geom_sdv_bins}
 \alias{geom_sdv_bins}
-\title{Hexagonal or square bins}
+\title{Square or hexagonal bins}
 \usage{
 geom_sdv_bins(
   mapping = NULL,
   data = NULL,
   position = "identity",
   ...,
-  shape = "hex",
+  shape = "square",
   radius = NULL,
   side = NULL,
   equal_area = FALSE,
@@ -29,17 +29,16 @@ optional.}
 \item{...}{Other arguments passed on to \code{\link[ggplot2:layer]{ggplot2::layer()}}, such as
 \code{colour}, \code{linewidth} or \code{alpha} set to a value.}
 
-\item{shape}{\code{"hex"} (the default) or \code{"square"}.}
+\item{shape}{\code{"square"} (the default) or \code{"hex"}. Up to sdvplotR 0.3.0 the
+default was \code{"hex"}.}
 
-\item{radius}{The hexagons' circumradius; for squares, with
-\code{equal_area = TRUE}, the circumradius of the hexagon whose area each
-square has.}
+\item{radius}{The hexagons' circumradius; for squares, in place of \code{side},
+the circumradius of the hexagon whose area each square has.}
 
 \item{side}{The squares' side.}
 
-\item{equal_area}{For squares: size them by \code{radius} to the area of a
-hexagon of that circumradius, so a hex chart and a square chart of the
-same data have cells of the same area.}
+\item{equal_area}{For squares: \code{TRUE} insists on sizing them by \code{radius}.
+Giving \code{radius} is enough, so this is rarely needed.}
 
 \item{origin}{The point a cell is centered on, \code{c(x, y)} in the points'
 units: a hoop-centered lattice, origin = the basket's coordinates. The
@@ -56,19 +55,20 @@ hexagons. sdvplot's \code{fill}.}
 A ggplot2 layer.
 }
 \description{
-Bins x/y points into hexagons (\code{shape = "hex"}, the default)
-or squares (\code{shape = "square"}) and draws each cell filled by its count.
+Bins x/y points into squares (\code{shape = "square"}, the default)
+or hexagons (\code{shape = "hex"}) and draws each cell filled by its count.
 The cells are \code{\link[=sdv_bins]{sdv_bins()}}'s, so they match sdvplot (Python) and
 sdvplot-js. Sizes are in data units, so on a court from \code{\link[=sdv_surface]{sdv_surface()}}
-with \code{\link[=sdv_court_coords]{sdv_court_coords()}}'s \code{court_x} / \code{court_y} (feet), \code{radius = 1}
-is a 1-foot hexagon and \code{side = 1.5} a 1.5-foot square. Map \code{weight}
+with \code{\link[=sdv_court_coords]{sdv_court_coords()}}'s \code{court_x} / \code{court_y} (feet), \code{side = 1.5}
+is a 1.5-foot square, and \verb{shape = "hex", radius = 1} a 1-foot hexagon.
+Map \code{weight}
 (as in \code{\link[ggplot2:geom_hex]{ggplot2::geom_hex()}}) to sum a value per cell, and fill by it
 with \code{aes(fill = after_stat(weight))}.
 }
 \details{
 Unlike \code{\link[ggplot2:geom_hex]{ggplot2::geom_hex()}}, whose cells stretch with the axes,
-these are true hexagons and squares in data space, sized by \code{radius} or
-\code{side} rather than a bin count: under \code{\link[ggplot2:coord_fixed]{ggplot2::coord_fixed()}} (as
+these are true squares and hexagons in data space, sized by \code{side} or
+\code{radius} rather than a bin count: under \code{\link[ggplot2:coord_fixed]{ggplot2::coord_fixed()}} (as
 \code{\link[=sdv_surface]{sdv_surface()}} draws) they look regular. The lattice has a cell centered
 on \code{origin}, by default the data origin (center court on an
 \code{\link[=sdv_surface]{sdv_surface()}} court); for a hoop-centered lattice, set \code{origin} to the
@@ -117,9 +117,9 @@ point lights its cell and cell-mates. This needs the default tooltip:
 plotly then draws each cell as its own trace, which a click selects
 whole.
 
-\if{html}{\out{<div class="sourceCode r">}}\preformatted{d$cell_id <- sdv_bin_ids(d$x, d$y, radius = 0.3)
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{d$cell_id <- sdv_bin_ids(d$x, d$y, side = 0.5)
 p <- ggplot(plotly::highlight_key(d, ~cell_id), aes(x, y)) +
-  geom_sdv_bins(radius = 0.3, alpha = 0.7) +
+  geom_sdv_bins(side = 0.5, alpha = 0.7) +
   geom_point(size = 0.5) +
   coord_fixed()
 plotly::highlight(plotly::ggplotly(p), on = "plotly_click", off = "plotly_doubleclick")
@@ -131,16 +131,14 @@ library(ggplot2)
 set.seed(1)
 d <- data.frame(x = rnorm(500), y = rnorm(500))
 ggplot(d, aes(x, y)) +
-  geom_sdv_bins(radius = 0.3) +
+  geom_sdv_bins(side = 0.5) +
   coord_fixed()
 ggplot(d, aes(x, y)) +
-  geom_sdv_bins(aes(fill = after_stat(density)),
-    shape = "square", radius = 0.3, equal_area = TRUE
-  ) +
+  geom_sdv_bins(aes(fill = after_stat(density)), shape = "hex", radius = 0.3) +
   coord_fixed()
 # touching squares, and no single-point cells
 ggplot(d, aes(x, y)) +
-  geom_sdv_bins(shape = "square", side = 0.4, cell_fill = 1, min_count = 2) +
+  geom_sdv_bins(side = 0.4, cell_fill = 1, min_count = 2) +
   coord_fixed()
 }
 \seealso{

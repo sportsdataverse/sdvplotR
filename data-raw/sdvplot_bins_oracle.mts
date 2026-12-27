@@ -7,7 +7,7 @@
 //   git -C $J show origin/main:packages/sdvplot/src/bins/hexbin.ts | sed 's#"../errors.js"#"./errors.ts"#' > $O/hexbin.ts
 //   git -C $J show origin/main:packages/sdvplot/src/bins/squarebin.ts \
 //     | sed -e 's#"../errors.js"#"./errors.ts"#' -e 's#"./hexbin.js"#"./hexbin.ts"#' > $O/squarebin.ts
-//   echo 'export class InputError extends Error {}' > $O/errors.ts
+//   echo 'export class InputError extends Error {}; export const warn = () => {}' > $O/errors.ts
 //   git -C $J show origin/main:fixtures/shots/nba-2026-bkn-2000-columns.json > $O/columns.json
 //   cp data-raw/sdvplot_bins_oracle.mts $O/ && (cd $O && node sdvplot_bins_oracle.mts)
 //   gzip -9 -n -c $O/bkn_2000_bins.csv > tests/testthat/fixtures/bins_bkn_2000.csv.gz
@@ -16,7 +16,7 @@ import { binner } from "./squarebin.ts";
 const c = JSON.parse(readFileSync("columns.json", "utf8"));
 const pts = c.x_legacy.map((x: number, i: number) => ({ i, x, y: c.y_legacy[i] }));
 const lattices: Record<string, any> = {
-  hex10: { radius: 10 }, hex15: { radius: 15 },
+  hex10: { shape: "hex", radius: 10 }, hex15: { shape: "hex", radius: 15 },
   sq10: { shape: "square", side: 10 }, sq15: { shape: "square", side: 15 },
   eq10: { shape: "square", radius: 10, equalArea: true }, eq15: { shape: "square", radius: 15, equalArea: true },
 };

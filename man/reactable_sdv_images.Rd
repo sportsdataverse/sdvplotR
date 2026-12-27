@@ -31,7 +31,8 @@ reactable_sdv_headshots(
   league,
   height = 40,
   default_img = NULL,
-  id_system = "espn"
+  id_system = "espn",
+  clip = "none"
 )
 }
 \arguments{
@@ -61,6 +62,9 @@ institution ids) or \code{"on3"}.}
 
 \item{strict}{If \code{TRUE}, a value that does not resolve is an error;
 otherwise it becomes \code{NA} with one warning per call.}
+
+\item{clip}{For headshots: \code{"none"} (the default) shows the whole photo,
+\code{"circle"} crops it to a circle \code{height} across.}
 }
 \value{
 A function with signature \verb{function(value, index)} suitable for the

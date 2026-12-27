@@ -13,6 +13,8 @@ geom_sdv_headshots(
   ...,
   league,
   id_system = "espn",
+  clip = "none",
+  ring_width = 0.03,
   na.rm = FALSE,
   show.legend = FALSE,
   inherit.aes = TRUE
@@ -106,6 +108,14 @@ athlete's headshot: \code{"fox"}, \code{"yahoo"}, \code{"cbs"}, \code{"kenpom"},
 (stats.ncaa.org), \code{"nba_stats"} or \code{"wnba_stats"}. The details of
 \code{\link[=sdv_headshot_url]{sdv_headshot_url()}} list which leagues take which.}
 
+\item{clip}{\code{"none"} (the default) draws the photo as it is. \code{"circle"}
+clips it to a circle whose diameter is the \code{height} aesthetic, framed as
+sdvplot-js frames it: the head fills the circle and its edge cuts the
+shoulders.}
+
+\item{ring_width}{With \code{clip = "circle"} and a \code{fill}: the ring's width as a
+fraction of the circle's diameter, in [0, 0.5). 0 draws no ring.}
+
 \item{na.rm}{If \code{FALSE}, the default, missing values are removed with
 a warning. If \code{TRUE}, missing values are silently removed.}
 
@@ -139,6 +149,11 @@ with its roster: \code{hoopR::espn_mbb_team_roster()} and
 return an \code{athlete_id} column.
 }
 \details{
+With \code{clip = "circle"}, the \code{fill} aesthetic colors each player's
+circle: a light tint of it behind the photo and a ring of it around the
+edge. Map it to the team with \code{\link[=scale_fill_sdv]{scale_fill_sdv()}} for team colors, or leave
+it unset for the photo alone.
+
 ESPN and league IDs are plain digits, so a mismatch draws the
 wrong player or no image rather than an error. The NBA, WNBA, MLB and NHL
 CDNs draw a silhouette for an unknown ID (ESPN and HockeyTech answer 404,
@@ -155,6 +170,7 @@ without those headshots.
 \item{\strong{player_id}}{ - The player's ID: ESPN athlete ID, or as \code{id_system} says.}
 \item{\code{alpha = NULL}}{ - The alpha channel.}
 \item{\code{colour = NULL}}{ - The image will be colorized with this colour. Use \code{"b/w"} for black and white.}
+\item{\code{fill = NA}}{ - With \code{clip = "circle"}, the color of the disc behind the photo and the ring around it.}
 \item{\code{angle = 0}}{ - The angle of the image.}
 \item{\code{hjust = 0.5}}{ - The horizontal adjustment.}
 \item{\code{vjust = 0.5}}{ - The vertical adjustment.}
@@ -180,5 +196,14 @@ ggplot(df, aes(x = a, y = b)) +
   geom_label(aes(label = player_name), nudge_y = -0.35, alpha = 0.5) +
   coord_cartesian(xlim = c(0.5, 3.5), ylim = c(0.5, 3.5)) +
   theme_void()
+
+# round photos, ringed in the team's color
+df$team <- c("KC", "LA", "ARI")
+ggplot(df, aes(x = a, y = b)) +
+  geom_sdv_headshots(aes(player_id = player_id, fill = team),
+    league = "nfl", height = 0.25, clip = "circle"
+  ) +
+  scale_fill_sdv(league = "nfl") +
+  coord_cartesian(xlim = c(0.5, 3.5), ylim = c(0.5, 3.5))
 }
 }

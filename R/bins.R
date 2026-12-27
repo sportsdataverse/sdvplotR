@@ -1,4 +1,4 @@
-# Hexagonal and square binning, ported from sdvplot-js `@sportsdataverse/sdvplot/bins`
+# Square and hexagonal binning, ported from sdvplot-js `@sportsdataverse/sdvplot/bins`
 # (packages/sdvplot/src/bins/{hexbin,squarebin}.ts). The hexagon lattice is d3-hexbin 0.2.2's
 # (src/hexbin.js:23-72, Copyright 2012-2016 Mike Bostock, BSD-3-Clause), so bins, their order and their
 # centres equal d3-hexbin's, sdvplot-js's and sdvplot's. tests/testthat/test-bins.R checks them against
@@ -9,33 +9,55 @@
 equal_area_factor <- sqrt(1.5 * sqrt(3))
 
 # The lattice from the user's options: list(shape, size), size = the hexagon's circumradius or the square's side.
-bin_lattice <- function(shape, radius, side, equal_area, call = rlang::caller_env()) {
+# `unset`: the caller left `shape` to its default, which was "hex" up to 0.3.0, so a bare `radius` says what changed.
+bin_lattice <- function(shape, radius, side, equal_area, unset = FALSE, call = rlang::caller_env()) {
   shape <- rlang::arg_match0(shape, c("hex", "square"), error_call = call)
+  check_equal_area(equal_area, shape, call)
+  # one size argument: hexagons a radius, squares a side or the radius of the hexagon whose area they have
+  by_radius <- shape == "hex" || equal_area || (is.null(side) && !is.null(radius))
+  v <- if (by_radius) radius else side
+  if (is.null(v) || !is.null(if (by_radius) side else radius)) {
+    takes <- if (shape == "hex" || equal_area) {
+      "{.arg radius}, not {.arg side}"
+    } else {
+      "{.arg side} or {.arg radius}, one of the two"
+    }
+    cli::cli_abort(
+      paste0("{.code shape = \"{shape}\"}{if (equal_area) ' with equal_area = TRUE'} takes ", takes, "."),
+      call = call
+    )
+  }
+  if (unset && by_radius && !equal_area) {
+    rlang::inform(
+      c(
+        "sdvplotR now bins into squares by default.",
+        i = "`radius` alone draws squares with the area of that hexagon; pass `shape = \"hex\"` for the hexagons."
+      ),
+      class = "sdvplotR_square_default", .frequency = "once", .frequency_id = "sdvplotR_square_default"
+    )
+  }
+  list(shape = shape, size = bin_size(v, if (by_radius) "radius" else "side", shape == "square" && by_radius, call))
+}
+
+check_equal_area <- function(equal_area, shape, call) {
   if (!isTRUE(equal_area) && !isFALSE(equal_area)) {
     cli::cli_abort("{.arg equal_area} must be {.code TRUE} or {.code FALSE}.", call = call)
   }
   if (shape == "hex" && equal_area) {
     cli::cli_abort("{.arg equal_area} is for squares; hexagons are sized by {.arg radius}.", call = call)
   }
-  # the one size argument the lattice takes: hexagons and equal-area squares a radius, other squares a side
-  given <- list(radius = radius, side = side)
-  want <- if (shape == "hex" || equal_area) "radius" else "side"
-  other <- setdiff(names(given), want)
-  if (is.null(given[[want]]) || !is.null(given[[other]])) {
-    cli::cli_abort(c(
-      "{.code shape = \"{shape}\"}{if (equal_area) ' with equal_area = TRUE'} takes {.arg {want}}, not {.arg {other}}.",
-      i = if (want == "side") "Or size squares by a hexagon's {.arg radius} with {.code equal_area = TRUE}."
-    ), call = call)
-  }
-  v <- given[[want]]
+}
+
+# The size checked, and a square's side worked out from a hexagon's radius
+bin_size <- function(v, arg, equal_area, call) {
   if (!(is.numeric(v) && length(v) == 1 && is.finite(v) && v > 0)) {
-    cli::cli_abort("{.arg {want}} must be a finite number > 0, not {.obj_type_friendly {v}}.", call = call)
+    cli::cli_abort("{.arg {arg}} must be a finite number > 0, not {.obj_type_friendly {v}}.", call = call)
   }
   size <- if (equal_area) v * equal_area_factor else v
   if (!is.finite(size * 2)) { # the hexagon lattice's row spacing is 2 * size: past the double range it is Inf
-    cli::cli_abort("{.arg {want}} = {v} is too large: the cell spacing overflows.", call = call)
+    cli::cli_abort("{.arg {arg}} = {v} is too large: the cell spacing overflows.", call = call)
   }
-  list(shape = shape, size = size)
+  size
 }
 
 # JavaScript's Math.round: halves go toward +Inf (R's round() goes to even).
@@ -102,20 +124,21 @@ read_numbers <- function(s) jsonlite::parse_json(paste0("[", paste(s, collapse =
 
 cell_ids <- function(cx, cy) paste0(js_number(cx), rep_len(",", length(cx)), js_number(cy))
 
-#' Bin points into hexagons or squares
+#' Bin points into squares or hexagons
 #'
-#' @description `sdv_bins()` bins x/y points into pointy-top hexagons
-#'   (`shape = "hex"`, the default) or axis-aligned squares (`shape =
-#'   "square"`) and returns one row per cell: its id, center, count and the
+#' @description `sdv_bins()` bins x/y points into axis-aligned squares
+#'   (`shape = "square"`, the default) or pointy-top hexagons (`shape =
+#'   "hex"`) and returns one row per cell: its id, center, count and the
 #'   rows it holds. `sdv_bin_ids()` returns each point's cell id instead, the
 #'   key that links a point to its cell in an interactive chart
 #'   ([geom_sdv_bins_interactive()]). The lattice is the one sdvplot (Python)
 #'   and sdvplot-js (`binner()`) use, with the same argument names, so all three
 #'   put the same points in the same cells with the same ids.
 #' @details Sizes are in the points' own units (data space, not pixels): a
-#'   hexagon has circumradius `radius`, a square side `side`, and with
-#'   `equal_area = TRUE` a square has the area of a hexagon of circumradius
-#'   `radius` (side `radius * sqrt(3 * sqrt(3) / 2)`, about `1.6119 * radius`).
+#'   hexagon has circumradius `radius`, and a square side `side`. A square
+#'   sized by `radius` instead has the area of a hexagon of that circumradius
+#'   (side `radius * sqrt(3 * sqrt(3) / 2)`, about `1.6119 * radius`), so a
+#'   hex chart and a square chart of the same data have cells of one area.
 #'   Both lattices have a cell centered on `origin`, `c(0, 0)` by default:
 #'   for a hoop-centered lattice, origin = the basket's coordinates (the points
 #'   are binned as `x - origin[1]`, `y - origin[2]` and the centers shifted
@@ -141,14 +164,13 @@ cell_ids <- function(cx, cy) paste0(js_number(cx), rep_len(",", length(cx)), js_
 #'   `data-sdv-id` sdvplot-js stamps on the cell. The rim cell of a shot chart
 #'   in the NBA legacy frame is `"0,0"` for either shape.
 #' @param x,y Numeric vectors of point coordinates, the same length.
-#' @param shape `"hex"` (the default) or `"square"`.
-#' @param radius The hexagons' circumradius; for squares, with
-#'   `equal_area = TRUE`, the circumradius of the hexagon whose area each
-#'   square has.
+#' @param shape `"square"` (the default) or `"hex"`. Up to sdvplotR 0.3.0 the
+#'   default was `"hex"`.
 #' @param side The squares' side.
-#' @param equal_area For squares: size them by `radius` to the area of a
-#'   hexagon of that circumradius, so a hex chart and a square chart of the
-#'   same data have cells of the same area.
+#' @param radius The hexagons' circumradius; for squares, in place of `side`,
+#'   the circumradius of the hexagon whose area each square has.
+#' @param equal_area For squares: `TRUE` insists on sizing them by `radius`.
+#'   Giving `radius` is enough, so this is rarely needed.
 #' @param origin The point a cell is centered on, `c(x, y)` in the points'
 #'   units: a hoop-centered lattice, origin = the basket's coordinates. The
 #'   default `c(0, 0)` centers a cell on the data origin.
@@ -173,19 +195,20 @@ cell_ids <- function(cx, cy) paste0(js_number(cx), rep_len(",", length(cx)), js_
 #' @export
 #' @examples
 #' # three Brooklyn shots of 2025-26, NBA legacy frame (tenths of a foot,
-#' # hoop at the origin): the two at the rim share a 1 ft hexagon
+#' # hoop at the origin): the two at the rim share a 1.5 ft square
 #' x <- c(0, -1, -44)
 #' y <- c(0, 7, 252)
-#' sdv_bins(x, y, radius = 10)
-#' sdv_bins(x, y, shape = "square", side = 10)
-#' sdv_bins(x, y, shape = "square", radius = 10, equal_area = TRUE)
-#' sdv_bin_ids(x, y, radius = 10)
+#' sdv_bins(x, y, side = 15)
+#' sdv_bins(x, y, shape = "hex", radius = 10)
+#' # squares with that hexagon's area
+#' sdv_bins(x, y, shape = "square", radius = 10)
+#' sdv_bin_ids(x, y, side = 15)
 #' # the same shots in feet from the baseline, the hoop at (0, 5.25): a
 #' # hoop-centered lattice puts them in the same cells, weighted by points
-#' sdv_bins(x / 10, y / 10 + 5.25, radius = 1, origin = c(0, 5.25), weights = c(2, 2, 3))
-sdv_bins <- function(x, y, shape = "hex", radius = NULL, side = NULL, equal_area = FALSE, origin = c(0, 0),
+#' sdv_bins(x / 10, y / 10 + 5.25, side = 1.5, origin = c(0, 5.25), weights = c(2, 2, 3))
+sdv_bins <- function(x, y, shape = "square", radius = NULL, side = NULL, equal_area = FALSE, origin = c(0, 0),
                      weights = NULL) {
-  b <- bin_points(x, y, bin_lattice(shape, radius, side, equal_area), origin)
+  b <- bin_points(x, y, bin_lattice(shape, radius, side, equal_area, missing(shape)), origin)
   if (!is.null(weights) && !(is.numeric(weights) && length(weights) == length(b$keep))) {
     cli::cli_abort("{.arg weights} must be {.code NULL} or a numeric vector as long as {.arg x}.")
   }
@@ -197,8 +220,8 @@ sdv_bins <- function(x, y, shape = "hex", radius = NULL, side = NULL, equal_area
 
 #' @rdname sdv_bins
 #' @export
-sdv_bin_ids <- function(x, y, shape = "hex", radius = NULL, side = NULL, equal_area = FALSE, origin = c(0, 0)) {
-  b <- bin_points(x, y, bin_lattice(shape, radius, side, equal_area), origin)
+sdv_bin_ids <- function(x, y, shape = "square", radius = NULL, side = NULL, equal_area = FALSE, origin = c(0, 0)) {
+  b <- bin_points(x, y, bin_lattice(shape, radius, side, equal_area, missing(shape)), origin)
   out <- rep(NA_character_, length(b$keep))
   out[b$keep] <- b$id
   out

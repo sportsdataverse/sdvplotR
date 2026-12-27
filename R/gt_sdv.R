@@ -140,6 +140,8 @@ gt_sdv_wordmarks <- function(
 #'
 #' @inheritParams gt_sdv_logos
 #' @inheritParams geom_sdv_headshots
+#' @param clip `"none"` (the default) shows the whole photo, `"circle"` crops it
+#'   to a circle `height` across.
 #' @return An object of class `gt_tbl`.
 #' @seealso [gt_sdv_logos()], [gt_sdv_wordmarks()], [gt_sdv_cols_label()]
 #' @export
@@ -163,10 +165,12 @@ gt_sdv_headshots <- function(
     league,
     height = 30,
     locations = NULL,
-    id_system = "espn"
+    id_system = "espn",
+    clip = "none"
 ) {
   league <- check_headshot_league(league)
   id_system <- check_id_system(id_system, league)
+  clip <- check_clip(clip)
 
   if (is.null(locations)) {
     locations <- gt::cells_body({{ columns }})
@@ -185,7 +189,7 @@ gt_sdv_headshots <- function(
 
       # web_image() needs a URL for every cell; IDs with none stay as text
       image_urls[missing] <- headshot_placeholder
-      img_tags <- headshot_img(image_urls, x, height)
+      img_tags <- headshot_img(image_urls, x, height, clip)
       img_tags[missing] <- x[missing]
 
       img_tags
@@ -292,9 +296,9 @@ gt_sdv_cols_label <- function(
 # ---------------------------------------------------------------------------
 
 # What gt::web_image() writes, plus the alt text it has no argument for.
-headshot_img <- function(url, id, height) {
+headshot_img <- function(url, id, height, clip = "none") {
   paste0(
-    "<img src=\"", url, "\" style=\"height:", height, ";\" alt=\"",
+    "<img src=\"", url, "\" style=\"height:", height, ";", if (clip == "circle") circle_css(height), "\" alt=\"",
     htmltools::htmlEscape(headshot_alt(id), attribute = TRUE), "\">"
   )
 }
