@@ -2,7 +2,7 @@
 
 On this page
 
-**Updated 2026-12-27:** the 2026-27 season through December 25.
+**Updated 2026-12-28:** the 2026-27 season through December 27.
 
 This page is rebuilt every week with the site. It builds the standings
 with offensive, defensive and net ratings, charts net rating with logos
@@ -110,14 +110,14 @@ ratings <- games |>
   arrange(desc(pct), desc(net), team) # the team breaks a tie, so an unchanged week renders the same
 head(ratings)
 #> # A tibble: 6 × 10
-#>   team      w     l   l10  ortg  drtg   pct   net name         conference
-#>   <chr> <int> <int> <int> <dbl> <dbl> <dbl> <dbl> <chr>        <chr>     
-#> 1 SA       27     6     9  114.  104. 0.818  9.57 Spurs        Western   
-#> 2 BOS      23     8    10  114.  104. 0.742 10.3  Celtics      Eastern   
-#> 3 LAL      23     8     7  115.  111. 0.742  3.81 Lakers       Western   
-#> 4 HOU      22     8     7  118.  109. 0.733  9.20 Rockets      Western   
-#> 5 MEM      21    11     6  115.  108. 0.656  6.71 Grizzlies    Western   
-#> 6 MIN      21    11     5  113.  106. 0.656  6.50 Timberwolves Western
+#>   team      w     l   l10  ortg  drtg   pct   net name      conference
+#>   <chr> <int> <int> <int> <dbl> <dbl> <dbl> <dbl> <chr>     <chr>     
+#> 1 SA       28     6     9  114.  104. 0.824 10.3  Spurs     Western   
+#> 2 LAL      24     8     7  115.  111. 0.75   4.06 Lakers    Western   
+#> 3 BOS      23     8    10  114.  104. 0.742 10.3  Celtics   Eastern   
+#> 4 HOU      22     9     6  118.  109. 0.710  8.36 Rockets   Western   
+#> 5 PHI      21    11     4  111.  112. 0.656 -1.22 76ers     Eastern   
+#> 6 MEM      22    12     6  115.  108. 0.647  6.61 Grizzlies Western
 ```
 
 ## 1. Standings with net rating

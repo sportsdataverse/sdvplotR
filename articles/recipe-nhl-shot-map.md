@@ -151,8 +151,6 @@ draw_shots <- function(...) {
 }
 
 draw_shots()
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_point()`).
 ```
 
 ![The shot map in team colors: filled dots for shots on goal, open rings
@@ -215,8 +213,6 @@ shot_map <- function() {
 }
 
 shot_map()
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_point()`).
 ```
 
 ![The finished shot map: the Stanley Cup clincher's unblocked shots on a
@@ -239,11 +235,7 @@ files <- c(
   file.path(out_dir, "nhl_shot_map_1600x900.png")
 )
 ggsave(files[1], chart, width = 8, height = 4.5, dpi = 150)
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_point()`).
 ggsave(files[2], chart, width = 8, height = 4.5, dpi = 200)
-#> Warning: Removed 1 row containing missing values or values outside the scale range
-#> (`geom_point()`).
 magick::image_info(magick::image_read(files))[c("width", "height")]
 #> # A tibble: 2 × 2
 #>   width height

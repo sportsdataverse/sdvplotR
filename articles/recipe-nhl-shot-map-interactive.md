@@ -65,7 +65,7 @@ count(shots, team, result)
 #> 4 VGK   Missed    15
 #> 5 VGK   Saved     22
 sum(is.na(shots$xg))
-#> [1] 1
+#> [1] 0
 ```
 
 The page embeds one row per shot, about a hundred rows, so it stays
