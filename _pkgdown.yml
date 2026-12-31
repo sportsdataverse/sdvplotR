@@ -96,6 +96,8 @@ home:
     href: articles/gallery.html
   - text: sdvplotR cheat sheet (PDF)
     href: https://sportsdataverse.org/cheatsheets/sdvplotR.pdf
+  - text: College football cheat sheet (PDF)
+    href: https://sportsdataverse.org/cheatsheets/sdvplotR-cfb4th-cfbseedR.pdf
   - text: All SportsDataverse cheat sheets
     href: https://sportsdataverse.org/cheatsheets
 
@@ -744,6 +746,8 @@ navbar:
         href: https://sportsdataverse.org/
       - text: "sdvplotR Cheat Sheet (PDF)"
         href: https://sportsdataverse.org/cheatsheets/sdvplotR.pdf
+      - text: "College Football Cheat Sheet (PDF)"
+        href: https://sportsdataverse.org/cheatsheets/sdvplotR-cfb4th-cfbseedR.pdf
       - text: "All Cheat Sheets"
         href: https://sportsdataverse.org/cheatsheets
       - text: --------------------------------
