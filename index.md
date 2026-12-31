@@ -418,7 +418,7 @@ sportsdataverse/sdvplotR](https://raw.githubusercontent.com/sportsdataverse/sdvp
 - [Andrew Weatherman](https://github.com/andreweatherman) (gtUtils)  
   [![@andreweatherman](https://img.shields.io/github/followers/andreweatherman?color=eee&logo=Github&style=for-the-badge)](https://github.com/andreweatherman)
 
-## **Cheat sheet**
+## **Cheat sheets**
 
 A printable four-page reference for **sdvplotR**: team logos, colors and
 scales in ggplot2, team identity, the plotly, ggiraph and leaflet
@@ -427,6 +427,13 @@ themes, light and dark.
 
 📄 [**Download the sdvplotR cheat sheet
 (PDF)**](https://sportsdataverse.org/cheatsheets/sdvplotR.pdf)
+
+For college football there is a second sheet: sdvplotR with
+`league = "cfb"`, fourth-down decisions with **cfb4th** and season
+simulation with **cfbseedR**, two pages, light and dark.
+
+📄 [**Download the college football cheat sheet
+(PDF)**](https://sportsdataverse.org/cheatsheets/sdvplotR-cfb4th-cfbseedR.pdf)
 
 Browse the other SportsDataverse cheat sheets at
 [**sportsdataverse.org/cheatsheets**](https://sportsdataverse.org/cheatsheets).

@@ -746,6 +746,11 @@ recipe puts the same logos on a map of the stadiums with
   puts plays on one.
 - [cfbseedR](https://cfbseedR.sportsdataverse.org) applies conference
   tiebreakers and simulates the playoff field.
+- Two printable cheat sheets cover this page:
+  [sdvplotR](https://sportsdataverse.org/cheatsheets/sdvplotR.pdf), and
+  [college
+  football](https://sportsdataverse.org/cheatsheets/sdvplotR-cfb4th-cfbseedR.pdf)
+  with sdvplotR, cfb4th and cfbseedR on one sheet.
 
 ## **Our Authors**
 
